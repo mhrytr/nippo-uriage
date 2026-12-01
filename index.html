@@ -2,8 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>日報 売上計算</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="売上計算">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#00463c">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +29,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--g);color:#fff}
+.top{background:var(--g);color:#fff;padding-top:max(clamp(24px,4vw,52px),calc(env(safe-area-inset-top) + 16px))}
 .top h1{font-size:clamp(28px,4vw,42px)}
 .top p{margin:8px 0 0;color:var(--lime);max-width:62ch}
 .drop{margin-top:24px;border:2px dashed #9fd6b5;border-radius:16px;background:rgba(255,255,255,.05);padding:28px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;transition:background .15s,border-color .15s}
