@@ -29,6 +29,9 @@ h1,h2{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-weight:700;line-h
 .drop b{font-size:19px;display:block}.drop small{color:var(--lime);font-size:14px}
 .kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .kinds span{font-size:13px;border:1px solid rgba(230,245,200,.45);color:var(--lime);border-radius:99px;padding:2px 10px}
+label.btn{display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+#file:focus-visible+*,label.btn:focus-within{outline:3px solid var(--coral)}
 button,.btn{font:600 15px/1 Inter,"Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;background:var(--lime);color:var(--g)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -74,7 +77,7 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
     <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="4" y="6" width="34" height="46" rx="4" fill="#e6f5c8"/><path d="M11 18h20M11 26h20M11 34h14" stroke="#00463c" stroke-width="3" stroke-linecap="round"/><rect x="48" y="18" width="36" height="48" rx="4" fill="#fff"/><path d="M48 30h36M48 42h36M48 54h36M66 18v48" stroke="#9fd6b5" stroke-width="2"/><path d="M38 40l8 0" stroke="#ff6f59" stroke-width="4" stroke-linecap="round"/></svg>
     <div><b>ファイルをここにドロップ</b><small>まとめて何日分でも。<span data-cl>スクリーンショットは貼り付け（Ctrl+V / ⌘V）でも入ります。</span><span data-site hidden>ファイルはこのブラウザの中だけで処理され、どこにも送信されません。</span></small>
       <div class="kinds"><span>売上明細 CSV</span><span>売上明細 xlsx</span><span>営業日報 PDF</span><span data-cl>スクリーンショット</span><span>スコアカード（ビジネス・スケジュール xlsx）</span></div></div>
-    <div class="acts"><button id="pick">ファイルを選ぶ</button><input id="file" type="file" multiple accept=".csv,.xlsx,.xls,.pdf,image/*" hidden></div>
+    <div class="acts"><label class="btn" id="pick" for="file">ファイルを選ぶ</label><input id="file" class="vh" type="file" multiple></div>
   </div>
   <ul class="files" id="files"></ul>
 </div></section>
@@ -616,7 +619,6 @@ $('mAdd').onclick = () => {
   state.sel = d; render(); $('r-net')?.focus();
 };
 
-$('pick').onclick = () => $('file').click();
 $('file').onchange = e => { handleAll(e.target.files); e.target.value = ''; };
 const dz = $('drop');
 ['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('on'); }));
