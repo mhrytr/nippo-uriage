@@ -72,6 +72,10 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
 .warn{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--coral);background:light-dark(#fff1ee,#2a1714);border-radius:6px;font-size:14px}
 .rule{color:var(--sub);font-size:14px}.rule code{background:var(--card);padding:2px 6px;border-radius:4px}
 .sc{background:var(--card)}.sc table td{white-space:normal}.sc td.st{font-size:14px;text-align:left}.sc input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--g)}.st .new{color:var(--ok);font-weight:600}.st .ow{color:var(--coral);font-weight:600}.st .na{color:var(--sub)}.log{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}.log li{margin:2px 0}
+.pyb{display:inline-flex;gap:8px;align-items:center;margin-top:12px!important;font-size:14px;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:99px;color:#fff!important}.pyb button{min-height:28px;padding:0 10px;font-size:13px}
+td.vd{text-align:left;white-space:normal;min-width:9em;font-size:13px}.vok{color:var(--ok);font-weight:600}.vng{color:var(--coral);font-weight:600}
+.cks{list-style:none;padding:0;margin:12px 0 0;font-size:14px}.cks li{padding:3px 0}.cks .o{color:var(--ok)}.cks .x{color:var(--coral);font-weight:600}
+input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.drop{grid-template-columns:1fr;text-align:center}.drop svg{margin:0 auto}.drop .acts{justify-content:center}.kinds{justify-content:center}table{font-size:13px}th,td{padding:8px}}
@@ -82,6 +86,7 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
 <section class="band top"><div class="wrap">
   <h1>日報 売上計算</h1>
   <p>同じ日の売上明細と営業日報を入れると、店頭・Uber・mobileの税抜売上と客数を日付ごとに出します。スコアカードも入れれば、その数字を書き込んだファイルを出力します。</p>
+  <p class="pyb" id="pyb">Python検算：準備中…</p>
   <div class="drop" id="drop">
     <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="4" y="6" width="34" height="46" rx="4" fill="#e6f5c8"/><path d="M11 18h20M11 26h20M11 34h14" stroke="#00463c" stroke-width="3" stroke-linecap="round"/><rect x="48" y="18" width="36" height="48" rx="4" fill="#fff"/><path d="M48 30h36M48 42h36M48 54h36M66 18v48" stroke="#9fd6b5" stroke-width="2"/><path d="M38 40l8 0" stroke="#ff6f59" stroke-width="4" stroke-linecap="round"/></svg>
     <div><b>ファイルをここにドロップ</b><small>まとめて何日分でも。<span data-cl>スクリーンショットは貼り付け（Ctrl+V / ⌘V）でも入ります。</span><span data-site hidden>ファイルはこのブラウザの中だけで処理され、どこにも送信されません。</span></small>
@@ -134,28 +139,61 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
   ];
   const fmtDate = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 
+  // 金額を「整数の円」として厳密に読む（1円未満があれば読み取り失敗にする）
+  function yenInt(s) {
+    const t = String(s ?? '').replace(/[,円¥\s]/g, '');
+    if (t === '' || t === '-') return 0;
+    const m = t.match(/^(-?)(\d+)(?:\.(\d+))?$/);
+    if (!m) throw new Error(`数字として読めない値：「${s}」`);
+    if (m[3] && /[1-9]/.test(m[3])) throw new Error(`1円未満を含む金額：「${s}」`);
+    const v = Number(m[2]);
+    if (!Number.isSafeInteger(v)) throw new Error(`大きすぎる値：「${s}」`);
+    return m[1] ? -v : v;
+  }
+  const chk = (list, name, ok, detail) => list.push({ name, ok: !!ok, detail });
+
   // 売上明細（CSV / xlsx を行配列にしたもの）
   function parseSales(rows) {
     const head = rows[0] || [];
     if (N(head[0]) !== '店舗コード') return null;
     const dm = String(head[6] || '').match(/(\d{4})(\d{2})(\d{2})/);
     if (!dm) return null;
-    const out = { kind: 'sales', date: fmtDate(dm[1], +dm[2], +dm[3]), code: String(head[1] || ''), store: String(head[3] || '').trim(), ch: {} };
-    for (const r of rows) {
-      for (let i = 0; i < r.length; i++) {
-        const lab = N(r[i]);
-        if (lab === '税込売上') out.taxIncl = num(r[i + 1]);
-        if (lab === '現金売上') out.cash = num(r[i + 1]);
+    const out = { kind: 'sales', date: fmtDate(dm[1], +dm[2], +dm[3]), code: String(head[1] || ''), store: String(head[3] || '').trim(), ch: {}, checks: [] };
+    const kv = {};
+    const r4 = rows.find(r => N(r[0]) === '現金売上') || [];
+    for (let i = 0; i + 1 < r4.length; i += 2) kv[N(r4[i])] = r4[i + 1];
+    for (const k of ['現金売上', 'POS', 'KIOSK', '現金外売上', '税込売上']) if (!(k in kv)) throw new Error(`売上明細に「${k}」が見つかりません`);
+    const cash = yenInt(kv['現金売上']), pos = yenInt(kv.POS), kiosk = yenInt(kv.KIOSK), noncash = yenInt(kv['現金外売上']), total = yenInt(kv['税込売上']);
+    out.taxIncl = total; out.cash = cash;
+    // 支払いグループ（3列ずつ）：0商品券 1クレジット 2売掛 3電子マネー 4プリペイド
+    const hi = rows.findIndex(r => N(r[0]) === '件名' || N(r[1]) === '枚数');
+    const start = hi >= 0 ? hi + 1 : 7;
+    const groups = [];
+    for (let g = 0; g < 5; g++) {
+      const items = []; let tot = null;
+      for (const r of rows.slice(start)) {
+        const lab = N(r[3 * g]); if (!lab) continue;
+        const n = yenInt(r[3 * g + 1]), amt = yenInt(r[3 * g + 2]);
+        if (lab === '計') tot = [n, amt]; else items.push([lab, n, amt]);
       }
+      groups.push({ items, tot });
     }
-    // 売掛の欄（3列ずつの組）からチャネルを拾う
-    for (const r of rows.slice(6)) {
-      for (let i = 0; i + 2 < r.length + 1; i += 3) {
-        const lab = N(r[i]);
-        for (const c of CH) if (c.keys.map(N).includes(lab) && !out.ch[c.k]) out.ch[c.k] = { n: num(r[i + 1]), amt: num(r[i + 2]) };
-      }
+    const ck = out.checks;
+    chk(ck, '現金売上 = POS + KIOSK', cash === pos + kiosk, `${cash} / ${pos}+${kiosk}`);
+    chk(ck, '税込売上 = 現金 + 現金外', total === cash + noncash, `${total} / ${cash}+${noncash}`);
+    const gsum = groups.reduce((a, g) => a + (g.tot ? g.tot[1] : 0), 0);
+    chk(ck, '現金外 = 各支払いの「計」の合計', noncash === gsum, `${noncash} / ${gsum}`);
+    ['商品券', 'クレジット', '売掛', '電子マネー'].forEach((name, g) => {
+      const { items, tot } = groups[g]; if (!tot) return;
+      const sn = items.reduce((a, i) => a + i[1], 0), sa = items.reduce((a, i) => a + i[2], 0);
+      chk(ck, `${name}の計 = 内訳の合計`, tot[0] === sn && tot[1] === sa, `${tot[0]}件 ${tot[1]} / ${sn}件 ${sa}`);
+    });
+    const ure = groups[2].items;
+    for (const c of CH) {
+      const hit = ure.filter(i => c.keys.map(N).includes(i[0]));
+      if (hit.length > 1) throw new Error(`売掛に「${c.label}」の行が複数あります`);
+      out.ch[c.k] = hit.length ? { n: hit[0][1], amt: hit[0][2] } : { n: 0, amt: 0 };
     }
-    for (const c of CH) out.ch[c.k] ||= { n: 0, amt: 0 };
     return out;
   }
 
@@ -165,36 +203,43 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
     const all = t.map(o => o.n).join(' ');
     if (!all.includes('営業日報')) return null;
     const dm = all.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
-    const isNum = s => /^-?[\d,]+(\.\d+)?$/.test(s);
-    const sameRow = (a, b) => Math.abs(a.y - b.y) < 3;
-    const right = (lab, xmax = 1e9, xmin) => {
-      const L = t.find(o => o.n === lab);
-      if (!L) return null;
-      const c = t.filter(o => o !== L && sameRow(o, L) && isNum(o.n) && o.x > (xmin ?? L.x) && o.x < xmax).sort((a, b) => a.x - b.x);
-      return c.length ? num(c[0].n) : null;
-    };
-    const out = { kind: 'report', date: dm ? fmtDate(dm[1], +dm[2], +dm[3]) : null };
+    const out = { kind: 'report', date: dm ? fmtDate(dm[1], +dm[2], +dm[3]) : null, checks: [] };
     const store = t.find(o => /店$/.test(o.n) && o.n.length > 3 && !/^(日計|累計)/.test(o.n));
     if (store) out.store = store.s.trim();
-    out.net = right('純売上');
-    out.tax = right('消費税');
-    out.taxIncl = right('総売上(値引後税込)');
-    // 客数：見出し「実績」の列の値
-    const jis = t.find(o => o.n === '実績');
-    const kei = t.find(o => o.n === '計画' && jis && Math.abs(o.y - jis.y) < 3);
-    const cust = t.filter(o => o.n === '客数').sort((a, b) => a.x - b.x)[0];
-    if (jis && cust) {
-      const xmax = kei ? kei.x : jis.x + 60;
-      const c = t.filter(o => sameRow(o, cust) && isNum(o.n) && o.x >= jis.x - 5 && o.x < xmax);
-      out.customers = c.length ? num(c[0].n) : null;
-    }
-    // 予算：同じ表の「売上」行の「計画」列
-    const keihi = t.find(o => o.n === '計画比' && jis && Math.abs(o.y - jis.y) < 3);
-    const uri = cust && t.filter(o => o.n === '売上' && Math.abs(o.x - cust.x) < 6 && o.y < cust.y && o.y > (jis ? jis.y : 0)).sort((a, b) => b.y - a.y)[0];
-    if (kei && uri) {
-      const c = t.filter(o => sameRow(o, uri) && isNum(o.n) && o.x >= kei.x - 5 && o.x < (keihi ? keihi.x : kei.x + 60));
-      out.budget = c.length ? num(c[0].n) : null;
-    }
+    const isNum = s => /^-?[\d,]+(\.\d+)?$/.test(s);
+    const one = lab => t.filter(o => o.n === lab);
+    const cell = (L, lo, hi, what) => {
+      const c = t.filter(o => Math.abs(o.y - L.y) < 3 && o.x >= lo && o.x < hi && isNum(o.n));
+      if (c.length !== 1) throw new Error(`営業日報の「${what}」が読み取れません（候補${c.length}個）`);
+      return c[0].n;
+    };
+    const jis = one('実績')[0];
+    if (!jis) throw new Error('営業日報の表（実績の列）が見つかりません');
+    const hdr = {}; for (const o of t) if (Math.abs(o.y - jis.y) < 3) hdr[o.n] = o.x;
+    for (const k of ['計画', '計画比', '前年同曜']) if (hdr[k] == null) throw new Error(`営業日報の表に「${k}」の列が見つかりません`);
+    const cust = one('客数').sort((a, b) => a.x - b.x)[0];
+    const uri = cust && one('売上').filter(o => Math.abs(o.x - cust.x) < 6 && o.y > jis.y && o.y < cust.y).sort((a, b) => b.y - a.y)[0];
+    const tanka = cust && one('客単価').find(o => Math.abs(o.x - cust.x) < 6);
+    if (!cust || !uri || !tanka) throw new Error('営業日報の表（売上・客数・客単価の行）が見つかりません');
+    const lab = l => { const L = one(l)[0]; if (!L) throw new Error(`営業日報に「${l}」が見つかりません`); return L; };
+    const net = yenInt(cell(lab('純売上'), 90, 170, '純売上'));
+    const tax = yenInt(cell(lab('消費税'), 90, 170, '消費税'));
+    const gross = yenInt(cell(lab('総売上(値引後税込)'), 90, 170, '総売上(税込)'));
+    const act = yenInt(cell(uri, hdr['実績'] - 10, hdr['計画'], '売上の実績'));
+    const budget = yenInt(cell(uri, hdr['計画'] - 10, hdr['計画比'], '売上の計画'));
+    const ratio = cell(uri, hdr['計画比'] - 5, hdr['前年同曜'], '売上の計画比');
+    const customers = yenInt(cell(cust, hdr['実績'] - 10, hdr['計画'], '客数の実績'));
+    const unit = yenInt(cell(tanka, hdr['実績'] - 10, hdr['計画'], '客単価の実績'));
+    Object.assign(out, { net, tax, taxIncl: gross, budget, customers, unit });
+    const ck = out.checks;
+    chk(ck, '純売上 + 消費税 = 総売上(税込)', net + tax === gross, `${net}+${tax} / ${gross}`);
+    chk(ck, '純売上 = 表の売上実績', net === act, `${net} / ${act}`);
+    // 計画比(%・小数1桁) を整数で検算：|net*1000/budget − ratio*10| ≤ 1
+    const r10 = Math.round(parseFloat(ratio.replace(/,/g, '')) * 10);
+    const lo = Math.floor(net * 1000 / budget), okR = budget > 0 && (Math.abs(lo - r10) <= 1 || Math.abs(lo + 1 - r10) <= 1);
+    chk(ck, '売上計画比 = 実績 ÷ 予算（予算の読み取り確認）', okR, `${(net * 100 / budget).toFixed(2)}% / ${ratio}%`);
+    // 客単価 = 純売上 ÷ 客数（四捨五入/切り捨ての差を許容して ±1円未満）
+    chk(ck, '客単価 = 純売上 ÷ 客数（客数の読み取り確認）', customers > 0 && Math.abs(net - unit * customers) < customers, `${(net / customers).toFixed(2)} / ${unit}`);
     return out;
   }
 
@@ -223,7 +268,8 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
   }
 
   // 税抜 = 税込 − 消費税(8%・1円未満切り捨て)
-  const exTax = v => v - Math.floor(v * 8 / 108 + 1e-9);
+  // 税抜 = 税込 − 消費税(8/108・1円未満切り捨て)。整数だけで計算する
+  const exTax = v => { const t = v * 8; return v - (t - (t % 108)) / 108; };
   function compute(sales, report) {
     const r = { s: {}, c: {} };
     let subS = 0, subC = 0;
@@ -338,7 +384,7 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
       const nr = setCells(row.str, p.row, vals);
       p.info.xml = p.info.xml.slice(0, row.idx) + nr + p.info.xml.slice(row.idx + row.str.length);
       p.info.dirty = true;
-      done.push({ date: e.date, ok: true, sheet: p.sheet.name, row: p.row, cells: Object.keys(vals).map(c => c + p.row), budgetWritten, budgetCell: p.budgetCol ? p.budgetCol + p.row : null });
+      done.push({ date: e.date, ok: true, sheet: p.sheet.name, row: p.row, cells: Object.keys(vals).map(c => c + p.row), vals: { ...vals }, budgetWritten, budgetCell: p.budgetCol ? p.budgetCol + p.row : null });
     }
     for (const sh of sc.sheets) { const info = sc.cache[sh.path]; if (info?.dirty) { sc.zip.file(sh.path, info.xml); info.dirty = false; } }
     // 開いたときに数式を再計算させる
@@ -349,7 +395,7 @@ input{font:500 16px Inter,sans-serif;width:100%;min-height:44px;padding:0 12px;b
     return done;
   }
 
-  const api = { parseSales, parseReport, parseSchedule, compute, exTax, CH, N, num, openScorecard, planScorecard, writeScorecard, serial };
+  const api = { yenInt, parseSales, parseReport, parseSchedule, compute, exTax, CH, N, num, openScorecard, planScorecard, writeScorecard, serial };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);
 
@@ -364,7 +410,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const yen = v => v == null || !isFinite(v) ? '—' : Math.round(v).toLocaleString('ja-JP');
 const WD = '日月火水木金土';
 const dlabel = d => { const x = new Date(d + 'T00:00:00'); return `${x.getMonth()+1}/${x.getDate()}（${WD[x.getDay()]}）`; };
-const state = { files: [], sales: {}, reports: {}, answers: {}, sel: null, scorecard: null, pick: {} };
+const state = { files: [], sales: {}, reports: {}, answers: {}, sel: null, scorecard: null, pick: {}, confirm: {}, py: {} };
 let dlFn = null;
 window.claude?.use?.('downloads').then(d => { dlFn = d; }).catch(() => {});
 let sampleFn = null;
@@ -500,12 +546,15 @@ function render() {
       if (!s) return '<td class="miss">明細待ち</td>';
       return cell(res[kind][k], a?.[kind]?.[k], kind);
     }).join('');
-    return `<tr data-d="${esc(d)}" class="${state.sel === d ? 'sel' : ''}"><td><b>${esc(dlabel(d))}</b><br><span class="hint" style="margin:0">${esc(store)}</span></td>${tds('s')}${tds('c')}</tr>`;
+    const v = verdict(d);
+    const vd = v.ok ? '<span class="vok">✓ 照合OK<br>Python検算一致</span>' : v.pending ? '<span class="hint" style="margin:0">' + esc(v.why[0]) + '</span>' : '<span class="vng">要確認</span><br>' + esc(v.why[0]);
+    return `<tr data-d="${esc(d)}" class="${state.sel === d ? 'sel' : ''}"><td><b>${esc(dlabel(d))}</b><br><span class="hint" style="margin:0">${esc(store)}</span></td>${tds('s')}${tds('c')}<td class="vd">${vd}</td></tr>`;
   }).join('');
-  $('out').innerHTML = `<div class="scroll"><table><thead><tr><th></th><th class="grp" colspan="${ks.length}">税抜売上（円）</th><th class="grp" colspan="${ks.length}">客数</th></tr>
-    <tr><th>日付</th>${ks.map(k => `<th>${SL[k]}</th>`).join('')}${ks.map(k => `<th>${SL[k]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  $('out').innerHTML = `<div class="scroll"><table><thead><tr><th></th><th class="grp" colspan="${ks.length}">税抜売上（円）</th><th class="grp" colspan="${ks.length}">客数</th><th></th></tr>
+    <tr><th>日付</th>${ks.map(k => `<th>${SL[k]}</th>`).join('')}${ks.map(k => `<th>${SL[k]}</th>`).join('')}<th style="text-align:left">確認</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   renderDetail();
   renderSC();
+  setTimeout(runPy, 0);
 }
 
 function inp(id, lab, v) { return `<div><label for="${id}">${esc(lab)}</label><input id="${id}" inputmode="numeric" value="${esc(v ?? '')}"></div>`; }
@@ -522,23 +571,31 @@ function renderDetail() {
   const chs = Core.CH.map(c => inp(`s-${c.k}-amt`, `${c.label} 税込金額`, s?.ch?.[c.k]?.amt ?? 0) + inp(`s-${c.k}-n`, `${c.label} 件数`, s?.ch?.[c.k]?.n ?? 0)).join('');
   $('detail').innerHTML = `<div class="detail"><h3>${esc(dlabel(d))} の入力値</h3><p class="hint" style="margin:0">数字を直すと、上の表がすぐ計算し直されます。</p>
     ${warns.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
+    ${ckList(d)}
+    ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" style="width:22px;min-height:22px;height:22px" ${state.confirm[d] ? 'checked' : ''}> 下の数字を帳票と1つずつ見比べて、合っていることを確認した</label>` : ''}
     <div class="grid">${inp('r-net', '純売上（営業日報）', r?.net)}${inp('r-budget', '予算（営業日報の計画）', r?.budget)}${inp('r-cust', '客数・実績（営業日報）', r?.customers)}${chs}</div></div>`;
-  $('detail').querySelectorAll('input').forEach(el => el.addEventListener('input', onEdit));
+  $('detail').querySelectorAll('.grid input').forEach(el => el.addEventListener('input', onEdit));
+  const cf = $('conf'); if (cf) cf.onchange = () => { state.confirm[d] = cf.checked; render(); };
 }
 function onEdit(e) {
-  const d = state.sel, id = e.target.id, v = e.target.value.trim();
+  const d = state.sel, id = e.target.id, raw = e.target.value.trim();
+  let v;
+  try { v = raw === '' ? null : Core.yenInt(raw); if (v != null && v < 0) throw 0; e.target.classList.remove('bad'); } catch { e.target.classList.add('bad'); return; }
+  state.confirm[d] = false;
   if (id.startsWith('r-')) {
     const r = state.reports[d] ||= { kind: 'report', date: d, net: null, customers: null, budget: null };
-    r[{ 'r-net': 'net', 'r-cust': 'customers', 'r-budget': 'budget' }[id]] = v === '' ? null : Core.num(v);
+    r[{ 'r-net': 'net', 'r-cust': 'customers', 'r-budget': 'budget' }[id]] = v; r.edited = true;
   } else {
     const [, k, f] = id.split('-');
     const s = state.sales[d] ||= { kind: 'sales', date: d, store: state.reports[d]?.store || '', ch: Object.fromEntries(Core.CH.map(c => [c.k, { n: 0, amt: 0 }])) };
-    s.ch[k][f] = Core.num(v);
+    s.ch[k][f] = v ?? 0; s.edited = true;
   }
   const keep = id; render(); const el = $(keep); if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); }
 }
 
 async function copy(kind) {
+  const ng = dates().filter(d => !verdict(d).ok);
+  if (ng.length) { toast(`確認できていない日があるのでコピーしません：${ng.map(dlabel).join('、')}`); return; }
   const lines = dates().map(d => {
     const s = state.sales[d]; if (!s) return '';
     const res = Core.compute(s, state.reports[d]);
@@ -546,6 +603,96 @@ async function copy(kind) {
   });
   try { await navigator.clipboard.writeText(lines.join('\n')); toast(`${dates().length}日分をコピーしました`); }
   catch { toast('コピーできませんでした。表を選択してコピーしてください'); }
+}
+
+// ===== 確認（照合チェック・Python検算） =====
+const PY_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const PY_CODE = `
+import json
+from decimal import Decimal
+
+def yen(s):
+    d = Decimal(str(s).replace(',', '').strip() or '0')
+    if d != d.to_integral_value():
+        raise ValueError('1円未満を含む値: ' + str(s))
+    return int(d)
+
+def extax(v):
+    # 税込 - 消費税(税込x8/108, 1円未満切り捨て)。整数演算のみ
+    return v - (v * 8) // 108
+
+def run(payload):
+    data = json.loads(payload)
+    out = {}
+    for d, e in data.items():
+        s = {k: extax(yen(x['amt'])) for k, x in e['ch'].items()}
+        c = {k: yen(x['n']) for k, x in e['ch'].items()}
+        s['tento'] = None if e['net'] is None else yen(e['net']) - sum(s[k] for k in e['ch'])
+        c['tento'] = None if e['customers'] is None else yen(e['customers']) - sum(c[k] for k in e['ch'])
+        out[d] = {'s': s, 'c': c}
+    return json.dumps(out)
+`;
+let py = null, pyState = 'loading', pySig = '';
+function pyBadge() {
+  const b = $('pyb');
+  if (pyState === 'ready') b.textContent = 'Python検算：準備完了（すべての結果をPythonで計算し直して照合します）';
+  else if (pyState === 'loading') b.textContent = 'Python検算：準備中…（初回は数秒〜数十秒かかります）';
+  else { b.innerHTML = 'Python検算：読み込めませんでした。確定できないので、ネット接続を確認してください <button id="pyRetry">再試行</button>'; $('pyRetry').onclick = loadPy; }
+}
+function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error('読み込み失敗')); document.head.appendChild(el); }); }
+async function loadPy() {
+  pyState = 'loading'; pyBadge(); render();
+  try {
+    if (!window.loadPyodide) await loadScript(PY_URL + 'pyodide.js');
+    py = await loadPyodide({ indexURL: PY_URL });
+    py.runPython(PY_CODE);
+    pyState = 'ready'; pySig = '';
+  } catch (e) { console.error(e); pyState = 'failed'; }
+  pyBadge(); render();
+}
+function pyPayload() {
+  const p = {};
+  for (const d of Object.keys(state.sales).sort()) {
+    const s = state.sales[d], r = state.reports[d];
+    p[d] = { ch: Object.fromEntries(Core.CH.map(c => [c.k, { n: String(s.ch[c.k].n), amt: String(s.ch[c.k].amt) }])),
+      net: r?.net == null ? null : String(r.net), customers: r?.customers == null ? null : String(r.customers) };
+  }
+  return JSON.stringify(p);
+}
+function runPy() {
+  if (pyState !== 'ready') return;
+  const sig = pyPayload();
+  if (sig === pySig) return;
+  try { state.py = JSON.parse(py.globals.get('run')(sig)); pySig = sig; }
+  catch (e) { console.error(e); state.py = {}; pySig = sig; state.pyErr = String(e.message || e); }
+  render();
+}
+function needConfirm(d) { const s = state.sales[d], r = state.reports[d]; return !!(s?.fromImage || r?.fromImage || s?.manual || r?.manual || s?.edited || r?.edited); }
+function verdict(d) {
+  const s = state.sales[d], r = state.reports[d];
+  if (!s) return { ok: false, why: ['売上明細がありません'] };
+  if (!r || r.net == null || r.customers == null) return { ok: false, why: ['営業日報（純売上・客数）がありません'] };
+  const why = [];
+  for (const c of [...(s.checks || []), ...(r.checks || [])]) if (!c.ok) why.push('照合NG：' + c.name);
+  if (s.taxIncl != null && r.taxIncl != null && s.taxIncl !== r.taxIncl) why.push(`明細と日報の税込売上が違います（${yen(s.taxIncl)} / ${yen(r.taxIncl)}）`);
+  if (s.store && r.store && Core.N(s.store) !== Core.N(r.store)) why.push('明細と日報の店舗が違います');
+  if (needConfirm(d) && !state.confirm[d]) why.push('手入力・画像・修正した数字の確認チェックが必要です');
+  if (why.length) return { ok: false, why };
+  if (pyState === 'failed') return { ok: false, why: ['Python検算が使えないため確定できません'] };
+  if (pyState !== 'ready' || pySig !== pyPayload()) return { ok: false, pending: true, why: ['Python検算中…'] };
+  const res = Core.compute(s, r), p = state.py[d];
+  if (!p) return { ok: false, why: ['Python検算でエラー：' + (state.pyErr || '結果なし')] };
+  for (const kind of ['s', 'c']) for (const k of SK) if (p[kind][k] !== res[kind][k]) return { ok: false, why: [`Python検算と一致しません（${SL[k]}：${res[kind][k]} / ${p[kind][k]}）`] };
+  return { ok: true, why: [] };
+}
+function ckList(d) {
+  const s = state.sales[d], r = state.reports[d];
+  const all = [...(s?.checks || []).map(c => ({ ...c, src: '明細' })), ...(r?.checks || []).map(c => ({ ...c, src: '日報' }))];
+  if (s?.taxIncl != null && r?.taxIncl != null) all.push({ src: '突合', name: '明細の税込売上 = 日報の総売上', ok: s.taxIncl === r.taxIncl, detail: `${s.taxIncl} / ${r.taxIncl}` });
+  const v = verdict(d);
+  all.push({ src: 'Python', name: 'Pythonで計算し直した結果と一致', ok: v.ok, detail: v.ok ? '12項目すべて一致' : v.why[0] });
+  if (!all.length) return '';
+  return `<ul class="cks">${all.map(c => `<li><span class="${c.ok ? 'o' : 'x'}">${c.ok ? '✓' : '✗'}</span> [${esc(c.src)}] ${esc(c.name)} <span class="hint">（${esc(c.detail)}）</span></li>`).join('')}</ul>`;
 }
 
 // ===== スコアカード =====
@@ -566,7 +713,9 @@ async function renderSC() {
     const p = await Core.planScorecard(sc, d);
     if (seq !== scSeq) return;
     let st, can = true, def = true;
-    if (res.s.tento == null) { st = '<span class="na">営業日報がないので書き込めません</span>'; can = false; }
+    const vv = verdict(d);
+    if (!vv.ok) { st = `<span class="na">${esc(vv.pending ? vv.why[0] : '要確認：' + vv.why[0])}</span>`; can = false; }
+    else if (res.s.tento == null) { st = '<span class="na">営業日報がないので書き込めません</span>'; can = false; }
     else if (!p.ok) { st = `<span class="na">${esc(p.why)}</span>`; can = false; }
     else {
       const a = state.answers[d];
@@ -576,7 +725,7 @@ async function renderSC() {
       else if (a) { st = `<span class="ow">上書き：店頭 ${yen(a.s.tento)} → ${yen(res.s.tento)}</span><br>${where}`; }
       else st = `<span class="new">新しく記入</span><br>${where}`;
     }
-    if (!can) state.pick[d] = false; else if (state.pick[d] == null) state.pick[d] = def;
+    if (!can) state.pick[d] = null; else if (state.pick[d] == null) state.pick[d] = def;
     const bud = !p.ok ? '—' : r?.budget == null ? (p.budget != null ? `${yen(p.budget)}<span class="ok">入力済み</span>` : '<span class="miss">日報に予算なし</span>')
       : p.budget == null ? `${yen(r.budget)}<span class="ok">空欄に記入</span>`
       : p.budget === r.budget ? `${yen(p.budget)}<span class="ok">入力済み</span>`
@@ -596,9 +745,23 @@ async function writeSC() {
   const btn = $('scGo'); btn.disabled = true; btn.textContent = '書き込み中…';
   try {
     const sc = await openSC();
+    const bad = ds.filter(d => !verdict(d).ok);
+    if (bad.length) throw new Error('確認できていない日があります：' + bad.map(dlabel).join('、'));
     const entries = ds.map(d => ({ date: d, budget: state.reports[d]?.budget ?? null, ...Core.compute(state.sales[d], state.reports[d]) })).filter(e => e.s.tento != null);
     const done = await Core.writeScorecard(sc, entries);
     const out = await sc.zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    // 書き込んだファイルを読み直して、すべてのセルが狙った値になっているか確認
+    needLib('XLSX');
+    const chkWb = XLSX.read(out.slice(0), { type: 'array' });
+    let nCell = 0;
+    for (const r of done.filter(r => r.ok)) {
+      const ws = chkWb.Sheets[r.sheet];
+      for (const [col, want] of Object.entries(r.vals)) {
+        const got = ws?.[col + r.row]?.v;
+        if (got !== want) throw new Error(`書き込み確認で不一致：${r.sheet} ${col}${r.row}（${got} ≠ ${want}）。出力を中止しました`);
+        nCell++;
+      }
+    }
     const log = done.map(r => r.ok ? `<li>${esc(dlabel(r.date))}：${esc(r.sheet)} の ${r.row}行目（${r.budgetWritten ? '予算 ' + esc(r.budgetCell) + '、' : ''}${esc(r.cells[0])}〜${esc(r.cells[5])}、${esc(r.cells[6])}〜${esc(r.cells[11])}）</li>` : `<li class="miss">${esc(dlabel(r.date))}：${esc(r.why)}</li>`).join('');
     state.scorecard.buf = out.slice(0);
     const blob = new Blob([out]);
@@ -607,11 +770,11 @@ async function writeSC() {
     if (!dlFn && !window.claude) {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = state.scorecard.name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      msg = `<p><b>${esc(state.scorecard.name)}</b> を出力しました。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`;
+      msg = `<p><b>${esc(state.scorecard.name)}</b> を出力しました。書き込んだ${nCell}セルを読み直して、すべて狙った値になっていることを確認済みです。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`;
     }
     else if (!dlFn) msg = '<p class="warn">この表示ではファイルを保存できません。claude.aiでこのページを開くと保存できます。</p>';
     else {
-      try { await dlFn.save({ filename: state.scorecard.name, data: blob }); msg = `<p><b>${esc(state.scorecard.name)}</b> を出力しました。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`; }
+      try { await dlFn.save({ filename: state.scorecard.name, data: blob }); msg = `<p><b>${esc(state.scorecard.name)}</b> を出力しました。書き込んだ${nCell}セルを読み直して、すべて狙った値になっていることを確認済みです。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`; }
       catch (e) { msg = `<p class="warn">${e?.code === 'declined' ? '保存がキャンセルされました。もう一度ボタンを押すと保存できます。' : 'ファイルを保存できませんでした（' + esc(e?.code || e?.message || e) + '）'}</p>`; }
     }
     for (const d of ds) state.pick[d] = false;
@@ -641,8 +804,9 @@ document.addEventListener('paste', e => {
 });
 $('out').addEventListener('click', e => { const tr = e.target.closest('tr[data-d]'); if (tr) { state.sel = tr.dataset.d; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
 $('cpS').onclick = () => copy('s'); $('cpC').onclick = () => copy('c');
-$('clear').onclick = () => { Object.assign(state, { files: [], sales: {}, reports: {}, answers: {}, sel: null, scorecard: null, pick: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
+$('clear').onclick = () => { Object.assign(state, { files: [], sales: {}, reports: {}, answers: {}, sel: null, scorecard: null, pick: {}, confirm: {}, py: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
 $('scGo').onclick = writeSC;
+setTimeout(loadPy, 300);
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
