@@ -41,6 +41,7 @@ h1,h2{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-weight:700;line-h
 label.btn{display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
 #file:focus-visible+*,label.btn:focus-within{outline:3px solid var(--coral)}
+button:disabled{opacity:.55;cursor:not-allowed}
 button,.btn{font:600 15px/1 Inter,"Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;background:var(--lime);color:var(--g)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -1055,7 +1056,11 @@ async function renderSC() {
   $('scOut').querySelectorAll('[data-pick]').forEach(el => el.onchange = () => { state.pick[el.dataset.pick] = el.checked; updGo(); });
   updGo();
 }
-function updGo() { const n = Object.values(state.pick).filter(Boolean).length; $('scGo').hidden = !n; $('scGo').textContent = `選んだ${n}日分を書き込んで出力`; }
+function updGo() {
+  const n = Object.values(state.pick).filter(Boolean).length, can = Object.values(state.pick).some(v => v != null);
+  const b = $('scGo'); b.hidden = false; b.disabled = !n;
+  b.textContent = n ? `選んだ${n}日分を書き込んで出力` : can ? '書き込む日にチェックを入れてください' : '書き込める日がまだありません（下の理由を確認）';
+}
 async function writeSC() {
   const ds = Object.keys(state.pick).filter(d => state.pick[d] && state.sales[d]).sort();
   if (!ds.length) return;
