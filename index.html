@@ -161,6 +161,18 @@ td.vd{min-width:7.5em}
 #files>li.fd>ul>li>span:nth-child(2){max-width:24ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7;font-size:13px}
 #files li.miss2{border-left:4px dashed rgba(255,111,89,.8)!important;background:transparent!important;border:1px dashed rgba(230,245,200,.3);color:#ffc2b8;font-size:13px}
 @media(max-width:600px){#files>li.fd{grid-template-columns:1fr;gap:4px}.fdd{padding-top:0}}
+.vw{background:transparent;border:0;color:#fff;min-height:0;padding:0;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:zoom-in;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
+#files li.k-pend{border-left-color:#ffd166;background:rgba(255,209,102,.12)!important;outline:1px dashed rgba(255,209,102,.7)}
+.pd{color:#ffd166;font-weight:700;font-size:13px}
+.pdate{width:auto;min-height:36px;font-size:15px;text-align:left;background:#fff;color:#10201c;border:0;padding:0 8px}
+.pok{min-height:36px;padding:0 12px;font-size:13px}
+.pdh{color:#ffd166}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:grid;place-items:center;padding:16px}
+.vwbox{background:var(--bg);border-radius:14px;max-width:min(1400px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.vwbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.vwbar button{background:var(--g);color:#fff}
+.vwsc{overflow:auto}.vwsc img{display:block;max-width:100%;height:auto}
+#files li>span:first-child{max-width:none;overflow:visible;white-space:nowrap;opacity:1}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.drop{grid-template-columns:1fr;text-align:center}.drop svg{margin:0 auto}.drop .acts{justify-content:center}.kinds{justify-content:center}table{font-size:13px}th,td{padding:8px}}
@@ -172,10 +184,10 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:39</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:45</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
-    <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると、日付も自動で読み取ります。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
+    <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
     <li data-step="2"><a href="#res"><span class="no">2</span><b>結果を確かめる</b><span class="tx">全部の日が<em>「✓ 照合OK」</em>になればOK。「要確認」は行を押して理由を確認。スクショや手入力の日は「確認した」にチェック。</span><span class="st"></span></a></li>
     <li data-step="3"><a href="#scSec"><span class="no">3</span><b>書き込む日を選ぶ</b><span class="tx">「スコアカードに書き込む」で日付にチェック。すでに入っている値と違う日は、上書きしてよいときだけチェック。</span><span class="st"></span></a></li>
     <li data-step="4"><a href="#scSec"><span class="no">4</span><b>出力して提出</b><span class="tx">「書き込んで出力」を押すと<em>【店舗名】score card…xlsx</em>が保存されます。Excelで開いて確認してから提出。</span><span class="st"></span></a></li>
@@ -186,7 +198,6 @@ td.vd{min-width:7.5em}
     <div><span class="zt">A</span><b>売上明細・営業日報</b><small>何日分でもまとめてドロップ。スクリーンショットは貼り付け（Ctrl+V / ⌘V）でも入ります。<span data-site hidden>ファイルはこのブラウザの中だけで処理され、どこにも送信されません。</span></small>
       <div class="kinds"><span>売上明細 CSV・xlsx</span><span>営業日報 PDF</span><span>POS画面のスクショ</span></div></div>
     <div class="acts"><label class="btn" id="pick" for="file">ファイルを選ぶ</label><input id="file" class="vh" type="file" multiple></div>
-    <div class="sd"><label for="shotDate">📅 スクショの営業日（日付が写っていないとき用）</label><input id="shotDate" type="date"><span>スクショは、画面上部の「日付」（営業日報）や「表示年月日」（売上内訳明細）が写っていれば、日付を自動で読み取ります。日付が写っていないスクショのときだけ、ここで選んだ日付を使います。</span></div>
   </div>
   <div class="drop drop2" id="drop2">
     <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="14" y="8" width="60" height="56" rx="5" fill="#fff"/><path d="M14 22h60M14 36h60M14 50h60M34 8v56M54 8v56" stroke="#c9a0ff" stroke-width="2.5"/><rect x="14" y="8" width="60" height="14" rx="5" fill="#c9a0ff"/></svg>
@@ -236,6 +247,7 @@ td.vd{min-width:7.5em}
   </details>
 </div></section>
 <div class="toast" id="toast"></div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="スクリーンショット"><div class="vwbox"><div class="vwbar"><span id="vwCap"></span><button type="button" id="vwClose">閉じる</button></div><div class="vwsc"><img id="vwImg" alt=""></div></div></div>
 
 <script>
 // 計算ロジック（ブラウザとNodeの両方で動く）
@@ -900,9 +912,12 @@ function addFileRow(name) { const f = { name, type: '読み込み中…', note: 
 function renderFiles() {
   const kc = f => f.err ? 'k-err' : /^売上明細/.test(f.type) ? 'k-sales' : /^営業日報/.test(f.type) ? 'k-report' : /^スコアカード/.test(f.type) ? 'k-sc' : '';
   renderScInfo();
-  const chip = f => `<li class="${kc(f)}" title="${esc(f.name)}"><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span><span>${esc(f.name)}</span>${f.err && f.note ? `<span class="e">${esc(f.note)}</span>` : ''}</li>`;
+  const chip = f => { const i = state.files.indexOf(f);
+    const nm = f.img ? `<button type="button" class="vw" data-view="${i}" title="画像を見る">🖼 ${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`;
+    const pend = f.pending ? `<span class="pd">日付がわかりませんでした。何日の画面ですか？</span><input type="date" class="pdate" data-pend="${i}" aria-label="${esc(f.name)}の日付"><button type="button" class="pok" data-pok="${i}">この日付にする</button>` : '';
+    return `<li class="${kc(f)}${f.pending ? ' k-pend' : ''}" title="${esc(f.name)}"><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${nm}${f.err && f.note ? `<span class="e">${esc(f.note)}</span>` : ''}${pend}</li>`; };
   const shown = state.files.filter(f => f.zone !== 'sc' || f.err);
-  const dated = shown.filter(f => f.date && !f.err), other = shown.filter(f => !f.date || f.err);
+  const dated = shown.filter(f => f.date && !f.err), other = shown.filter(f => (!f.date || f.err) && !f.pending), pend = shown.filter(f => f.pending);
   const order = f => /^売上明細/.test(f.type) ? 0 : 1;
   const ds = [...new Set(dated.map(f => f.date))].sort();
   const rows = ds.map(d => {
@@ -910,7 +925,7 @@ function renderFiles() {
     const miss = [!state.sales[d] && '売上明細', !state.reports[d] && '営業日報'].filter(Boolean);
     return `<li class="fd"><span class="fdd">${esc(dlabel(d))}</span><ul>${fs.map(chip).join('')}${miss.map(m => `<li class="miss2">${m}がまだです</li>`).join('')}</ul></li>`;
   });
-  $('files').innerHTML = rows.join('') + (other.length ? `<li class="fd"><span class="fdd">${other.some(f => f.err) ? '読み込めず' : '読み込み中'}</span><ul>${other.map(chip).join('')}</ul></li>` : '');
+  $('files').innerHTML = (pend.length ? `<li class="fd"><span class="fdd pdh">日付を入力</span><ul>${pend.map(chip).join('')}</ul></li>` : '') + rows.join('') + (other.length ? `<li class="fd"><span class="fdd">${other.some(f => f.err) ? '読み込めず' : '読み込み中'}</span><ul>${other.map(chip).join('')}</ul></li>` : '');
 }
 
 async function readCSV(file) {
@@ -972,7 +987,6 @@ JSONだけを返してください。形式：
 
 // スクリーンショット：POS画面の文字の形（見本）とドット単位で照合して読む
 async function readImage(file, f) {
-  const picked = $('shotDate').value;
   f.type = '画像を読み取り中…'; renderFiles();
   const bmp = await createImageBitmap(file);
   const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
@@ -981,16 +995,11 @@ async function readImage(file, f) {
   let r;
   try { r = Shot.readShot({ w: id.width, h: id.height, data: id.data }, SHOT_T); }
   catch (e) {
-    if (sampleFn) { if (!/^\d{4}-\d{2}-\d{2}$/.test(picked)) throw new Error('「スクショの営業日」を選んでから入れ直してください'); return readImageClaude(file, picked); }
+    if (sampleFn) return readImageClaude(file, null);
     throw e;
   }
   if (r.dateError) throw new Error(r.dateError);
-  if (r.date) r.dateFrom = 'screen';
-  else {
-    // 画面に日付が写っていないときだけ、選んだ営業日を使う
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(picked)) throw new Error('画面に日付が写っていません。「スクショの営業日」を選んでから入れ直してください');
-    r.date = picked; r.dateFrom = 'picked';
-  }
+  if (r.date) r.dateFrom = 'screen';  // 日付が写っていなければ r.date は空のまま（一覧で入力してもらう）
   r.shotName = file.name || '貼り付けた画像';
   return r;
 }
@@ -1013,7 +1022,12 @@ async function handle(file, zone = 'data') {
     const ext = (file.name || '').toLowerCase().split('.').pop();
     let got = [];
     if (zone === 'sc' && !['xlsx', 'xlsm', 'xls'].includes(ext)) throw new Error('ここはスコアカード（xlsx）の台です。売上明細・営業日報は左の「A」の台に入れてください');
-    if (file.type.startsWith('image/')) got = [await readImage(file, f)];
+    if (file.type.startsWith('image/')) {
+      f.img = URL.createObjectURL(file);
+      const r = await readImage(file, f);
+      if (!r.date) { f.pending = r; f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像）'; renderFiles(); render(); return; }
+      got = [r];
+    }
     else if (ext === 'csv') { const s = Core.parseSales(await readCSV(file)); if (!s) throw new Error('売上明細の形式ではありません'); got = [s]; }
     else if (ext === 'pdf') { const r = Core.parseReport(await readPDF(file)); if (!r || !r.date) throw new Error('営業日報の形式ではありません'); got = [r]; }
     else if (ext === 'xlsx' || ext === 'xls') {
@@ -1031,7 +1045,7 @@ async function handle(file, zone = 'data') {
     } else throw new Error('対応していない形式です');
     for (const g of got) {
       (g.kind === 'sales' ? state.sales : state.reports)[g.date] = g;
-      f.type = (g.kind === 'sales' ? '売上明細' : '営業日報') + (g.fromImage ? (g.dateFrom === 'screen' ? '（画像・日付は画面から）' : g.dateFrom === 'picked' ? '（画像・日付は選んだ営業日）' : '（画像）') : '');
+      f.type = (g.kind === 'sales' ? '売上明細' : '営業日報') + (g.fromImage ? (g.dateFrom === 'screen' ? '（画像・日付は画面から）' : g.dateFrom === 'manual' ? '（画像・日付は手入力）' : '（画像）') : '');
       f.note = dlabel(g.date) + (got.length > 1 ? ` ほか${got.length - 1}日` : '');
       f.date = f.date && f.date < g.date ? f.date : g.date;
       if (!state.sel) state.sel = g.date;
@@ -1095,7 +1109,7 @@ function renderDetail() {
   $('detail').innerHTML = `<div class="detail"><h3>${esc(dlabel(d))} の入力値</h3><p class="hint" style="margin:0">数字を直すと、上の表がすぐ計算し直されます。</p>
     ${warns.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
     ${ckList(d)}
-    ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" style="width:22px;min-height:22px;height:22px" ${state.confirm[d] ? 'checked' : ''}> ${(state.sales[d]?.dateFrom === 'picked' || state.reports[d]?.dateFrom === 'picked') ? `スクリーンショットの営業日が ${esc(dlabel(d))} で正しいこと、` : ''}下の数字が帳票と合っていることを確認した</label>` : ''}
+    ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" style="width:22px;min-height:22px;height:22px" ${state.confirm[d] ? 'checked' : ''}> ${(state.sales[d]?.dateFrom === 'manual' || state.reports[d]?.dateFrom === 'manual') ? `スクリーンショットの営業日が ${esc(dlabel(d))} で正しいこと、` : ''}下の数字が帳票と合っていることを確認した</label>` : ''}
     <div class="grid">${inp('r-net', '純売上（営業日報）', r?.net)}${inp('r-budget', '予算（営業日報の計画）', r?.budget)}${inp('r-cust', '客数・実績（営業日報）', r?.customers)}${chs}</div></div>`;
   $('detail').querySelectorAll('.grid input').forEach(el => el.addEventListener('input', onEdit));
   const cf = $('conf'); if (cf) cf.onchange = () => { state.confirm[d] = cf.checked; render(); };
@@ -1243,7 +1257,7 @@ function updSteps() {
   const picked = Object.values(state.pick).filter(Boolean).length;
   const out = state.scorecard?.written?.size || 0;
   const st = [
-    { done: pair.length > 0 && !!state.scorecard, msg: pair.length ? (state.scorecard ? `✓ ${pair.length}日分・スコアカードあり` : `${pair.length}日分あり／スコアカードがまだです`) : (ds.length ? '明細か日報が足りない日があります' : '') },
+    { done: pair.length > 0 && !!state.scorecard && !state.files.some(f => f.pending), msg: state.files.some(f => f.pending) ? '日付を入れていないスクショがあります' : pair.length ? (state.scorecard ? `✓ ${pair.length}日分・スコアカードあり` : `${pair.length}日分あり／スコアカードがまだです`) : (ds.length ? '明細か日報が足りない日があります' : '') },
     { done: ds.length > 0 && ng === 0, msg: !ds.length ? '' : ng ? `あと${ng}日、確認が必要です` : '✓ すべて照合OK' },
     { done: picked > 0 || out > 0, msg: picked ? `✓ ${picked}日を選択中` : out ? '✓ 書き込み済み' : '' },
     { done: out > 0, msg: out ? `✓ ${out}日分を出力しました` : '' },
@@ -1270,6 +1284,28 @@ function renderScInfo() {
   el.className = 'scinfo ok';
   el.innerHTML = `<b>✓ ${esc(sc.name)}</b><br>${esc(sc.storeHint || Object.values(state.answers).find(a => a.store)?.store || '')}${L ? `　売上 ${cl(L.s[0][1])}〜${cl(L.s[L.s.length - 1][1])}列・客数 ${cl(L.c[0][1])}〜${cl(L.c[L.c.length - 1][1])}列` : ''}<br><span>別のスコアカードを入れると入れ替わります</span>`;
 }
+
+// 日付がわからなかったスクショ：日付を入れて計算に加える／画像を見る
+$('files').addEventListener('click', e => {
+  const v = e.target.closest('[data-view]'); if (v) { openViewer(+v.dataset.view); return; }
+  const ok = e.target.closest('[data-pok]'); if (!ok) return;
+  const f = state.files[+ok.dataset.pok], inp = document.querySelector(`[data-pend="${ok.dataset.pok}"]`);
+  const d = inp?.value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) { toast('日付を入れてください'); inp?.focus(); return; }
+  const r = f.pending; r.date = d; r.dateFrom = 'manual';
+  (r.kind === 'sales' ? state.sales : state.reports)[d] = r;
+  delete f.pending; f.date = d; f.note = dlabel(d); f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像・日付は手入力）';
+  if (!state.sel) state.sel = d;
+  renderFiles(); render();
+});
+function openViewer(i) {
+  const f = state.files[i]; if (!f?.img) return;
+  $('vwImg').src = f.img; $('vwImg').alt = f.name; $('vwCap').textContent = `${f.name}　${f.type}${f.date ? '　' + dlabel(f.date) : ''}`;
+  $('viewer').hidden = false; $('vwClose').focus();
+}
+$('vwClose').onclick = () => { $('viewer').hidden = true; };
+$('viewer').addEventListener('click', e => { if (e.target.id === 'viewer') $('viewer').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('viewer').hidden) $('viewer').hidden = true; });
 
 // ===== スコアカード =====
 let scSeq = 0;
@@ -1416,7 +1452,7 @@ $('clear').onclick = () => { setTimeout(updCopyLabels, 0); Object.assign(state, 
 $('scGo').onclick = writeSC;
 setTimeout(loadPy, 300);
 updSteps();
-{ const t = new Date(Date.now() + 9 * 3600e3); $('shotDate').value = t.toISOString().slice(0, 10); }
+
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
