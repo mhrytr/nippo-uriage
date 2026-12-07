@@ -1159,17 +1159,24 @@ async function writeSC() {
     }
     const log = done.map(r => r.ok ? `<li>${esc(dlabel(r.date))}：${esc(r.sheet)} の ${r.row}行目（${esc([...(r.budgetWritten ? [r.budgetCell] : []), ...r.cells.filter(c => c !== r.budgetCell)].sort((x, y) => x.length - y.length || x.localeCompare(y)).join('・'))}）</li>` : `<li class="miss">${esc(dlabel(r.date))}：${esc(r.why)}</li>`).join('');
     state.scorecard.buf = out.slice(0);
+    // 出力ファイル名：【店舗名】score card開始日-終了日.xlsx（このスコアカードに書き込んだ日の範囲）
+    const W = state.scorecard.written ||= new Set();
+    done.filter(r => r.ok).forEach(r => W.add(r.date));
+    const wd = [...W].sort(), ymd = d => d.replace(/-/g, '');
+    const stores = [...new Set(wd.map(d => state.sales[d]?.store || state.reports[d]?.store).filter(Boolean))];
+    const store = (stores.length === 1 ? stores[0] : '') || state.scorecard.storeHint || '店舗名不明';
+    const outName = `【${store.replace(/[\\/:*?"<>|]/g, '')}】score card${ymd(wd[0])}-${ymd(wd[wd.length - 1])}.xlsx`;
     const blob = new Blob([out]);
     const x = await readXLSX(blob); for (const a of x.answers) state.answers[a.date] = a;
     let msg;
     if (!dlFn && !window.claude) {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = state.scorecard.name; document.body.appendChild(a); a.click(); a.remove();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = outName; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      msg = `<p><b>${esc(state.scorecard.name)}</b> を出力しました。書き込んだ${nCell}セルを読み直して、すべて狙った値になっていることを確認済みです。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`;
+      msg = `<p><b>${esc(outName)}</b> を出力しました。書き込んだ${nCell}セルを読み直して、すべて狙った値になっていることを確認済みです。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`;
     }
     else if (!dlFn) msg = '<p class="warn">この表示ではファイルを保存できません。claude.aiでこのページを開くと保存できます。</p>';
     else {
-      try { await dlFn.save({ filename: state.scorecard.name, data: blob }); msg = `<p><b>${esc(state.scorecard.name)}</b> を出力しました。書き込んだ${nCell}セルを読み直して、すべて狙った値になっていることを確認済みです。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`; }
+      try { await dlFn.save({ filename: outName, data: blob }); msg = `<p><b>${esc(outName)}</b> を出力しました。書き込んだ${nCell}セルを読み直して、すべて狙った値になっていることを確認済みです。Excelで開くと合計や達成率などの数式が計算し直されます。</p>`; }
       catch (e) { msg = `<p class="warn">${e?.code === 'declined' ? '保存がキャンセルされました。もう一度ボタンを押すと保存できます。' : 'ファイルを保存できませんでした（' + esc(e?.code || e?.message || e) + '）'}</p>`; }
     }
     for (const d of ds) state.pick[d] = false;
