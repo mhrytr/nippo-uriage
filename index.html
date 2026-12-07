@@ -421,7 +421,7 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
       const nr = setCells(row.str, p.row, vals);
       p.info.xml = p.info.xml.slice(0, row.idx) + nr + p.info.xml.slice(row.idx + row.str.length);
       p.info.dirty = true;
-      done.push({ date: e.date, ok: true, sheet: p.sheet.name, row: p.row, cells: Object.keys(vals).map(c => c + p.row), vals: { ...vals }, budgetWritten, budgetCell: p.budgetCol ? p.budgetCol + p.row : null });
+      done.push({ date: e.date, ok: true, sheet: p.sheet.name, row: p.row, cells: Object.keys(vals).map(c => c + p.row), vals: { ...vals }, store: p.store || '', budgetWritten, budgetCell: p.budgetCol ? p.budgetCol + p.row : null });
     }
     for (const sh of sc.sheets) { const info = sc.cache[sh.path]; if (info?.dirty) { sc.zip.file(sh.path, info.xml); info.dirty = false; } }
     // 開いたときに数式を再計算させる
@@ -778,7 +778,10 @@ async function readCSV(file) {
 
 function needLib(name) { if (!window[name]) throw new Error('読み込み用のライブラリがまだ準備中です。数秒後にもう一度入れてください。'); }
 
-const storeFromName = n => (String(n || '').normalize('NFKC').match(/([^_/\\]+店)/) || [])[1] || '';
+const storeKey = t => String(t || '').normalize('NFKC').replace(/[【】\[\]（）()「」『』\s_・]/g, '');
+const storeFromName = n => (storeKey(String(n || '').replace(/score\s*card.*$/i, '').replace(/_+/g, ' ')).match(/([^/\\]+?店)/) || [])[1] || '';
+// 店名が同じか（括弧・空白を無視し、「湘南平塚店」と「ららぽーと湘南平塚店」のような省略も同じとみなす）
+const sameStore = (a, b) => { const x = storeKey(a), y = storeKey(b); return !x || !y || x === y || x.endsWith(y) || y.endsWith(x); };
 async function readXLSX(file) {
   needLib('XLSX');
   const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true });
@@ -901,7 +904,7 @@ function render() {
     const res = s ? Core.compute(s, r) : null;
     const store = s?.store || r?.store || '';
     let a = state.answers[d];
-    if (a && a.store && store && Core.N(a.store) !== Core.N(store)) a = null;
+    if (a && !sameStore(a.store, store)) a = null;
     const tds = (kind) => ks.map(k => {
       if (!s) return '<td class="miss">明細待ち</td>';
       return cell(res[kind][k], a?.[kind]?.[k], kind);
@@ -925,7 +928,7 @@ function renderDetail() {
   const warns = [];
   if (!s) warns.push('この日の売上明細がありません。');
   if (!r) warns.push('この日の営業日報がありません。店頭の税抜売上と客数はまだ出せません。');
-  if (s && r && s.store && r.store && Core.N(s.store) !== Core.N(r.store)) warns.push(`店舗が違います：明細「${s.store}」／日報「${r.store}」`);
+  if (s && r && !sameStore(s.store, r.store)) warns.push(`店舗が違います：明細「${s.store}」／日報「${r.store}」`);
   if (s?.taxIncl && r?.taxIncl && s.taxIncl !== r.taxIncl) warns.push(`税込売上が合いません：明細 ${yen(s.taxIncl)}円／日報 ${yen(r.taxIncl)}円。別の日や別の店のファイルかもしれません。`);
   if (s?.fromImage || r?.fromImage) warns.push('画像から読み取った数字があります。下の値が帳票と合っているか確認してください。');
   const chs = Core.CH.map(c => inp(`s-${c.k}-amt`, `${c.label} 税込金額`, s?.ch?.[c.k]?.amt ?? 0) + inp(`s-${c.k}-n`, `${c.label} 件数`, s?.ch?.[c.k]?.n ?? 0)).join('');
@@ -1040,7 +1043,7 @@ function verdict(d) {
   const why = [];
   for (const c of [...(s.checks || []), ...(r.checks || [])]) if (!c.ok) why.push('照合NG：' + c.name);
   if (s.taxIncl != null && r.taxIncl != null && s.taxIncl !== r.taxIncl) why.push(`明細と日報の税込売上が違います（${yen(s.taxIncl)} / ${yen(r.taxIncl)}）`);
-  if (s.store && r.store && Core.N(s.store) !== Core.N(r.store)) why.push('明細と日報の店舗が違います');
+  if (!sameStore(s.store, r.store)) why.push('明細と日報の店舗が違います');
   if (s.cross && r.cross) for (const [k, lab] of CROSS) if (s.cross[k] !== r.cross[k]) why.push(`明細と日報の${lab}が違います（${yen(s.cross[k])} / ${yen(r.cross[k])}）`);
   if (needConfirm(d) && !state.confirm[d]) why.push('手入力・画像・修正した数字の確認チェックが必要です');
   if (why.length) return { ok: false, why };
@@ -1099,7 +1102,7 @@ async function renderSC() {
       const where = `${esc(p.sheet.name)} の ${p.row}行目`;
       const scStore = p.store || sc0.storeHint || '';
       if (scStore && !s.store && !r?.store) { st = `<span class="ow">画像からは店舗がわかりません。スコアカードが「${esc(scStore)}」で合っているか確認してからチェックしてください</span><br>${where}`; def = false; }
-      else if (scStore && s.store && Core.N(scStore) !== Core.N(s.store)) { st = `<span class="ow">店舗が違います（スコアカード：${esc(scStore)}）</span><br>${where}`; def = false; }
+      else if (!sameStore(scStore, s.store)) { st = `<span class="ow">店舗が違います（スコアカード：${esc(scStore)}）</span><br>${where}`; def = false; }
       else {
         // すでに入っている値と比べる（空欄は記入、違う値は勝手に上書きしない）
         const conf = [], blank = [];
@@ -1164,7 +1167,7 @@ async function writeSC() {
     done.filter(r => r.ok).forEach(r => W.add(r.date));
     const wd = [...W].sort(), ymd = d => d.replace(/-/g, '');
     const stores = [...new Set(wd.map(d => state.sales[d]?.store || state.reports[d]?.store).filter(Boolean))];
-    const store = (stores.length === 1 ? stores[0] : '') || state.scorecard.storeHint || '店舗名不明';
+    const store = (stores.length === 1 ? stores[0] : '') || state.scorecard.storeHint || done.find(r => r.ok && r.store)?.store || '店舗名不明';
     const outName = `【${store.replace(/[\\/:*?"<>|]/g, '')}】score card${ymd(wd[0])}-${ymd(wd[wd.length - 1])}.xlsx`;
     const blob = new Blob([out]);
     const x = await readXLSX(blob); for (const a of x.answers) state.answers[a.date] = a;
