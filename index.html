@@ -1127,7 +1127,9 @@ async function renderSC() {
     rows.push(`<tr><td><input type="checkbox" data-pick="${esc(d)}" ${state.pick[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}を書き込む"></td><td><b>${esc(dlabel(d))}</b></td><td class="st">${st}</td><td>${bud}</td><td>${yen(res.s.tento)}</td><td>${yen(res.s.uber)}</td><td>${yen(res.s.mobile)}</td><td>${yen(res.c.tento)}</td><td>${yen(res.c.uber)}</td><td>${yen(res.c.mobile)}</td></tr>`);
   }
   if (seq !== scSeq) return;
-  $('scHint').textContent = `書き込み先：${sc0.name}（予算はF列（空欄のときだけ）、売上はG〜L列、客数はO〜T列。ほかのセル・数式・書式はそのまま）`;
+  { const L = sc0.layout, cl = i => String.fromCharCode(65 + i);
+    const rng = a => a && a.length ? `${cl(a[0][1])}〜${cl(a[a.length - 1][1])}列（${a.map(([k]) => SL[k]).join('・')}）` : '';
+    $('scHint').textContent = `書き込み先：${sc0.name}（予算はF列・空欄のときだけ、売上は${L ? rng(L.s) : 'G〜L列'}、客数は${L ? rng(L.c) : 'O〜T列'}。ほかのセル・数式・書式はそのまま）`; }
   $('scOut').innerHTML = `<div class="scroll"><table><thead><tr><th></th><th>日付</th><th style="text-align:left">書き込み先</th><th>予算</th><th>店頭</th><th>Uber</th><th>mobile</th><th>店頭客数</th><th>Uber客数</th><th>mobile客数</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   $('scOut').querySelectorAll('[data-pick]').forEach(el => el.onchange = () => { state.pick[el.dataset.pick] = el.checked; updGo(); });
   updGo();
