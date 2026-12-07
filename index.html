@@ -124,6 +124,20 @@ td.vd{min-width:7.5em}
  .stack2 td:nth-child(n+4)::before{content:attr(data-l);display:block;font-size:11px;color:var(--sub);font-weight:600}
  .stack2 td:nth-child(n+4){font-variant-numeric:tabular-nums;font-size:15px}
 }
+.gl{margin-top:8px;min-height:36px;padding:0 12px;font-size:13px;background:transparent;color:var(--lime);border:1px solid rgba(230,245,200,.5);border-radius:99px;justify-self:start}
+.steps li{display:flex;flex-direction:column}.steps li>a{flex:1}.steps li .gl{align-self:flex-start}
+.steps li.now .gl{color:var(--lime)}
+.gd{background:light-dark(#f2f7f3,#0f1d19);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;margin:4px 0 18px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.gsteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gsteps li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gsteps li.txt{padding:12px 14px}
+.gh{display:flex;gap:12px;align-items:flex-start}.gh b{font-size:16px;display:block;line-height:1.35}.gh p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.gh .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font:700 15px "Inter Tight",sans-serif}
+.gsteps img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.gsteps{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.drop{grid-template-columns:1fr;text-align:center}.drop svg{margin:0 auto}.drop .acts{justify-content:center}.kinds{justify-content:center}table{font-size:13px}th,td{padding:8px}}
@@ -135,10 +149,10 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 18:59</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:17</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
-    <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx">同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）と、<em>スコアカード</em>を下の台へ。スクショは先に営業日を選びます。</span><span class="st"></span></a></li>
+    <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx">同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）と、<em>スコアカード</em>を下の台へ。スクショは先に営業日を選びます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 データの取り出し方を見る</button></li>
     <li data-step="2"><a href="#res"><span class="no">2</span><b>結果を確かめる</b><span class="tx">全部の日が<em>「✓ 照合OK」</em>になればOK。「要確認」は行を押して理由を確認。スクショや手入力の日は「確認した」にチェック。</span><span class="st"></span></a></li>
     <li data-step="3"><a href="#scSec"><span class="no">3</span><b>書き込む日を選ぶ</b><span class="tx">「スコアカードに書き込む」で日付にチェック。すでに入っている値と違う日は、上書きしてよいときだけチェック。</span><span class="st"></span></a></li>
     <li data-step="4"><a href="#scSec"><span class="no">4</span><b>出力して提出</b><span class="tx">「書き込んで出力」を押すと<em>【店舗名】score card…xlsx</em>が保存されます。Excelで開いて確認してから提出。</span><span class="st"></span></a></li>
@@ -151,6 +165,14 @@ td.vd{min-width:7.5em}
     <div class="sd"><label for="shotDate">📅 スクショの営業日</label><input id="shotDate" type="date"><span>POS画面のスクショには日付が写らないので、入れる前にここで選んでください（CSV・PDFは自動で読み取ります）。</span></div>
   </div>
   <ul class="files" id="files"></ul>
+</div></section>
+
+<section class="band gd" id="guideSec" hidden><div class="wrap">
+  <div class="head"><div><h2><span class="hn">1</span>データの取り出し方（Tasty Qube）</h2><p class="hint">押す場所を赤い枠で囲んでいます。売上の数字と店名はぼかしています。</p></div>
+    <div class="acts"><button class="ghost" id="gClose" type="button">閉じる</button></div></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="csv">売上明細（CSV）</button><button role="tab" aria-selected="false" data-tab="pdf">営業日報（PDF）</button></div>
+  <ol class="gsteps" id="g-csv"><li class="txt"><div class="gh"><span class="no">1</span><div><b>Tasty Qubeを開く</b><p>ブラウザでTasty Qubeのページを開きます。</p></div></div></li><li class="txt"><div class="gh"><span class="no">2</span><div><b>ログインする</b><p>いつものIDとパスワードでログインします。</p></div></div></li><li class="pic"><div class="gh"><span class="no">3</span><div><b>「日報・売上」を押す</b><p>左側のメニューにあります。</p></div></div><img src="guide/csv3.webp" alt="手順3：「日報・売上」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">4</span><div><b>「実績照会」を押す</b><p>上に並んでいるタブの中にあります。</p></div></div><img src="guide/csv4.webp" alt="手順4：「実績照会」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">5</span><div><b>「売上内訳明細」を押す</b></div></div><img src="guide/csv5.webp" alt="手順5：「売上内訳明細」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">6</span><div><b>「表示年月日」を設定する</b><p>右上の日付です。1日分なら、左右を同じ日付にします。</p></div></div><img src="guide/csv6.webp" alt="手順6：「表示年月日」を設定する" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">7</span><div><b>「F5 更新」を押す</b><p>選んだ日の売上が表に表示されます。</p></div></div><img src="guide/csv7.webp" alt="手順7：「F5 更新」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">8</span><div><b>「F3 CSV出力」を押す</b><p>右上の青い枠のボタンです。</p></div></div><img src="guide/csv8.webp" alt="手順8：「F3 CSV出力」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">9</span><div><b>「OK」を押す</b><p>「CSVファイルを作成します。よろしいですか？」と出たら「OK」。</p></div></div><img src="guide/csv9.webp" alt="手順9：「OK」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">10</span><div><b>「F12 PDF/CSV」を押す</b><p>右上のいちばん右のボタンです。帳票の一覧が開きます。</p></div></div><img src="guide/csv10.webp" alt="手順10：「F12 PDF/CSV」を押す" loading="lazy"></li><li class="pic"><div class="gh"><span class="no">11</span><div><b>いま出力した行の「CSV」を押す</b><p>一覧のいちばん上（開始時間がいちばん新しい「売上内訳明細」の行）の「CSV」を押します。</p></div></div><img src="guide/csv11.webp" alt="手順11：いま出力した行の「CSV」を押す" loading="lazy"></li><li class="txt"><div class="gh"><span class="no">12</span><div><b>ダウンロード完了</b><p>保存されたCSVを、このアプリの台に入れてください。営業日報（PDF）も同じ日のものを一緒に入れます。</p></div></div></li></ol>
+  <div id="g-pdf" class="empty" hidden>営業日報（PDF）の取り出し方は準備中です。</div>
 </div></section>
 
 <section class="band" id="res"><div class="wrap">
@@ -1152,6 +1174,13 @@ function updSteps() {
     li.querySelector('.st').textContent = i === now && !st[i].msg ? 'いまここ' : st[i].msg;
   });
 }
+
+// データの取り出し方
+function openGuide(tab) { $('guideSec').hidden = false; if (tab) selTab(tab); $('guideSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function selTab(t) { document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t))); $('g-csv').hidden = t !== 'csv'; $('g-pdf').hidden = t !== 'pdf'; }
+document.querySelectorAll('[data-guide]').forEach(b => b.onclick = () => openGuide('csv'));
+document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => selTab(b.dataset.tab));
+$('gClose').onclick = () => { $('guideSec').hidden = true; $('steps').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
 // ===== スコアカード =====
 let scSeq = 0;
