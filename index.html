@@ -193,10 +193,28 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     });
     out.cross = { gift: groups[0].tot ? groups[0].tot[1] : 0, credit: groups[1].tot ? groups[1].tot[1] : 0, ure: groups[2].tot ? groups[2].tot[1] : 0, emoney: groups[3].tot ? groups[3].tot[1] : 0 };
     const ure = groups[2].items;
+    // 売掛の項目名を見分ける（表記ゆれに強く：大文字小文字・長音・空白を無視）
+    const key = t => N(t).toLowerCase().replace(/[ー－‐−\-~〜]/g, '');
+    const KIND = [
+      ['uber', t => t === 'uber' || t.startsWith('ubereats')],
+      ['demae', t => t.startsWith('出前')],
+      ['menu', t => t === 'menu'],
+      ['wolt', t => t === 'wolt'],
+      ['mobile', t => t.startsWith('モバイル')],
+      ['other', t => ['didi', 'kiosk', 'qr決済', 'その他', 'gotoトラベル', 'gotoイート'].includes(t) || t.startsWith('goto')],
+    ];
+    const hits = Object.fromEntries(CH.map(c => [c.k, []]));
+    const unknown = [];
+    for (const it of ure) {
+      const t = key(it[0]); const k = KIND.find(([, f]) => f(t));
+      if (!k) { if (it[1] || it[2]) unknown.push(it[0]); continue; }
+      if (k[0] !== 'other') hits[k[0]].push(it);
+    }
+    if (unknown.length) throw new Error(`売掛に、見分けられない項目（${unknown.join('、')}）の売上があります。間違ってmobileやUberを0にしないよう、読み取りを止めました`);
     for (const c of CH) {
-      const hit = ure.filter(i => c.keys.map(N).includes(i[0]));
-      if (hit.length > 1) throw new Error(`売掛に「${c.label}」の行が複数あります`);
-      out.ch[c.k] = hit.length ? { n: hit[0][1], amt: hit[0][2] } : { n: 0, amt: 0 };
+      if (hits[c.k].length > 1) throw new Error(`売掛に「${c.label}」の行が複数あります`);
+      const h = hits[c.k][0];
+      out.ch[c.k] = h ? { n: h[1], amt: h[2] } : { n: 0, amt: 0 };
     }
     return out;
   }
@@ -347,7 +365,7 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
       const cells = [...row.str.matchAll(cellRe)].map(m => ({ col: m[1], t: N(cellText(m[0], sc.ss)) }));
       if (r <= 3) { const e = cells.find(c => c.col === 'E' && c.t); if (e && !info.store) info.store = cellText(row.str.match(new RegExp('<c\\b[^>]*?\\sr="E' + r + '"[^>]*?(?:/>|>[\\s\\S]*?</c>)'))[0], sc.ss).trim(); }
       if (cells.filter(c => c.t === '店頭').length >= 2) {
-        const find = (lab, nth) => cells.filter(c => c.t === N(lab))[nth]?.col || null;
+        const find = (lab, nth) => cells.filter(c => c.t.toLowerCase() === N(lab).toLowerCase())[nth]?.col || null;
         info.header = r;
         info.cols = { s: {}, c: {} };
         info.budgetCol = find('予算', 0);
@@ -369,6 +387,9 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     if (!sh) return { ok: false, why: `${+date.slice(0, 4)}年${+date.slice(5, 7)}月のシートがありません` };
     const info = await sheetInfo(sc, sh);
     if (!info.cols) return { ok: false, why: `「${sh.name}」に見出し行が見つかりません` };
+    const miss = [];
+    for (const [kind, nm] of [['s', '売上'], ['c', '客数']]) for (const [k, lab] of [['tento', '店頭'], ['uber', 'Uber'], ['demae', '出前館'], ['menu', 'Menu'], ['wolt', 'Wolt'], ['mobile', 'mobile']]) if (!info.cols[kind][k]) miss.push(`${nm}の${lab}`);
+    if (miss.length) return { ok: false, why: `「${sh.name}」に列が見つかりません：${miss.join('、')}` };
     const r = findDateRow(info, date);
     if (!r) return { ok: false, why: `「${sh.name}」にこの日付の行がありません` };
     let budget = null;
