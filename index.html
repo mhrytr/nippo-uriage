@@ -139,6 +139,19 @@ td.vd{min-width:7.5em}
 .gh .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font:700 15px "Inter Tight",sans-serif}
 .gsteps img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
 @media(max-width:760px){.gsteps{grid-template-columns:1fr}}
+.drops{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:24px}
+.drops .drop{margin-top:0}
+.drop2{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pic txt" "btn btn";border-color:#c9a0ff;align-content:start}
+.drop2.on{background:rgba(201,160,255,.16);border-color:#e3cfff}
+.drop2>.acts{justify-content:flex-start}
+.drop2 .btn{background:#e9dcff;color:#3b2466}
+.zt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--lime);color:var(--g);font:800 14px "Inter Tight",sans-serif;margin-right:8px;vertical-align:2px}
+.drop2 .zt{background:#c9a0ff;color:#2a1650}
+.drop b{display:inline}.drop small{display:block;margin-top:6px}
+.scinfo{margin-top:10px;font-size:13px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.18);color:#cfe6d9}
+.scinfo.ok{color:#fff;border-left:4px solid #c9a0ff}.scinfo.ok b{color:#e9dcff;word-break:break-all;font-size:13px;font-weight:700;line-height:1.5}.scinfo span{opacity:.75;font-size:12px}
+@media(max-width:900px){.drops{grid-template-columns:1fr}}
+@media(max-width:600px){.drop2{grid-template-columns:1fr;grid-template-areas:"pic" "txt" "btn"}.drop2>.acts{justify-content:center}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.drop{grid-template-columns:1fr;text-align:center}.drop svg{margin:0 auto}.drop .acts{justify-content:center}.kinds{justify-content:center}table{font-size:13px}th,td{padding:8px}}
@@ -150,20 +163,28 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:26</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:30</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
-    <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx">同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）と、<em>スコアカード</em>を下の台へ。スクショは先に営業日を選びます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 データの取り出し方を見る</button></li>
+    <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは先に営業日を選びます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 データの取り出し方を見る</button></li>
     <li data-step="2"><a href="#res"><span class="no">2</span><b>結果を確かめる</b><span class="tx">全部の日が<em>「✓ 照合OK」</em>になればOK。「要確認」は行を押して理由を確認。スクショや手入力の日は「確認した」にチェック。</span><span class="st"></span></a></li>
     <li data-step="3"><a href="#scSec"><span class="no">3</span><b>書き込む日を選ぶ</b><span class="tx">「スコアカードに書き込む」で日付にチェック。すでに入っている値と違う日は、上書きしてよいときだけチェック。</span><span class="st"></span></a></li>
     <li data-step="4"><a href="#scSec"><span class="no">4</span><b>出力して提出</b><span class="tx">「書き込んで出力」を押すと<em>【店舗名】score card…xlsx</em>が保存されます。Excelで開いて確認してから提出。</span><span class="st"></span></a></li>
   </ol>
+  <div class="drops">
   <div class="drop" id="drop">
     <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="4" y="6" width="34" height="46" rx="4" fill="#e6f5c8"/><path d="M11 18h20M11 26h20M11 34h14" stroke="#00463c" stroke-width="3" stroke-linecap="round"/><rect x="48" y="18" width="36" height="48" rx="4" fill="#fff"/><path d="M48 30h36M48 42h36M48 54h36M66 18v48" stroke="#9fd6b5" stroke-width="2"/><path d="M38 40l8 0" stroke="#ff6f59" stroke-width="4" stroke-linecap="round"/></svg>
-    <div><b>ファイルをここにドロップ</b><small>まとめて何日分でも。スクリーンショットは貼り付け（Ctrl+V / ⌘V）でも入ります。<span data-site hidden>ファイルはこのブラウザの中だけで処理され、どこにも送信されません。</span></small>
-      <div class="kinds"><span>売上明細 CSV</span><span>売上明細 xlsx</span><span>営業日報 PDF</span><span>スクリーンショット（営業日報・売上内訳明細の画面）</span><span>スコアカード（ビジネス・スケジュール xlsx）</span></div></div>
+    <div><span class="zt">A</span><b>売上明細・営業日報</b><small>何日分でもまとめてドロップ。スクリーンショットは貼り付け（Ctrl+V / ⌘V）でも入ります。<span data-site hidden>ファイルはこのブラウザの中だけで処理され、どこにも送信されません。</span></small>
+      <div class="kinds"><span>売上明細 CSV・xlsx</span><span>営業日報 PDF</span><span>POS画面のスクショ</span></div></div>
     <div class="acts"><label class="btn" id="pick" for="file">ファイルを選ぶ</label><input id="file" class="vh" type="file" multiple></div>
     <div class="sd"><label for="shotDate">📅 スクショの営業日</label><input id="shotDate" type="date"><span>POS画面のスクショには日付が写らないので、入れる前にここで選んでください（CSV・PDFは自動で読み取ります）。</span></div>
+  </div>
+  <div class="drop drop2" id="drop2">
+    <svg viewBox="0 0 88 72" aria-hidden="true"><rect x="14" y="8" width="60" height="56" rx="5" fill="#fff"/><path d="M14 22h60M14 36h60M14 50h60M34 8v56M54 8v56" stroke="#c9a0ff" stroke-width="2.5"/><rect x="14" y="8" width="60" height="14" rx="5" fill="#c9a0ff"/></svg>
+    <div><span class="zt">B</span><b>スコアカード</b><small>ビジネス・スケジュールのxlsx（1つ）。計算した数字をここに書き込みます。</small>
+      <div class="scinfo" id="scInfo">まだ入っていません</div></div>
+    <div class="acts"><label class="btn" id="pick2" for="file2">スコアカードを選ぶ</label><input id="file2" class="vh" type="file" accept=".xlsx,.xlsm,.xls"></div>
+  </div>
   </div>
   <ul class="files" id="files"></ul>
 </div></section>
@@ -188,7 +209,7 @@ td.vd{min-width:7.5em}
 
 <section class="band sc" id="scSec"><div class="wrap">
   <div class="head">
-    <div><h2><span class="hn">3</span><span class="hn">4</span>スコアカードに書き込む</h2><p class="hint" id="scHint">ビジネス・スケジュールのxlsxを上の台に入れると、計算した数字をそのファイルの該当する日の行に書き込んで出力できます。</p></div>
+    <div><h2><span class="hn">3</span><span class="hn">4</span>スコアカードに書き込む</h2><p class="hint" id="scHint">スコアカード（ビジネス・スケジュールのxlsx）を上の「B」の台に入れると、計算した数字をそのファイルの該当する日の行に書き込んで出力できます。</p></div>
     <div class="acts"><button id="scGo" hidden>選んだ日を書き込んで出力</button></div>
   </div>
   <div id="scOut"></div>
@@ -846,7 +867,8 @@ function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on
 function addFileRow(name) { const f = { name, type: '読み込み中…', note: '', err: false }; state.files.push(f); renderFiles(); return f; }
 function renderFiles() {
   const kc = f => f.err ? 'k-err' : /^売上明細/.test(f.type) ? 'k-sales' : /^営業日報/.test(f.type) ? 'k-report' : /^スコアカード/.test(f.type) ? 'k-sc' : '';
-  $('files').innerHTML = state.files.map((f, i) => `<li class="${kc(f)}" title="${esc(f.name)}"><span>${esc(f.name)}</span><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${f.note ? `<span>${esc(f.note)}</span>` : ''}</li>`).join('');
+  renderScInfo();
+  $('files').innerHTML = state.files.filter(f => f.zone !== 'sc' || f.err).map((f, i) => `<li class="${kc(f)}" title="${esc(f.name)}"><span>${esc(f.name)}</span><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${f.note ? `<span>${esc(f.note)}</span>` : ''}</li>`).join('');
 }
 
 async function readCSV(file) {
@@ -934,21 +956,26 @@ async function readImageClaude(file, date) {
   throw new Error('売上明細か営業日報か判別できませんでした');
 }
 
-async function handle(file) {
-  const f = addFileRow(file.name || 'スクリーンショット');
+async function handle(file, zone = 'data') {
+  const f = addFileRow(file.name || 'スクリーンショット'); f.zone = zone;
   try {
     const ext = (file.name || '').toLowerCase().split('.').pop();
     let got = [];
+    if (zone === 'sc' && !['xlsx', 'xlsm', 'xls'].includes(ext)) throw new Error('ここはスコアカード（xlsx）の台です。売上明細・営業日報は左の「A」の台に入れてください');
     if (file.type.startsWith('image/')) got = [await readImage(file, f)];
     else if (ext === 'csv') { const s = Core.parseSales(await readCSV(file)); if (!s) throw new Error('売上明細の形式ではありません'); got = [s]; }
     else if (ext === 'pdf') { const r = Core.parseReport(await readPDF(file)); if (!r || !r.date) throw new Error('営業日報の形式ではありません'); got = [r]; }
     else if (ext === 'xlsx' || ext === 'xls') {
       const buf = await file.arrayBuffer();
-      const x = await readXLSX(file); got = x.sales;
-      for (const a of x.answers) state.answers[a.date] = a;
-      if (x.answers.length) { state.scorecard = { name: file.name, buf, layout: x.layout, storeHint: storeFromName(file.name) }; updCopyLabels(); }
+      const x = await readXLSX(file);
+      if (zone === 'sc' && !x.answers.length) throw new Error('スコアカード（ビジネス・スケジュール）の表が見つかりません。売上明細のxlsxなら左の「A」の台に入れてください');
+      if (zone === 'data' && x.answers.length && !x.sales.length) throw new Error('これはスコアカードです。右の「B スコアカード」の台に入れてください');
+      got = zone === 'sc' ? [] : x.sales;
+      if (zone === 'sc') { state.answers = {}; state.pick = {}; }
+      for (const a of (zone === 'sc' ? x.answers : [])) state.answers[a.date] = a;
+      if (zone === 'sc') { state.scorecard = { name: file.name, buf, layout: x.layout, storeHint: storeFromName(file.name) }; updCopyLabels(); }
       const stores = [...new Set(x.answers.map(a => a.store).filter(Boolean))];
-      if (x.answers.length) { f.type = 'スコアカード'; f.note = `${stores[0] || ''} ${x.answers.length}日分`.trim(); }
+      if (zone === 'sc') { f.type = 'スコアカード'; f.note = `${stores[0] || ''} ${x.answers.length}日分`.trim(); }
       if (!x.sales.length && !x.answers.length) throw new Error('読み取れる表がありませんでした');
     } else throw new Error('対応していない形式です');
     for (const g of got) {
@@ -960,7 +987,7 @@ async function handle(file) {
   } catch (e) { f.type = 'エラー'; f.note = e.message || String(e); f.err = true; }
   renderFiles(); render();
 }
-function handleAll(list) { [...list].reduce((p, file) => p.then(() => handle(file)), Promise.resolve()); }
+function handleAll(list, zone = 'data') { [...list].reduce((p, file) => p.then(() => handle(file, zone)), Promise.resolve()); }
 
 const SK = ['tento', 'uber', 'demae', 'menu', 'wolt', 'mobile'];
 const SL = { tento: '店頭', uber: 'Uber', demae: '出前館', menu: 'Menu', wolt: 'Wolt', mobile: 'mobile' };
@@ -1183,6 +1210,15 @@ document.querySelectorAll('[data-guide]').forEach(b => b.onclick = () => openGui
 document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => selTab(b.dataset.tab));
 $('gClose').onclick = () => { $('guideSec').hidden = true; $('steps').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
+function renderScInfo() {
+  const el = $('scInfo'); if (!el) return;
+  const sc = state.scorecard, err = [...state.files].reverse().find(f => f.zone === 'sc');
+  if (!sc) { el.className = 'scinfo'; el.textContent = err?.err ? '読み込めませんでした（下の赤い表示を確認）' : 'まだ入っていません'; return; }
+  const L = sc.layout, cl = i => String.fromCharCode(65 + i);
+  el.className = 'scinfo ok';
+  el.innerHTML = `<b>✓ ${esc(sc.name)}</b><br>${esc(sc.storeHint || Object.values(state.answers).find(a => a.store)?.store || '')}${L ? `　売上 ${cl(L.s[0][1])}〜${cl(L.s[L.s.length - 1][1])}列・客数 ${cl(L.c[0][1])}〜${cl(L.c[L.c.length - 1][1])}列` : ''}<br><span>別のスコアカードを入れると入れ替わります</span>`;
+}
+
 // ===== スコアカード =====
 let scSeq = 0;
 async function openSC() { needLib('JSZip'); return Core.openScorecard(JSZip, state.scorecard.buf.slice(0)); }
@@ -1309,10 +1345,13 @@ $('mAdd').onclick = () => {
 };
 
 $('file').onchange = e => { handleAll(e.target.files); e.target.value = ''; };
-const dz = $('drop');
-['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('on'); }));
-['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('on'); }));
-dz.addEventListener('drop', e => handleAll(e.dataTransfer.files));
+for (const [id, zone] of [['drop', 'data'], ['drop2', 'sc']]) {
+  const dz = $(id);
+  ['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); e.stopPropagation(); dz.classList.add('on'); }));
+  ['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('on'); }));
+  dz.addEventListener('drop', e => handleAll(zone === 'sc' ? [...e.dataTransfer.files].slice(-1) : e.dataTransfer.files, zone));
+}
+$('file2').onchange = e => { handleAll(e.target.files, 'sc'); e.target.value = ''; };
 window.addEventListener('dragover', e => e.preventDefault()); window.addEventListener('drop', e => e.preventDefault());
 document.addEventListener('paste', e => {
   if (e.target.tagName === 'INPUT') return;
