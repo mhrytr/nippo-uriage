@@ -184,7 +184,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:45</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:49</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
@@ -729,7 +729,20 @@ td.vd{min-width:7.5em}
       }
       cells.push(cell);
     }
+    cells.ctx = { seg, img, P };
     return cells;
+  }
+  // マス目として切り出せなかった場所（スクロールバーが重なった列など）を、範囲を決めて直接読む
+  function readBox(ctx, box) {
+    const { seg, img, P } = ctx; const hist = new Map();
+    for (let y = box.y0 + 1; y < box.y1; y++) for (let x = box.x0 + 1; x < box.x1; x++) { const v = seg.g[y * img.w + x]; hist.set(v, (hist.get(v) || 0) + 1); }
+    let bg = 255, best = -1; for (const [v, n] of hist) if (n > best) { best = n; bg = v; }
+    const gl = O.glyphs(seg, img, { ...box, bg }).list;
+    if (!gl.length) return { empty: true };
+    const m = gl.map(g => matchGlyph(P, g));
+    const str = m.every(Boolean) ? m.map(x => x.ch).join('') : null;
+    if (!str || !/^-?[\d,]*\d$/.test(str)) return { bad: true };
+    return { num: str, virtual: true };
   }
   const toInt = s => { const t = s.replace(/,/g, ''); if (!/^-?\d+$/.test(t)) throw new Error('整数ではない値：' + s); return Number(t); };
   const overlapY = (a, b) => Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.6 * Math.min(a.y1 - a.y0, b.y1 - b.y0);
@@ -814,7 +827,14 @@ td.vd{min-width:7.5em}
       const kei = F.one('計', c => within(c, kom));
       const rows = cells.filter(c => within(c, kom) && c.y0 > kei.y1 - 3).sort((a, b) => a.y0 - b.y0);
       const cnt = c => { const v = cells.filter(x => overlapY(x, c) && within(x, mai)); return v; };
-      const amt = c => cells.filter(x => overlapY(x, c) && within(x, kin));
+      const amt = c => {
+        const v = cells.filter(x => overlapY(x, c) && within(x, kin));
+        if (v.length) return v;
+        const r = readBox(cells.ctx, { x0: kin.x0, x1: kin.x1, y0: c.y0, y1: c.y1 });
+        if (r.empty) return [];
+        if (r.bad) throw new Error(`画像の「${g}」の内訳の金額が正確に読めません`);
+        return [{ num: r.num, virtual: true }];
+      };
       const val = (arr, what) => { if (arr.length !== 1) throw new Error(`画像の「${g}」の${what}が見つかりません`); if (arr[0].num == null) throw new Error(`画像の「${g}」の${what}が正確に読めません`); return toInt(arr[0].num); };
       const tot = [val(cnt(kei), '計の枚数'), val(amt(kei), '計の金額')];
       // 内訳：枚数の列にある数字をすべて合計（見出しが読めない行も含める）
@@ -831,7 +851,7 @@ td.vd{min-width:7.5em}
       }
       // 金額の列だけに数字がある行がないか
       const amtRows = contiguous(kin).filter(c => c.num != null);
-      if (amtRows.length !== numRows.length) throw new Error(`画像の「${g}」の内訳の行数が合いません`);
+      if (amtRows.length > numRows.length) throw new Error(`画像の「${g}」の内訳の行数が合いません`);
       groups[g] = { tot, items, sn, sa };
     }
     const out = { kind: 'sales', taxIncl: total, cash: cashTot, ch: {}, checks: [], fromImage: true, store: '' };
