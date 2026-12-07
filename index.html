@@ -140,6 +140,11 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     { k: 'wolt', label: 'Wolt', keys: ['Wolt'] },
     { k: 'mobile', label: 'mobile', keys: ['モバイルオーダー'] },
   ];
+  // スコアカードの見出しの呼び方（店ごとに違う）
+  const HEAD = [['tento', ['店頭']], ['uber', ['Uber', 'UberEats']], ['demae', ['出前館', '出前']], ['menu', ['Menu']], ['wolt', ['Wolt']], ['mobile', ['mobile', 'モバイルオーダー', 'モバイル', 'MO']]];
+  const HEADNAME = { tento: '店頭', uber: 'Uber', demae: '出前館', menu: 'Menu', wolt: 'Wolt', mobile: 'モバイルオーダー（mobile）' };
+  const hkey = t => N(t).toLowerCase().replace(/[ー－‐−\-~〜]/g, '');
+  const isHead = (t, k) => HEAD.find(h => h[0] === k)[1].some(a => hkey(a) === hkey(t));
   const fmtDate = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 
   // 金額を「整数の円」として厳密に読む（1円未満があれば読み取り失敗にする）
@@ -275,12 +280,10 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     let hr = -1;
     for (let r = 0; r < Math.min(aoa.length, 15); r++) if ((aoa[r] || []).map(N).filter(v => v === '店頭').length >= 2) { hr = r; break; }
     if (hr < 0) return [];
-    const h = aoa[hr].map(N);
-    const idx = (lab, nth) => { let k = -1; for (let i = 0; i < h.length; i++) if (h[i] === N(lab) && ++k === nth) return i; return -1; };
+    const h = aoa[hr];
+    const idx = (k, nth) => { let n = -1; for (let i = 0; i < h.length; i++) if (isHead(h[i], k) && ++n === nth) return i; return -1; };
     const cols = { s: {}, c: {} };
-    for (const [k, lab] of [['tento', '店頭'], ['uber', 'Uber'], ['demae', '出前館'], ['menu', 'Menu'], ['wolt', 'Wolt'], ['mobile', 'mobile']]) {
-      cols.s[k] = idx(lab, 0); cols.c[k] = idx(lab, 1);
-    }
+    for (const [k] of HEAD) { cols.s[k] = idx(k, 0); cols.c[k] = idx(k, 1); }
     const out = [];
     for (let r = hr + 1; r < aoa.length; r++) {
       const row = aoa[r] || [];
@@ -288,7 +291,8 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
       if (!(d0 instanceof Date) || row[cols.s.tento] === '' || row[cols.s.tento] == null) continue;
       const d = new Date(d0.getTime() + 432e5);
       const e = { date: fmtDate(d.getFullYear(), d.getMonth() + 1, d.getDate()), s: {}, c: {} };
-      for (const k in cols.s) { if (cols.s[k] >= 0) e.s[k] = num(row[cols.s[k]]); if (cols.c[k] >= 0) e.c[k] = num(row[cols.c[k]]); }
+      const cv = v => (v === '' || v == null) ? null : num(v);
+      for (const k in cols.s) { if (cols.s[k] >= 0) e.s[k] = cv(row[cols.s[k]]); if (cols.c[k] >= 0) e.c[k] = cv(row[cols.c[k]]); }
       out.push(e);
     }
     return out;
@@ -362,14 +366,15 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     const info = { xml, header: null, cols: null, store: '' };
     for (let r = 1; r <= 15; r++) {
       const row = rowXml(xml, r); if (!row) continue;
-      const cells = [...row.str.matchAll(cellRe)].map(m => ({ col: m[1], t: N(cellText(m[0], sc.ss)) }));
+      const cells = [...row.str.matchAll(cellRe)].map(m => { const raw = cellText(m[0], sc.ss); return { col: m[1], t: N(raw), raw }; });
       if (r <= 3) { const e = cells.find(c => c.col === 'E' && c.t); if (e && !info.store) info.store = cellText(row.str.match(new RegExp('<c\\b[^>]*?\\sr="E' + r + '"[^>]*?(?:/>|>[\\s\\S]*?</c>)'))[0], sc.ss).trim(); }
       if (cells.filter(c => c.t === '店頭').length >= 2) {
         const find = (lab, nth) => cells.filter(c => c.t.toLowerCase() === N(lab).toLowerCase())[nth]?.col || null;
         info.header = r;
         info.cols = { s: {}, c: {} };
         info.budgetCol = find('予算', 0);
-        for (const [k, lab] of [['tento', '店頭'], ['uber', 'Uber'], ['demae', '出前館'], ['menu', 'Menu'], ['wolt', 'Wolt'], ['mobile', 'mobile']]) { info.cols.s[k] = find(lab, 0); info.cols.c[k] = find(lab, 1); }
+        const findK = (k, nth) => cells.filter(c => isHead(c.raw, k))[nth]?.col || null;
+        for (const [k] of HEAD) { info.cols.s[k] = findK(k, 0); info.cols.c[k] = findK(k, 1); }
         break;
       }
     }
@@ -387,9 +392,7 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     if (!sh) return { ok: false, why: `${+date.slice(0, 4)}年${+date.slice(5, 7)}月のシートがありません` };
     const info = await sheetInfo(sc, sh);
     if (!info.cols) return { ok: false, why: `「${sh.name}」に見出し行が見つかりません` };
-    const miss = [];
-    for (const [kind, nm] of [['s', '売上'], ['c', '客数']]) for (const [k, lab] of [['tento', '店頭'], ['uber', 'Uber'], ['demae', '出前館'], ['menu', 'Menu'], ['wolt', 'Wolt'], ['mobile', 'mobile']]) if (!info.cols[kind][k]) miss.push(`${nm}の${lab}`);
-    if (miss.length) return { ok: false, why: `「${sh.name}」に列が見つかりません：${miss.join('、')}` };
+    if (!info.cols.s.tento || !info.cols.c.tento) return { ok: false, why: `「${sh.name}」に店頭の列が見つかりません` };
     const r = findDateRow(info, date);
     if (!r) return { ok: false, why: `「${sh.name}」にこの日付の行がありません` };
     let budget = null;
@@ -399,13 +402,17 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
       const v = m && m[0].match(/<v>([^<]*)<\/v>/);
       budget = v && v[1] !== '' && isFinite(+v[1]) ? +v[1] : null;
     }
-    return { ok: true, sheet: sh, info, row: r, store: info.store, budget, budgetCol: info.budgetCol };
+    const missing = [];
+    for (const [kind, nm] of [['s', '売上'], ['c', '客数']]) for (const [k] of HEAD) if (!info.cols[kind][k]) missing.push({ kind, k, label: `${nm}の${HEADNAME[k]}` });
+    return { ok: true, sheet: sh, info, row: r, store: info.store, budget, budgetCol: info.budgetCol, missing };
   }
   async function writeScorecard(sc, entries) {
     const done = [];
     for (const e of entries) {
       const p = await planScorecard(sc, e.date);
       if (!p.ok) { done.push({ date: e.date, ok: false, why: p.why }); continue; }
+      const lost = p.missing.filter(m => e[m.kind][m.k]);
+      if (lost.length) { done.push({ date: e.date, ok: false, why: `スコアカードに列がないのに値があります：${lost.map(m => m.label + ' ' + e[m.kind][m.k]).join('、')}` }); continue; }
       const vals = {};
       for (const kind of ['s', 'c']) for (const k in p.info.cols[kind]) { const col = p.info.cols[kind][k]; if (col && e[kind][k] != null) vals[col] = e[kind][k]; }
       let budgetWritten = false;
@@ -425,7 +432,23 @@ input.bad{border-color:var(--coral);background:light-dark(#fff1ee,#2a1714)}.conf
     return done;
   }
 
-  const api = { yenInt, parseSales, parseReport, parseSchedule, compute, exTax, CH, N, num, openScorecard, planScorecard, writeScorecard, serial };
+  // スコアカードの列の並び（コピー用）
+  function scheduleLayout(aoa) {
+    let hr = -1;
+    for (let r = 0; r < Math.min(aoa.length, 15); r++) if ((aoa[r] || []).map(N).filter(v => v === '店頭').length >= 2) { hr = r; break; }
+    if (hr < 0) return null;
+    const h = aoa[hr], out = { s: [], c: [] };
+    for (const [kind, nth] of [['s', 0], ['c', 1]]) {
+      const found = [];
+      for (const [k] of HEAD) { let n = -1; for (let i = 0; i < h.length; i++) if (isHead(h[i], k) && ++n === nth) { found.push([k, i]); break; } }
+      found.sort((a, b) => a[1] - b[1]);
+      // 列が連続していることを確認
+      for (let i = 1; i < found.length; i++) if (found[i][1] !== found[i - 1][1] + 1) return null;
+      out[kind] = found;
+    }
+    return out;
+  }
+  const api = { scheduleLayout, HEADNAME, yenInt, parseSales, parseReport, parseSchedule, compute, exTax, CH, N, num, openScorecard, planScorecard, writeScorecard, serial };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);
 
@@ -755,17 +778,19 @@ async function readCSV(file) {
 
 function needLib(name) { if (!window[name]) throw new Error('読み込み用のライブラリがまだ準備中です。数秒後にもう一度入れてください。'); }
 
+const storeFromName = n => (String(n || '').normalize('NFKC').match(/([^_/\\]+店)/) || [])[1] || '';
 async function readXLSX(file) {
   needLib('XLSX');
   const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true });
-  const res = { sales: [], answers: [] };
+  const res = { sales: [], answers: [], layout: null };
   for (const n of wb.SheetNames) {
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
     const s = Core.parseSales(aoa.map(r => r.map(v => v instanceof Date ? '' : String(v))));
     if (s) { res.sales.push(s); continue; }
     if (/スケジュール/.test(n) || aoa.slice(0, 12).some(r => r.filter(v => Core.N(v) === '店頭').length >= 2)) {
-      const st = String(aoa[1]?.[4] || '').trim();
+      const st = String(aoa[1]?.[4] || '').trim() || storeFromName(file.name);
       res.answers.push(...Core.parseSchedule(aoa).map(a => ({ ...a, store: st })));
+      const lay = Core.scheduleLayout(aoa); if (lay) res.layout = lay;
     }
   }
   return res;
@@ -838,7 +863,7 @@ async function handle(file) {
       const buf = await file.arrayBuffer();
       const x = await readXLSX(file); got = x.sales;
       for (const a of x.answers) state.answers[a.date] = a;
-      if (x.answers.length) state.scorecard = { name: file.name, buf };
+      if (x.answers.length) { state.scorecard = { name: file.name, buf, layout: x.layout, storeHint: storeFromName(file.name) }; updCopyLabels(); }
       const stores = [...new Set(x.answers.map(a => a.store).filter(Boolean))];
       if (x.answers.length) { f.type = 'スコアカード'; f.note = `${stores[0] || ''} ${x.answers.length}日分`.trim(); }
       if (!x.sales.length && !x.answers.length) throw new Error('読み取れる表がありませんでした');
@@ -862,7 +887,7 @@ function shownKeys(ds) { return SK.filter(k => ['tento', 'uber', 'mobile'].inclu
 function cell(v, ans, kind) {
   if (v == null) return `<td class="miss">${kind === 's' ? '日報待ち' : '日報待ち'}</td>`;
   let mark = '';
-  if (ans != null) mark = ans === v ? '<span class="ok">正解と一致</span>' : `<span class="ng">正解 ${yen(ans)}（差 ${v - ans > 0 ? '+' : ''}${yen(v - ans)}）</span>`;
+  if (ans != null) mark = ans === v ? '<span class="ok">スコアカードと一致</span>' : `<span class="ng">スコアカード ${yen(ans)}（差 ${v - ans > 0 ? '+' : ''}${yen(v - ans)}）</span>`;
   return `<td class="big">${yen(v)}${mark}</td>`;
 }
 
@@ -931,12 +956,16 @@ function onEdit(e) {
 async function copy(kind) {
   const ng = dates().filter(d => !verdict(d).ok);
   if (ng.length) { toast(`確認できていない日があるのでコピーしません：${ng.map(dlabel).join('、')}`); return; }
+  const lay = state.scorecard?.layout?.[kind];
+  const keys = lay ? lay.map(([k]) => k) : SK;
+  const lost = dates().filter(d => state.sales[d] && SK.some(k => !keys.includes(k) && Core.compute(state.sales[d], state.reports[d])[kind][k]));
+  if (lost.length) { toast(`スコアカードに列がない項目に値がある日があるのでコピーしません：${lost.map(dlabel).join('、')}`); return; }
   const lines = dates().map(d => {
     const s = state.sales[d]; if (!s) return '';
     const res = Core.compute(s, state.reports[d]);
-    return SK.map(k => res[kind][k] ?? '').join('\t');
+    return keys.map(k => res[kind][k] ?? '').join('\t');
   });
-  try { await navigator.clipboard.writeText(lines.join('\n')); toast(`${dates().length}日分をコピーしました`); }
+  try { await navigator.clipboard.writeText(lines.join('\n')); toast(`${dates().length}日分をコピーしました（${keys.map(k => SL[k]).join('・')}の順）`); }
   catch { toast('コピーできませんでした。表を選択してコピーしてください'); }
 }
 
@@ -1033,6 +1062,15 @@ function ckList(d) {
   return `<ul class="cks">${all.map(c => `<li><span class="${c.ok ? 'o' : 'x'}">${c.ok ? '✓' : '✗'}</span> [${esc(c.src)}] ${esc(c.name)} <span class="hint">（${esc(c.detail)}）</span></li>`).join('')}</ul>`;
 }
 
+function updCopyLabels() {
+  const L = state.scorecard?.layout, col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const lab = (kind, nm, def) => {
+    if (!L) return def;
+    const a = L[kind]; return `${nm}をコピー（${col(a[0][1])}〜${col(a[a.length - 1][1])}列：${a.map(([k]) => SL[k]).join('・')}）`;
+  };
+  $('cpS').textContent = lab('s', '売上', '売上をコピー（G〜L列）'); $('cpC').textContent = lab('c', '客数', '客数をコピー（O〜T列）');
+}
+
 // ===== スコアカード =====
 let scSeq = 0;
 async function openSC() { needLib('JSZip'); return Core.openScorecard(JSZip, state.scorecard.buf.slice(0)); }
@@ -1055,14 +1093,28 @@ async function renderSC() {
     if (!vv.ok) { st = `<span class="na">${esc(vv.pending ? vv.why[0] : '要確認：' + vv.why[0])}</span>`; can = false; }
     else if (res.s.tento == null) { st = '<span class="na">営業日報がないので書き込めません</span>'; can = false; }
     else if (!p.ok) { st = `<span class="na">${esc(p.why)}</span>`; can = false; }
+    else if (p.missing.some(m => res[m.kind][m.k])) { st = `<span class="na">スコアカードに列がないのに値があります：${esc(p.missing.filter(m => res[m.kind][m.k]).map(m => m.label).join('、'))}</span>`; can = false; }
     else {
       const a = state.answers[d];
       const where = `${esc(p.sheet.name)} の ${p.row}行目`;
-      if (p.store && !s.store && !r?.store) { st = `<span class="ow">画像からは店舗がわかりません。スコアカードが「${esc(p.store)}」で合っているか確認してからチェックしてください</span><br>${where}`; def = false; }
-      else if (p.store && s.store && Core.N(p.store) !== Core.N(s.store)) { st = `<span class="ow">店舗が違います（スコアカード：${esc(p.store)}）</span><br>${where}`; def = false; }
-      else if (same(a, res) && !(p.budget == null && r?.budget != null)) { st = `<span class="na">記入済み（同じ値）</span><br>${where}`; def = false; }
-      else if (a) { st = `<span class="ow">上書き：店頭 ${yen(a.s.tento)} → ${yen(res.s.tento)}</span><br>${where}`; }
-      else st = `<span class="new">新しく記入</span><br>${where}`;
+      const scStore = p.store || sc0.storeHint || '';
+      if (scStore && !s.store && !r?.store) { st = `<span class="ow">画像からは店舗がわかりません。スコアカードが「${esc(scStore)}」で合っているか確認してからチェックしてください</span><br>${where}`; def = false; }
+      else if (scStore && s.store && Core.N(scStore) !== Core.N(s.store)) { st = `<span class="ow">店舗が違います（スコアカード：${esc(scStore)}）</span><br>${where}`; def = false; }
+      else {
+        // すでに入っている値と比べる（空欄は記入、違う値は勝手に上書きしない）
+        const conf = [], blank = [];
+        for (const [kind, nm] of [['s', ''], ['c', '客数']]) for (const k of SK) {
+          if (p.missing.some(m => m.kind === kind && m.k === k)) continue;
+          const old = a?.[kind]?.[k], nw = res[kind][k];
+          if (old == null) { if (nw) blank.push(`${SL[k]}${nm}`); }
+          else if (old !== nw) conf.push(`${SL[k]}${nm} ${yen(old)} → ${yen(nw)}`);
+        }
+        const budgetBlank = p.budget == null && r?.budget != null;
+        if (conf.length) { st = `<span class="ow">すでに入っている値と違います（上書きするときだけチェック）：${esc(conf.join('、'))}</span><br>${where}`; def = false; }
+        else if (!a || (a.s.tento == null && a.c.tento == null)) st = `<span class="new">新しく記入</span><br>${where}`;
+        else if (blank.length || budgetBlank) st = `<span class="new">空欄を記入：${esc([...blank, ...(budgetBlank ? ['予算'] : [])].join('、'))}</span><br>${where}`;
+        else { st = `<span class="na">記入済み（同じ値）</span><br>${where}`; def = false; }
+      }
     }
     if (!can) state.pick[d] = null; else if (state.pick[d] == null) state.pick[d] = def;
     const bud = !p.ok ? '—' : r?.budget == null ? (p.budget != null ? `${yen(p.budget)}<span class="ok">入力済み</span>` : '<span class="miss">日報に予算なし</span>')
@@ -1105,7 +1157,7 @@ async function writeSC() {
         nCell++;
       }
     }
-    const log = done.map(r => r.ok ? `<li>${esc(dlabel(r.date))}：${esc(r.sheet)} の ${r.row}行目（${r.budgetWritten ? '予算 ' + esc(r.budgetCell) + '、' : ''}${esc(r.cells[0])}〜${esc(r.cells[5])}、${esc(r.cells[6])}〜${esc(r.cells[11])}）</li>` : `<li class="miss">${esc(dlabel(r.date))}：${esc(r.why)}</li>`).join('');
+    const log = done.map(r => r.ok ? `<li>${esc(dlabel(r.date))}：${esc(r.sheet)} の ${r.row}行目（${esc([...(r.budgetWritten ? [r.budgetCell] : []), ...r.cells.filter(c => c !== r.budgetCell)].sort((x, y) => x.length - y.length || x.localeCompare(y)).join('・'))}）</li>` : `<li class="miss">${esc(dlabel(r.date))}：${esc(r.why)}</li>`).join('');
     state.scorecard.buf = out.slice(0);
     const blob = new Blob([out]);
     const x = await readXLSX(blob); for (const a of x.answers) state.answers[a.date] = a;
@@ -1147,7 +1199,7 @@ document.addEventListener('paste', e => {
 });
 $('out').addEventListener('click', e => { const tr = e.target.closest('tr[data-d]'); if (tr) { state.sel = tr.dataset.d; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
 $('cpS').onclick = () => copy('s'); $('cpC').onclick = () => copy('c');
-$('clear').onclick = () => { Object.assign(state, { files: [], sales: {}, reports: {}, answers: {}, sel: null, scorecard: null, pick: {}, confirm: {}, py: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
+$('clear').onclick = () => { setTimeout(updCopyLabels, 0); Object.assign(state, { files: [], sales: {}, reports: {}, answers: {}, sel: null, scorecard: null, pick: {}, confirm: {}, py: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
 $('scGo').onclick = writeSC;
 setTimeout(loadPy, 300);
 { const t = new Date(Date.now() + 9 * 3600e3); $('shotDate').value = t.toISOString().slice(0, 10); }
