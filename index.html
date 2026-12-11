@@ -173,6 +173,14 @@ td.vd{min-width:7.5em}
 .vwbar button{background:var(--g);color:#fff}
 .vwsc{overflow:auto}.vwsc img{display:block;max-width:100%;height:auto}
 #files li>span:first-child{max-width:none;overflow:visible;white-space:nowrap;opacity:1}
+.vwsc .pdfpg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.vwsc img{display:block;max-width:100%;height:auto}
+.vwtab{padding:10px;min-width:min(900px,90vw)}
+.csvt{border-collapse:collapse;font-size:13px;width:auto}
+.csvt td{border:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
+.csvt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.csvt tr:nth-child(odd) td{background:var(--card)}
+.vwsc{min-height:120px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 20px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:600px){.drop{grid-template-columns:1fr;text-align:center}.drop svg{margin:0 auto}.drop .acts{justify-content:center}.kinds{justify-content:center}table{font-size:13px}th,td{padding:8px}}
@@ -184,7 +192,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-07 19:55</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-11 18:28</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
@@ -247,7 +255,7 @@ td.vd{min-width:7.5em}
   </details>
 </div></section>
 <div class="toast" id="toast"></div>
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="スクリーンショット"><div class="vwbox"><div class="vwbar"><span id="vwCap"></span><button type="button" id="vwClose">閉じる</button></div><div class="vwsc"><img id="vwImg" alt=""></div></div></div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="ファイルの中身"><div class="vwbox"><div class="vwbar"><span id="vwCap"></span><button type="button" id="vwClose">閉じる</button></div><div class="vwsc" id="vwBody"></div></div></div>
 
 <script>
 // 計算ロジック（ブラウザとNodeの両方で動く）
@@ -933,7 +941,9 @@ function renderFiles() {
   const kc = f => f.err ? 'k-err' : /^売上明細/.test(f.type) ? 'k-sales' : /^営業日報/.test(f.type) ? 'k-report' : /^スコアカード/.test(f.type) ? 'k-sc' : '';
   renderScInfo();
   const chip = f => { const i = state.files.indexOf(f);
-    const nm = f.img ? `<button type="button" class="vw" data-view="${i}" title="画像を見る">🖼 ${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`;
+    const ext = (f.name || '').toLowerCase().split('.').pop();
+    const ic = f.img ? '🖼' : ext === 'pdf' ? '📄' : ['csv', 'xlsx', 'xls', 'xlsm'].includes(ext) ? '📊' : '';
+    const nm = (f.img || ic) && f.file ? `<button type="button" class="vw" data-view="${i}" title="中身を見る">${ic} ${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`;
     const pend = f.pending ? `<span class="pd">日付がわかりませんでした。何日の画面ですか？</span><input type="date" class="pdate" data-pend="${i}" aria-label="${esc(f.name)}の日付"><button type="button" class="pok" data-pok="${i}">この日付にする</button>` : '';
     return `<li class="${kc(f)}${f.pending ? ' k-pend' : ''}" title="${esc(f.name)}"><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${nm}${f.err && f.note ? `<span class="e">${esc(f.note)}</span>` : ''}${pend}</li>`; };
   const shown = state.files.filter(f => f.zone !== 'sc' || f.err);
@@ -1037,7 +1047,7 @@ async function readImageClaude(file, date) {
 }
 
 async function handle(file, zone = 'data') {
-  const f = addFileRow(file.name || 'スクリーンショット'); f.zone = zone;
+  const f = addFileRow(file.name || 'スクリーンショット'); f.zone = zone; f.file = file;
   try {
     const ext = (file.name || '').toLowerCase().split('.').pop();
     let got = [];
@@ -1318,10 +1328,37 @@ $('files').addEventListener('click', e => {
   if (!state.sel) state.sel = d;
   renderFiles(); render();
 });
-function openViewer(i) {
-  const f = state.files[i]; if (!f?.img) return;
-  $('vwImg').src = f.img; $('vwImg').alt = f.name; $('vwCap').textContent = `${f.name}　${f.type}${f.date ? '　' + dlabel(f.date) : ''}`;
+async function openViewer(i) {
+  const f = state.files[i]; if (!f?.file && !f?.img) return;
+  const body = $('vwBody'); body.className = 'vwsc'; body.textContent = '読み込み中…';
+  $('vwCap').textContent = `${f.name}　${f.type}${f.date ? '　' + dlabel(f.date) : ''}`;
   $('viewer').hidden = false; $('vwClose').focus();
+  const ext = (f.name || '').toLowerCase().split('.').pop();
+  try {
+    if (f.img) { const im = new Image(); im.src = f.img; im.alt = f.name; body.replaceChildren(im); return; }
+    if (ext === 'pdf') {
+      needLib('pdfjsLib');
+      const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.file.arrayBuffer()), CMapReaderFactory: EmbeddedCMaps, cMapUrl: 'embedded/', cMapPacked: true, useWorkerFetch: false, isEvalSupported: false }).promise;
+      const out = [];
+      for (let n = 1; n <= Math.min(doc.numPages, 5); n++) {
+        const pg = await doc.getPage(n), vp = pg.getViewport({ scale: 2 });
+        const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; cv.className = 'pdfpg';
+        await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+        out.push(cv);
+      }
+      body.replaceChildren(...out);
+      if (doc.numPages > 5) body.append(Object.assign(document.createElement('p'), { textContent: `（全${doc.numPages}ページのうち5ページまで表示）`, className: 'hint' }));
+      return;
+    }
+    let rows;
+    if (ext === 'csv') rows = await readCSV(f.file);
+    else { needLib('XLSX'); const wb = XLSX.read(await f.file.arrayBuffer(), { cellDates: true }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }); }
+    rows = rows.filter(r => r.some(v => String(v).trim() !== '')).slice(0, 400);
+    const w = Math.max(...rows.map(r => r.length));
+    const t = document.createElement('table'); t.className = 'csvt';
+    t.innerHTML = rows.map(r => `<tr>${Array.from({ length: w }, (_, k) => { const v = String(r[k] ?? ''); return `<td class="${/^-?[\d,]+(\.\d+)?$/.test(v.trim()) ? 'n' : ''}">${esc(v)}</td>`; }).join('')}</tr>`).join('');
+    body.className = 'vwsc vwtab'; body.replaceChildren(t);
+  } catch (e) { body.textContent = '中身を表示できませんでした：' + (e.message || e); }
 }
 $('vwClose').onclick = () => { $('viewer').hidden = true; };
 $('viewer').addEventListener('click', e => { if (e.target.id === 'viewer') $('viewer').hidden = true; });
