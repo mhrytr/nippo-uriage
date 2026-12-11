@@ -161,6 +161,9 @@ td.vd{min-width:7.5em}
 #files>li.fd>ul>li>span:nth-child(2){max-width:24ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7;font-size:13px}
 #files li.miss2{border-left:4px dashed rgba(255,111,89,.8)!important;background:transparent!important;border:1px dashed rgba(230,245,200,.3);color:#ffc2b8;font-size:13px}
 @media(max-width:600px){#files>li.fd{grid-template-columns:1fr;gap:4px}.fdd{padding-top:0}}
+.rm{margin-left:auto;flex:none;min-height:0;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(230,245,200,.35);background:rgba(0,0,0,.2);color:#fff;font-size:17px;line-height:1;cursor:pointer;opacity:.85}
+.rm:hover,.rm:focus-visible{background:var(--coral);border-color:var(--coral);opacity:1}
+.rm.rmsc{width:auto;height:auto;margin:8px 0 0;padding:5px 12px;border-radius:999px;font-size:13px}
 .vw{background:transparent;border:0;color:#fff;min-height:0;padding:0;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:zoom-in;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
 #files li.k-pend{border-left-color:#ffd166;background:rgba(255,209,102,.12)!important;outline:1px dashed rgba(255,209,102,.7)}
 .pd{color:#ffd166;font-weight:700;font-size:13px}
@@ -192,7 +195,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-11 18:28</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-11 18:35</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
@@ -945,7 +948,7 @@ function renderFiles() {
     const ic = f.img ? '🖼' : ext === 'pdf' ? '📄' : ['csv', 'xlsx', 'xls', 'xlsm'].includes(ext) ? '📊' : '';
     const nm = (f.img || ic) && f.file ? `<button type="button" class="vw" data-view="${i}" title="中身を見る">${ic} ${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`;
     const pend = f.pending ? `<span class="pd">日付がわかりませんでした。何日の画面ですか？</span><input type="date" class="pdate" data-pend="${i}" aria-label="${esc(f.name)}の日付"><button type="button" class="pok" data-pok="${i}">この日付にする</button>` : '';
-    return `<li class="${kc(f)}${f.pending ? ' k-pend' : ''}" title="${esc(f.name)}"><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${nm}${f.err && f.note ? `<span class="e">${esc(f.note)}</span>` : ''}${pend}</li>`; };
+    return `<li class="${kc(f)}${f.pending ? ' k-pend' : ''}" title="${esc(f.name)}"><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${nm}${f.err && f.note ? `<span class="e">${esc(f.note)}</span>` : ''}${pend}${f.done ? `<button type="button" class="rm" data-rm="${i}" title="このファイルを外す" aria-label="${esc(f.name)}を外す">×</button>` : ''}</li>`; };
   const shown = state.files.filter(f => f.zone !== 'sc' || f.err);
   const dated = shown.filter(f => f.date && !f.err), other = shown.filter(f => (!f.date || f.err) && !f.pending), pend = shown.filter(f => f.pending);
   const order = f => /^売上明細/.test(f.type) ? 0 : 1;
@@ -1055,7 +1058,7 @@ async function handle(file, zone = 'data') {
     if (file.type.startsWith('image/')) {
       f.img = URL.createObjectURL(file);
       const r = await readImage(file, f);
-      if (!r.date) { f.pending = r; f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像）'; renderFiles(); render(); return; }
+      if (!r.date) { f.pending = r; f.done = true; f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像）'; renderFiles(); render(); return; }
       got = [r];
     }
     else if (ext === 'csv') { const s = Core.parseSales(await readCSV(file)); if (!s) throw new Error('売上明細の形式ではありません'); got = [s]; }
@@ -1068,11 +1071,12 @@ async function handle(file, zone = 'data') {
       got = zone === 'sc' ? [] : x.sales;
       if (zone === 'sc') { state.answers = {}; state.pick = {}; }
       for (const a of (zone === 'sc' ? x.answers : [])) state.answers[a.date] = a;
-      if (zone === 'sc') { state.scorecard = { name: file.name, buf, layout: x.layout, storeHint: storeFromName(file.name) }; updCopyLabels(); }
+      if (zone === 'sc') { state.files.filter(o => o !== f && o.zone === 'sc').forEach(o => state.files.splice(state.files.indexOf(o), 1)); state.scorecard = { name: file.name, buf, layout: x.layout, storeHint: storeFromName(file.name), f }; updCopyLabels(); }
       const stores = [...new Set(x.answers.map(a => a.store).filter(Boolean))];
       if (zone === 'sc') { f.type = 'スコアカード'; f.note = `${stores[0] || ''} ${x.answers.length}日分`.trim(); }
       if (!x.sales.length && !x.answers.length) throw new Error('読み取れる表がありませんでした');
     } else throw new Error('対応していない形式です');
+    f.got = got;
     for (const g of got) {
       (g.kind === 'sales' ? state.sales : state.reports)[g.date] = g;
       f.type = (g.kind === 'sales' ? '売上明細' : '営業日報') + (g.fromImage ? (g.dateFrom === 'screen' ? '（画像・日付は画面から）' : g.dateFrom === 'manual' ? '（画像・日付は手入力）' : '（画像）') : '');
@@ -1081,7 +1085,26 @@ async function handle(file, zone = 'data') {
       if (!state.sel) state.sel = g.date;
     }
   } catch (e) { f.type = 'エラー'; f.note = e.message || String(e); f.err = true; }
+  f.done = true;
   renderFiles(); render();
+}
+// 間違えて入れたファイルを外す（同じ日の同じ種類の別ファイルが残っていれば、そちらに戻す）
+function removeFile(f) {
+  const i = state.files.indexOf(f); if (i < 0) return;
+  state.files.splice(i, 1);
+  if (f.img) URL.revokeObjectURL(f.img);
+  const touched = new Set();
+  for (const g of f.got || []) {
+    const m = g.kind === 'sales' ? state.sales : state.reports;
+    if (m[g.date] !== g) continue;
+    delete m[g.date]; touched.add(g.date);
+    const alt = state.files.flatMap(x => x.got || []).filter(x => x.kind === g.kind && x.date === g.date).pop();
+    if (alt) m[g.date] = alt;
+  }
+  for (const d of touched) { delete state.confirm[d]; delete state.pick[d]; }
+  if (state.scorecard?.f === f) { state.scorecard = null; state.answers = {}; state.pick = {}; updCopyLabels(); }
+  const ds = dates(); if (!ds.includes(state.sel)) state.sel = ds[0] || null;
+  renderFiles(); render(); toast(`「${f.name}」を外しました`);
 }
 function handleAll(list, zone = 'data') { [...list].reduce((p, file) => p.then(() => handle(file, zone)), Promise.resolve()); }
 
@@ -1312,11 +1335,13 @@ function renderScInfo() {
   if (!sc) { el.className = 'scinfo'; el.textContent = err?.err ? '読み込めませんでした（下の赤い表示を確認）' : 'まだ入っていません'; return; }
   const L = sc.layout, cl = i => String.fromCharCode(65 + i);
   el.className = 'scinfo ok';
-  el.innerHTML = `<b>✓ ${esc(sc.name)}</b><br>${esc(sc.storeHint || Object.values(state.answers).find(a => a.store)?.store || '')}${L ? `　売上 ${cl(L.s[0][1])}〜${cl(L.s[L.s.length - 1][1])}列・客数 ${cl(L.c[0][1])}〜${cl(L.c[L.c.length - 1][1])}列` : ''}<br><span>別のスコアカードを入れると入れ替わります</span>`;
+  el.innerHTML = `<b>✓ ${esc(sc.name)}</b><br>${esc(sc.storeHint || Object.values(state.answers).find(a => a.store)?.store || '')}${L ? `　売上 ${cl(L.s[0][1])}〜${cl(L.s[L.s.length - 1][1])}列・客数 ${cl(L.c[0][1])}〜${cl(L.c[L.c.length - 1][1])}列` : ''}<br><span>別のスコアカードを入れると入れ替わります</span><br><button type="button" class="rm rmsc" id="scRm" title="スコアカードを外す">× 外す</button>`;
+  $('scRm').onclick = () => removeFile(sc.f);
 }
 
 // 日付がわからなかったスクショ：日付を入れて計算に加える／画像を見る
 $('files').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]'); if (rm) { removeFile(state.files[+rm.dataset.rm]); return; }
   const v = e.target.closest('[data-view]'); if (v) { openViewer(+v.dataset.view); return; }
   const ok = e.target.closest('[data-pok]'); if (!ok) return;
   const f = state.files[+ok.dataset.pok], inp = document.querySelector(`[data-pend="${ok.dataset.pok}"]`);
@@ -1324,7 +1349,7 @@ $('files').addEventListener('click', e => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) { toast('日付を入れてください'); inp?.focus(); return; }
   const r = f.pending; r.date = d; r.dateFrom = 'manual';
   (r.kind === 'sales' ? state.sales : state.reports)[d] = r;
-  delete f.pending; f.date = d; f.note = dlabel(d); f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像・日付は手入力）';
+  delete f.pending; f.got = [r]; f.date = d; f.note = dlabel(d); f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像・日付は手入力）';
   if (!state.sel) state.sel = d;
   renderFiles(); render();
 });
