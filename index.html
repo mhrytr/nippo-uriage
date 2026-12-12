@@ -195,7 +195,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-11 18:35</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-12 17:33</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
@@ -298,6 +298,8 @@ td.vd{min-width:7.5em}
     if (N(head[0]) !== '店舗コード') return null;
     const dm = String(head[6] || '').match(/(\d{4})(\d{2})(\d{2})/);
     if (!dm) return null;
+    const de = String(head[8] || '').match(/(\d{4})(\d{2})(\d{2})/);
+    if (de && de[0] !== dm[0]) throw new Error(`この売上明細は ${+dm[2]}/${+dm[3]}〜${+de[2]}/${+de[3]} の期間の合計です。1日ずつ（開始日と終了日を同じ日にして）出力したファイルを入れてください`);
     const out = { kind: 'sales', date: fmtDate(dm[1], +dm[2], +dm[3]), code: String(head[1] || ''), store: String(head[3] || '').trim(), ch: {}, checks: [] };
     const kv = {};
     const r4 = rows.find(r => N(r[0]) === '現金売上') || [];
@@ -318,16 +320,23 @@ td.vd{min-width:7.5em}
       }
       groups.push({ items, tot });
     }
-    const ck = out.checks;
-    chk(ck, '現金売上 = POS + KIOSK', cash === pos + kiosk, `${cash} / ${pos}+${kiosk}`);
-    chk(ck, '税込売上 = 現金 + 現金外', total === cash + noncash, `${total} / ${cash}+${noncash}`);
-    const gsum = groups.reduce((a, g) => a + (g.tot ? g.tot[1] : 0), 0);
-    chk(ck, '現金外 = 各支払いの「計」の合計', noncash === gsum, `${noncash} / ${gsum}`);
-    ['商品券', 'クレジット', '売掛', '電子マネー'].forEach((name, g) => {
-      const { items, tot } = groups[g]; if (!tot) return;
-      const sn = items.reduce((a, i) => a + i[1], 0), sa = items.reduce((a, i) => a + i[2], 0);
-      chk(ck, `${name}の計 = 内訳の合計`, tot[0] === sn && tot[1] === sa, `${tot[0]}件 ${tot[1]} / ${sn}件 ${sa}`);
-    });
+    // 照合チェック（手で数字を直したときも、直した値で計算し直せるように関数にしておく）
+    let chItems = new Set();
+    out.mkChecks = () => {
+      const ck = [];
+      chk(ck, '現金売上 = POS + KIOSK', cash === pos + kiosk, `${cash} / ${pos}+${kiosk}`);
+      chk(ck, '税込売上 = 現金 + 現金外', total === cash + noncash, `${total} / ${cash}+${noncash}`);
+      const gsum = groups.reduce((a, g) => a + (g.tot ? g.tot[1] : 0), 0);
+      chk(ck, '現金外 = 各支払いの「計」の合計', noncash === gsum, `${noncash} / ${gsum}`);
+      ['商品券', 'クレジット', '売掛', '電子マネー'].forEach((name, g) => {
+        const { items, tot } = groups[g]; if (!tot) return;
+        let sn = 0, sa = 0;
+        for (const i of items) if (g !== 2 || !chItems.has(i)) { sn += i[1]; sa += i[2]; }
+        if (g === 2) for (const c of CH) { sn += out.ch[c.k]?.n || 0; sa += out.ch[c.k]?.amt || 0; }
+        chk(ck, `${name}の計 = 内訳の合計`, tot[0] === sn && tot[1] === sa, `${tot[0]}件 ${tot[1]} / ${sn}件 ${sa}`);
+      });
+      return ck;
+    };
     out.cross = { gift: groups[0].tot ? groups[0].tot[1] : 0, credit: groups[1].tot ? groups[1].tot[1] : 0, ure: groups[2].tot ? groups[2].tot[1] : 0, emoney: groups[3].tot ? groups[3].tot[1] : 0 };
     const ure = groups[2].items;
     // 売掛の項目名を見分ける（表記ゆれに強く：大文字小文字・長音・空白を無視）
@@ -347,12 +356,17 @@ td.vd{min-width:7.5em}
       if (!k) { if (it[1] || it[2]) unknown.push(it[0]); continue; }
       if (k[0] !== 'other') hits[k[0]].push(it);
     }
+    // DiDi は宅配だがスコアカードに列がない → 0以外なら確認してもらう
+    out.notes = [];
+    for (const it of ure) if (key(it[0]) === 'didi' && (it[1] || it[2])) out.notes.push(`売掛に DiDi の売上（${it[1]}件 ${it[2]}円）があります。スコアカードに DiDi の列がないため、店頭に含めて計算しています。会社のルールと合っているか確認してください`);
     if (unknown.length) throw new Error(`売掛に、見分けられない項目（${unknown.join('、')}）の売上があります。間違ってmobileやUberを0にしないよう、読み取りを止めました`);
     for (const c of CH) {
       if (hits[c.k].length > 1) throw new Error(`売掛に「${c.label}」の行が複数あります`);
       const h = hits[c.k][0];
       out.ch[c.k] = h ? { n: h[1], amt: h[2] } : { n: 0, amt: 0 };
+      if (h) chItems.add(h);
     }
+    out.checks = out.mkChecks();
     return out;
   }
 
@@ -363,6 +377,15 @@ td.vd{min-width:7.5em}
     if (!all.includes('営業日報')) return null;
     const dm = all.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
     const out = { kind: 'report', date: dm ? fmtDate(dm[1], +dm[2], +dm[3]) : null, checks: [] };
+    // 期間が「日」の1日分であること（週・月などの合計を1日分として使わない）
+    const dl = t.find(o => o.n === '日付:' || o.n === '日付');
+    if (dl) {
+      const line = t.filter(o => Math.abs(o.y - dl.y) < 3 && o.x > dl.x && o.x < dl.x + 300).sort((a, b) => a.x - b.x);
+      const ls = line.map(o => o.n).join(''), per = ls.match(/^\D*/)[0];
+      if (per && per !== '日') throw new Error(`この営業日報は「${per}」単位で出力されています。期間を「日」にして1日分ずつ出力したPDFを入れてください`);
+      const ds = [...new Set(ls.match(/\d{4}\/\d{1,2}\/\d{1,2}/g) || [])];
+      if (ds.length > 1) throw new Error(`この営業日報には複数の日付（${ds.join('、')}）があります。1日分ずつ出力したPDFを入れてください`);
+    }
     const store = t.find(o => /店$/.test(o.n) && o.n.length > 3 && !/^(日計|累計)/.test(o.n));
     if (store) out.store = store.s.trim();
     const isNum = s => /^-?[\d,]+(\.\d+)?$/.test(s);
@@ -395,15 +418,20 @@ td.vd{min-width:7.5em}
       const left = l => { const L = one(l).filter(o => o.x < 90); if (L.length !== 1) throw 0; return yenInt(cell(L[0], 90, 170, l)); };
       out.cross = { gift: left('商品券'), credit: left('クレジット'), emoney: left('電子マネー'), ure: left('売掛金') };
     } catch { /* なし */ }
-    const ck = out.checks;
-    chk(ck, '純売上 + 消費税 = 総売上(税込)', net + tax === gross, `${net}+${tax} / ${gross}`);
-    chk(ck, '純売上 = 表の売上実績', net === act, `${net} / ${act}`);
-    // 計画比(%・小数1桁) を整数で検算：|net*1000/budget − ratio*10| ≤ 1
-    const r10 = Math.round(parseFloat(ratio.replace(/,/g, '')) * 10);
-    const lo = Math.floor(net * 1000 / budget), okR = budget > 0 && (Math.abs(lo - r10) <= 1 || Math.abs(lo + 1 - r10) <= 1);
-    chk(ck, '売上計画比 = 実績 ÷ 予算（予算の読み取り確認）', okR, `${(net * 100 / budget).toFixed(2)}% / ${ratio}%`);
-    // 客単価 = 純売上 ÷ 客数（四捨五入/切り捨ての差を許容して ±1円未満）
-    chk(ck, '客単価 = 純売上 ÷ 客数（客数の読み取り確認）', customers > 0 && Math.abs(net - unit * customers) < customers, `${(net / customers).toFixed(2)} / ${unit}`);
+    // 照合チェック（手で直した純売上・予算・客数でも計算し直せるように関数にしておく）
+    out.mkChecks = () => {
+      const ck = [], net = out.net, budget = out.budget, customers = out.customers;
+      chk(ck, '純売上 + 消費税 = 総売上(税込)', net + tax === gross, `${net}+${tax} / ${gross}`);
+      chk(ck, '純売上 = 表の売上実績', net === act, `${net} / ${act}`);
+      // 計画比(%・小数1桁) を整数で検算：|net*1000/budget − ratio*10| ≤ 1
+      const r10 = Math.round(parseFloat(ratio.replace(/,/g, '')) * 10);
+      const lo = Math.floor(net * 1000 / budget), okR = budget > 0 && (Math.abs(lo - r10) <= 1 || Math.abs(lo + 1 - r10) <= 1);
+      chk(ck, '売上計画比 = 実績 ÷ 予算（予算の読み取り確認）', okR, budget > 0 ? `${(net * 100 / budget).toFixed(2)}% / ${ratio}%` : `予算 ${budget}`);
+      // 客単価 = 純売上 ÷ 客数（四捨五入/切り捨ての差を許容して ±1円未満）
+      chk(ck, '客単価 = 純売上 ÷ 客数（客数の読み取り確認）', customers > 0 && Math.abs(net - unit * customers) < customers, customers > 0 ? `${(net / customers).toFixed(2)} / ${unit}` : `客数 ${customers}`);
+      return ck;
+    };
+    out.checks = out.mkChecks();
     return out;
   }
 
@@ -432,7 +460,7 @@ td.vd{min-width:7.5em}
 
   // 税抜 = 税込 − 消費税(8%・1円未満切り捨て)
   // 税抜 = 税込 − 消費税(8/108・1円未満切り捨て)。整数だけで計算する
-  const exTax = v => { const t = v * 8; return v - (t - (t % 108)) / 108; };
+  const exTax = v => { const t = v * 8, r = ((t % 108) + 108) % 108; return v - (t - r) / 108; }; // Python の (v*8)//108 と同じ（マイナスでも切り捨て）
   function compute(sales, report) {
     const r = { s: {}, c: {} };
     let subS = 0, subC = 0;
@@ -514,9 +542,13 @@ td.vd{min-width:7.5em}
   }
   function findDateRow(info, date) {
     const want = String(serial(date));
-    const re = /<c\b[^>]*?\sr="C(\d+)"[^>]*?>[\s\S]*?<v>([\d.]+)<\/v>[\s\S]*?<\/c>/g;
-    for (const m of info.xml.matchAll(re)) if (+m[1] > info.header && String(Math.round(+m[2])) === want) return +m[1];
-    return null;
+    const hits = [];
+    for (const m of info.xml.matchAll(cellRe)) {
+      if (m[1] !== 'C' || +m[2] <= info.header) continue;
+      const v = m[0].match(/<v>([\d.]+)<\/v>/);
+      if (v && String(Math.round(+v[1])) === want) hits.push(+m[2]);
+    }
+    return hits.length === 1 ? hits[0] : null;
   }
   // 書き込み先の確認（書き込まない）
   async function planScorecard(sc, date) {
@@ -526,7 +558,7 @@ td.vd{min-width:7.5em}
     if (!info.cols) return { ok: false, why: `「${sh.name}」に見出し行が見つかりません` };
     if (!info.cols.s.tento || !info.cols.c.tento) return { ok: false, why: `「${sh.name}」に店頭の列が見つかりません` };
     const r = findDateRow(info, date);
-    if (!r) return { ok: false, why: `「${sh.name}」にこの日付の行がありません` };
+    if (!r) return { ok: false, why: `「${sh.name}」にこの日付の行が見つかりません（または同じ日付の行が2つ以上あります）` };
     let budget = null;
     if (info.budgetCol) {
       const row = rowXml(info.xml, r);
@@ -555,12 +587,12 @@ td.vd{min-width:7.5em}
       p.info.dirty = true;
       done.push({ date: e.date, ok: true, sheet: p.sheet.name, row: p.row, cells: Object.keys(vals).map(c => c + p.row), vals: { ...vals }, store: p.store || '', budgetWritten, budgetCell: p.budgetCol ? p.budgetCol + p.row : null });
     }
-    for (const sh of sc.sheets) { const info = sc.cache[sh.path]; if (info?.dirty) { sc.zip.file(sh.path, info.xml); info.dirty = false; } }
+    for (const sh of sc.sheets) { const info = sc.cache[sh.path]; if (info?.dirty) { sc.zip.file(sh.path, info.xml, { createFolders: false }); info.dirty = false; } }
     // 開いたときに数式を再計算させる
     let wb = sc.wb;
     if (/<calcPr\b/.test(wb)) wb = wb.replace(/<calcPr\b([^>]*?)\s*(\/?)>/, (m, a, sl) => `<calcPr${a.replace(/\sfullCalcOnLoad="[^"]*"/, '')} fullCalcOnLoad="1"${sl ? '/' : ''}>`);
     else wb = wb.replace('</workbook>', '<calcPr fullCalcOnLoad="1"/></workbook>');
-    sc.wb = wb; sc.zip.file('xl/workbook.xml', wb);
+    sc.wb = wb; sc.zip.file('xl/workbook.xml', wb, { createFolders: false });
     return done;
   }
 
@@ -805,7 +837,8 @@ td.vd{min-width:7.5em}
     }
     const out = { kind: 'report', net, tax, taxIncl: gross, budget, customers, unit, fromImage: true, checks: [],
       cross: { gift, credit, emoney, ure } };
-    const ck = out.checks;
+    out.mkChecks = () => {
+    const ck = [], net = out.net, budget = out.budget, customers = out.customers;
     chk(ck, '純売上 + 消費税 = 総売上(税込)', net + tax === gross, `${net}+${tax} / ${gross}`);
     chk(ck, '純売上 = 表の売上実績', net === act, `${net} / ${act}`);
     chk(ck, '現金売上 = POS + KIOSK', cash === pos + kiosk, `${cash} / ${pos}+${kiosk}`);
@@ -818,6 +851,9 @@ td.vd{min-width:7.5em}
     chk(ck, '客単価 = 純売上 ÷ 客数（四捨五入）', Math.floor((net * 2 + customers) / (customers * 2)) === unit, `${(net / customers).toFixed(2)} / ${unit}`);
     if (slotSum != null) chk(ck, '時間帯別の客数の合計 = 客数', slotSum === customers, `${slotSum} / ${customers}`);
     else chk(ck, '時間帯別の客数の表が見つかる', false, '画像に時間帯別の表がありません');
+    return ck;
+    };
+    out.checks = out.mkChecks();
     return out;
   }
 
@@ -866,20 +902,34 @@ td.vd{min-width:7.5em}
       groups[g] = { tot, items, sn, sa };
     }
     const out = { kind: 'sales', taxIncl: total, cash: cashTot, ch: {}, checks: [], fromImage: true, store: '' };
-    const ck = out.checks;
+    const map = { uber: 'Uber', demae: '出前', menu: 'menu', wolt: 'Wolt', mobile: 'モバイルオーダー' };
+    const chLabels = new Set(Object.values(map));
+    out.mkChecks = () => {
+    const ck = [];
     chk(ck, '現金売上 = POS + KIOSK', cashTot === pos + kiosk, `${cashTot} / ${pos}+${kiosk}`);
     chk(ck, '税込売上 = 現金 + 現金外', total === cashTot + noncash, `${total} / ${cashTot}+${noncash}`);
     const gsum = Object.values(groups).reduce((a, g) => a + g.tot[1], 0);
     chk(ck, '現金外 = 各支払いの「計」の合計', noncash === gsum, `${noncash} / ${gsum}`);
-    for (const [g, v] of Object.entries(groups)) chk(ck, `${g}の計 = 内訳の合計`, v.tot[0] === v.sn && v.tot[1] === v.sa, `${v.tot[0]}件 ${v.tot[1]} / ${v.sn}件 ${v.sa}`);
-    const map = { uber: 'Uber', demae: '出前', menu: 'menu', wolt: 'Wolt', mobile: 'モバイルオーダー' };
+    for (const [g, v] of Object.entries(groups)) {
+      let sn = v.sn, sa = v.sa;
+      if (g === '売掛') { // 手で直した Uber・mobile などの値で計算し直す
+        sn = 0; sa = 0;
+        for (const i of v.items) if (!chLabels.has(i.label)) { sn += i.n; sa += i.amt; }
+        for (const k of Object.keys(map)) { sn += out.ch[k]?.n || 0; sa += out.ch[k]?.amt || 0; }
+      }
+      chk(ck, `${g}の計 = 内訳の合計`, v.tot[0] === sn && v.tot[1] === sa, `${v.tot[0]}件 ${v.tot[1]} / ${sn}件 ${sa}`);
+    }
+    const unl = groups['売掛'].items.filter(i => !i.label && (i.n || i.amt));
+    chk(ck, '売掛の内訳（0以外の行）の項目名がすべて見分けられる', unl.length === 0, unl.length ? `見分けられない行が${unl.length}行` : 'すべて見分けられた');
+    return ck;
+    };
     for (const [k, lab] of Object.entries(map)) {
       const hit = groups['売掛'].items.filter(i => i.label === lab);
       if (hit.length > 1) throw new Error(`画像の売掛に「${lab}」が複数あります`);
       out.ch[k] = hit.length ? { n: hit[0].n, amt: hit[0].amt } : { n: 0, amt: 0 };
     }
-    const unl = groups['売掛'].items.filter(i => !i.label && (i.n || i.amt));
-    chk(ck, '売掛の内訳（0以外の行）の項目名がすべて見分けられる', unl.length === 0, unl.length ? `見分けられない行が${unl.length}行` : 'すべて見分けられた');
+    out.checks = out.mkChecks();
+    out.notes = groups['売掛'].items.filter(i => /^didi$/i.test(i.label || '') && (i.n || i.amt)).map(i => `売掛に DiDi の売上（${i.n}件 ${i.amt}円）があります。スコアカードに DiDi の列がないため、店頭に含めて計算しています。会社のルールと合っているか確認してください`);
     out.cross = { gift: groups['商品券'].tot[1], credit: groups['クレジット'].tot[1], emoney: groups['電子マネー'].tot[1] + groups['電子マネー(連動)'].tot[1], ure: groups['売掛'].tot[1] };
     return out;
   }
@@ -965,7 +1015,21 @@ async function readCSV(file) {
   const buf = await file.arrayBuffer();
   let txt = new TextDecoder('utf-8').decode(buf);
   if (txt.includes(String.fromCharCode(0xFFFD)) || !txt.normalize('NFKC').includes('店舗コード')) txt = new TextDecoder('shift-jis').decode(buf);
-  return txt.split(/\r?\n/).map(l => l.split(','));
+  return parseCSV(txt.replace(/^\uFEFF/, ''));
+}
+// CSV を行・列に分ける（"…" で囲まれた値の中のカンマ・改行にも対応）
+function parseCSV(txt) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"' && f === '') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows;
 }
 
 function needLib(name) { if (!window[name]) throw new Error('読み込み用のライブラリがまだ準備中です。数秒後にもう一度入れてください。'); }
@@ -1084,7 +1148,12 @@ async function handle(file, zone = 'data') {
       f.date = f.date && f.date < g.date ? f.date : g.date;
       if (!state.sel) state.sel = g.date;
     }
-  } catch (e) { f.type = 'エラー'; f.note = e.message || String(e); f.err = true; }
+  } catch (e) {
+    let m = e.message || String(e);
+    if (/Invalid PDF|PDF header|password|Missing PDF|InvalidPDF/i.test(m)) m = 'PDFを開けませんでした。ファイルが壊れているか、パスワード付きのPDFです。Tasty Qubeからもう一度ダウンロードしてください';
+    else if (/zip|end of central directory|Corrupted|Unsupported/i.test(m)) m = 'ファイルを開けませんでした。壊れているか、対応していない形式です（xlsxで保存し直してください）';
+    f.type = 'エラー'; f.note = m; f.err = true;
+  }
   f.done = true;
   renderFiles(); render();
 }
@@ -1158,6 +1227,7 @@ function renderDetail() {
   if (s && r && !sameStore(s.store, r.store)) warns.push(`店舗が違います：明細「${s.store}」／日報「${r.store}」`);
   if (s?.taxIncl && r?.taxIncl && s.taxIncl !== r.taxIncl) warns.push(`税込売上が合いません：明細 ${yen(s.taxIncl)}円／日報 ${yen(r.taxIncl)}円。別の日や別の店のファイルかもしれません。`);
   if (s?.fromImage || r?.fromImage) warns.push('画像から読み取った数字があります。下の値が帳票と合っているか確認してください。');
+  warns.push(...specialNotes(d));
   const chs = Core.CH.map(c => inp(`s-${c.k}-amt`, `${c.label} 税込金額`, s?.ch?.[c.k]?.amt ?? 0) + inp(`s-${c.k}-n`, `${c.label} 件数`, s?.ch?.[c.k]?.n ?? 0)).join('');
   $('detail').innerHTML = `<div class="detail"><h3>${esc(dlabel(d))} の入力値</h3><p class="hint" style="margin:0">数字を直すと、上の表がすぐ計算し直されます。</p>
     ${warns.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
@@ -1175,10 +1245,12 @@ function onEdit(e) {
   if (id.startsWith('r-')) {
     const r = state.reports[d] ||= { kind: 'report', date: d, net: null, customers: null, budget: null };
     r[{ 'r-net': 'net', 'r-cust': 'customers', 'r-budget': 'budget' }[id]] = v; r.edited = true;
+    if (r.mkChecks) r.checks = r.mkChecks(); // 直した値で照合し直す
   } else {
     const [, k, f] = id.split('-');
     const s = state.sales[d] ||= { kind: 'sales', date: d, store: state.reports[d]?.store || '', ch: Object.fromEntries(Core.CH.map(c => [c.k, { n: 0, amt: 0 }])) };
     s.ch[k][f] = v ?? 0; s.edited = true;
+    if (s.mkChecks) s.checks = s.mkChecks(); // 直した値で照合し直す
   }
   const keep = id; render(); const el = $(keep); if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); }
 }
@@ -1263,7 +1335,13 @@ function runPy() {
   render();
 }
 const CROSS = [['gift', '商品券'], ['credit', 'クレジット'], ['emoney', '電子マネー'], ['ure', '売掛（金）']];
-function needConfirm(d) { const s = state.sales[d], r = state.reports[d]; return !!(s?.fromImage || r?.fromImage || s?.manual || r?.manual || s?.edited || r?.edited); }
+function specialNotes(d) {
+  const s = state.sales[d], out = [...(s?.notes || [])];
+  const neg = Core.CH.filter(c => (s?.ch?.[c.k]?.amt || 0) < 0 || (s?.ch?.[c.k]?.n || 0) < 0).map(c => c.label);
+  if (neg.length) out.push(`${neg.join('・')} にマイナス（返品・取消など）があります。税抜は「税込 − 税込×8/108 の切り捨て」で計算しています。会社のルールと合っているか確認してください`);
+  return out;
+}
+function needConfirm(d) { const s = state.sales[d], r = state.reports[d]; return !!(s?.fromImage || r?.fromImage || s?.manual || r?.manual || s?.edited || r?.edited || specialNotes(d).length); }
 function verdict(d) {
   const s = state.sales[d], r = state.reports[d];
   if (!s) return { ok: false, why: ['売上明細がありません'] };
@@ -1465,6 +1543,7 @@ async function writeSC() {
     if (bad.length) throw new Error('確認できていない日があります：' + bad.map(dlabel).join('、'));
     const entries = ds.map(d => ({ date: d, budget: state.reports[d]?.budget ?? null, ...Core.compute(state.sales[d], state.reports[d]) })).filter(e => e.s.tento != null);
     const done = await Core.writeScorecard(sc, entries);
+    if (!done.some(r => r.ok)) throw new Error(done.map(r => `${dlabel(r.date)}：${r.why}`).join('／') || '書き込める日がありません');
     const out = await sc.zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     // 書き込んだファイルを読み直して、すべてのセルが狙った値になっているか確認
     needLib('XLSX');
