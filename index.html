@@ -195,7 +195,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-12 17:33</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-12 17:52</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></li>
@@ -1232,7 +1232,7 @@ function renderDetail() {
   $('detail').innerHTML = `<div class="detail"><h3>${esc(dlabel(d))} の入力値</h3><p class="hint" style="margin:0">数字を直すと、上の表がすぐ計算し直されます。</p>
     ${warns.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
     ${ckList(d)}
-    ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" style="width:22px;min-height:22px;height:22px" ${state.confirm[d] ? 'checked' : ''}> ${(state.sales[d]?.dateFrom === 'manual' || state.reports[d]?.dateFrom === 'manual') ? `スクリーンショットの営業日が ${esc(dlabel(d))} で正しいこと、` : ''}下の数字が帳票と合っていることを確認した</label>` : ''}
+    ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" style="width:22px;min-height:22px;height:22px" ${state.confirm[d] ? 'checked' : ''}> ${(state.sales[d]?.dateFrom === 'manual' || state.reports[d]?.dateFrom === 'manual') ? `スクリーンショットの営業日が ${esc(dlabel(d))} で正しいこと、` : ''}${specialNotes(d).length ? '上の注意の内容と、' : ''}下の数字が帳票と合っていることを確認した</label>` : ''}
     <div class="grid">${inp('r-net', '純売上（営業日報）', r?.net)}${inp('r-budget', '予算（営業日報の計画）', r?.budget)}${inp('r-cust', '客数・実績（営業日報）', r?.customers)}${chs}</div></div>`;
   $('detail').querySelectorAll('.grid input').forEach(el => el.addEventListener('input', onEdit));
   const cf = $('conf'); if (cf) cf.onchange = () => { state.confirm[d] = cf.checked; render(); };
@@ -1341,6 +1341,16 @@ function specialNotes(d) {
   if (neg.length) out.push(`${neg.join('・')} にマイナス（返品・取消など）があります。税抜は「税込 − 税込×8/108 の切り捨て」で計算しています。会社のルールと合っているか確認してください`);
   return out;
 }
+// 確認チェックが必要な理由（画面に出す短い言葉）
+function confirmReasons(d) {
+  const s = state.sales[d], r = state.reports[d], out = [];
+  if (s?.fromImage || r?.fromImage) out.push('画像から読み取った数字');
+  if (s?.manual || r?.manual) out.push('手入力した数字');
+  if (s?.edited || r?.edited) out.push('直した数字');
+  if ((s?.notes || []).some(n => /DiDi/.test(n))) out.push('DiDiの売上');
+  if (Core.CH.some(c => (s?.ch?.[c.k]?.amt || 0) < 0 || (s?.ch?.[c.k]?.n || 0) < 0)) out.push('マイナス（返品など）');
+  return out;
+}
 function needConfirm(d) { const s = state.sales[d], r = state.reports[d]; return !!(s?.fromImage || r?.fromImage || s?.manual || r?.manual || s?.edited || r?.edited || specialNotes(d).length); }
 function verdict(d) {
   const s = state.sales[d], r = state.reports[d];
@@ -1351,22 +1361,29 @@ function verdict(d) {
   if (s.taxIncl != null && r.taxIncl != null && s.taxIncl !== r.taxIncl) why.push(`明細と日報の税込売上が違います（${yen(s.taxIncl)} / ${yen(r.taxIncl)}）`);
   if (!sameStore(s.store, r.store)) why.push('明細と日報の店舗が違います');
   if (s.cross && r.cross) for (const [k, lab] of CROSS) if (s.cross[k] !== r.cross[k]) why.push(`明細と日報の${lab}が違います（${yen(s.cross[k])} / ${yen(r.cross[k])}）`);
-  if (needConfirm(d) && !state.confirm[d]) why.push('手入力・画像・修正した数字の確認チェックが必要です');
+  if (needConfirm(d) && !state.confirm[d]) why.push(`${confirmReasons(d).join('・') || '確認が必要な数字'}があるため、下の確認チェックが必要です`);
   if (why.length) return { ok: false, why };
-  if (pyState === 'failed') return { ok: false, why: ['Python検算が使えないため確定できません'] };
-  if (pyState !== 'ready' || pySig !== pyPayload()) return { ok: false, pending: true, why: ['Python検算中…'] };
+  const pc = pyCheck(d);
+  return pc.ok ? { ok: true, why: [] } : { ok: false, pending: pc.pending, why: [pc.why] };
+}
+// Pythonでの検算だけの結果（確認チェックとは別）
+function pyCheck(d) {
+  const s = state.sales[d], r = state.reports[d];
+  if (!s || !r || r.net == null || r.customers == null) return { ok: false, why: '売上明細と営業日報がそろうと検算します' };
+  if (pyState === 'failed') return { ok: false, why: 'Python検算が使えないため確定できません' };
+  if (pyState !== 'ready' || pySig !== pyPayload()) return { ok: false, pending: true, why: 'Python検算中…' };
   const res = Core.compute(s, r), p = state.py[d];
-  if (!p) return { ok: false, why: ['Python検算でエラー：' + (state.pyErr || '結果なし')] };
-  for (const kind of ['s', 'c']) for (const k of SK) if (p[kind][k] !== res[kind][k]) return { ok: false, why: [`Python検算と一致しません（${SL[k]}：${res[kind][k]} / ${p[kind][k]}）`] };
-  return { ok: true, why: [] };
+  if (!p) return { ok: false, why: 'Python検算でエラー：' + (state.pyErr || '結果なし') };
+  for (const kind of ['s', 'c']) for (const k of SK) if (p[kind][k] !== res[kind][k]) return { ok: false, why: `Python検算と一致しません（${SL[k]}：${res[kind][k]} / ${p[kind][k]}）` };
+  return { ok: true, why: '' };
 }
 function ckList(d) {
   const s = state.sales[d], r = state.reports[d];
   const all = [...(s?.checks || []).map(c => ({ ...c, src: '明細' })), ...(r?.checks || []).map(c => ({ ...c, src: '日報' }))];
   if (s?.taxIncl != null && r?.taxIncl != null) all.push({ src: '突合', name: '明細の税込売上 = 日報の総売上', ok: s.taxIncl === r.taxIncl, detail: `${s.taxIncl} / ${r.taxIncl}` });
   if (s?.cross && r?.cross) for (const [k, lab] of CROSS) all.push({ src: '突合', name: `明細と日報の${lab}が一致`, ok: s.cross[k] === r.cross[k], detail: `${s.cross[k]} / ${r.cross[k]}` });
-  const v = verdict(d);
-  all.push({ src: 'Python', name: 'Pythonで計算し直した結果と一致', ok: v.ok, detail: v.ok ? '12項目すべて一致' : v.why[0] });
+  const pc = pyCheck(d);
+  all.push({ src: 'Python', name: 'Pythonで計算し直した結果と一致', ok: pc.ok, detail: pc.ok ? '12項目すべて一致' : pc.why });
   if (!all.length) return '';
   const nOk = all.filter(c => c.ok).length;
   return `<p class="ckh">照合チェック ${nOk} / ${all.length} 合格</p><ul class="cks">${all.map(c => `<li><span class="${c.ok ? 'o' : 'x'}">${c.ok ? '✓' : '✗'}</span> [${esc(c.src)}] ${esc(c.name)} <span class="hint">（${esc(c.detail)}）</span></li>`).join('')}</ul>`;
