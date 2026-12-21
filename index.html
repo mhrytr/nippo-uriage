@@ -212,7 +212,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-21 18:30</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-21 18:52</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。レーバーも書き込むときは、Aに<em>勤怠</em>（Touch On Time の日別データ）も入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><span class="gls"><button class="gl" type="button" data-how="hs-a">📷 写真で見る</button><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></span></li>
@@ -472,7 +472,12 @@ td.vd{min-width:7.5em}
   };
   const minHM = n => `${Math.floor(n / 60)}.${String(n % 60).padStart(2, '0')}`;
   const htmlText = h => String(h).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  // 「ヘルプ」ラベルのあとの店名（なければ null）
+  const helpStore = raw => { const m = String(raw || '').match(/specific-helpLabel[^>]*>[\s\S]*?<\/i>\s*<b\b[^>]*>([\s\S]*?)<\/b>/); return m ? htmlText(m[1]) : null; };
+  const shopKey = t => N(t).replace(/[・･\s]/g, '').replace(/ゴンチャ/g, '').replace(/より$/, '').replace(/店$/, '');
   function parseWorkList(html) {
+    // ブラウザの翻訳（Edge・Chrome）がかかったまま出力されたファイルは、名前や見出しが書き換わっているので使わない
+    if (/\s_mst(?:texthash|hash)=|\s_istranslated=|translated-(?:ltr|rtl)|<font style="vertical-align: inherit;?">/.test(html)) throw new Error('ブラウザの翻訳機能がオンのまま出力されたファイルです（名前や見出しが翻訳で書き換わっています）。Touch On Time の画面で翻訳をオフにして（Edgeならアドレスバーの翻訳アイコン →「元の言語で表示」）、もう一度出力してください');
     html = String(html).replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
     if (!/ALL_WORK_MINUTE/.test(html)) return null;
     const head = htmlText(html.slice(0, html.search(/<table\b/i)));
@@ -487,8 +492,8 @@ td.vd{min-width:7.5em}
     const foot = (html.match(/<tfoot\b[\s\S]*?<\/tfoot>/i) || [''])[0];
     if (!body || !foot) throw new Error('勤怠の表が見つかりません');
     const rows = [...body.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map(m => {
-      const c = {};
-      for (const td of m[0].matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi)) { const k = (td[1].match(/data-ht-sort-index="([^"]+)"/) || [])[1]; if (k && !(k in c)) c[k] = htmlText(td[2]); }
+      const c = { raw: {} };
+      for (const td of m[0].matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi)) { const k = (td[1].match(/data-ht-sort-index="([^"]+)"/) || [])[1]; if (k && !(k in c)) { c[k] = htmlText(td[2]); c.raw[k] = td[2]; } }
       return c;
     }).filter(c => c.EMPLOYEE_NAME != null);
     if (!rows.length) throw new Error('勤怠の表に人がいません');
@@ -505,30 +510,37 @@ td.vd{min-width:7.5em}
     const errs = [];
     let sumWork = 0, sumRest = 0, nIn = 0, nOut = 0, okRows = 0, badRows = [], otherDay = [];
     for (const c of rows) {
-      const name = c.EMPLOYEE_NAME.replace(/^\d+\s*/, '');
+      const from = helpStore(c.raw.EMPLOYEE_NAME); // 他店から来たヘルプ（名前の下に「ヘルプ ○○より」）
+      const name = (from ? htmlText(String(c.raw.EMPLOYEE_NAME).replace(/<i\b[^>]*specific-helpLabel[\s\S]*$/, '')) : c.EMPLOYEE_NAME).replace(/^\d+\s*/, '');
       const type = c.WORKING_TYPE_NAME || '';
       const work = hmMin(c.ALL_WORK_MINUTE, name), rest = hmMin(c.REST_MINUTE, name);
       const st = stamp(c.START_TIMERECORD), en = stamp(c.END_TIMERECORD);
       sumWork += work; sumRest += rest; if (st != null) nIn++; if (en != null) nOut++;
       const kind = /正社員/.test(type) ? 'staff' : /パート|アルバイト/.test(type) ? 'crew' : null;
-      const helpIn = /ヘルプ/.test(c.START_TIMERECORD || ''), helpOut = /ヘルプ/.test(c.END_TIMERECORD || '');
-      const r = { name, type, kind, work, rest, st, en, help: helpIn && helpOut, helpMixed: helpIn !== helpOut, workStr: c.ALL_WORK_MINUTE || '' };
+      // 打刻に付いた「ヘルプ ○○」＝働いた店。自店なら数える、他店なら数えない
+      const hs = helpStore(c.raw.START_TIMERECORD), he = helpStore(c.raw.END_TIMERECORD);
+      const stampHelp = hs ?? he;
+      const atOther = stampHelp != null && shopKey(stampHelp) !== shopKey(store);
+      const r = { name, type, kind, work, rest, st, en, help: false, helpIn: !!from, from: from ? from.replace(/より$/, '') : '', at: stampHelp || '', workStr: c.ALL_WORK_MINUTE || '' };
       out.rows.push(r);
       if (!work && st == null && en == null) continue;
       if (!kind) errs.push(`雇用区分「${type}」（${name}）の数え方が決まっていません`);
       if (st != null && en == null) errs.push(`${name} の退勤の打刻がありません`);
       if (st == null && en != null) errs.push(`${name} の出勤の打刻がありません`);
-      if (r.helpMixed) errs.push(`${name} はヘルプ先と自店の両方の打刻があります。数え方を確認してください`);
-      if (r.help && kind === 'crew') errs.push(`クルーの ${name} がヘルプ先で働いています。数え方が決まっていません`);
+      if ((hs == null) !== (he == null) || (hs != null && he != null && shopKey(hs) !== shopKey(he))) errs.push(`${name} は出勤と退勤で働いた店が違います（${hs || '自店'} / ${he || '自店'}）。数え方を確認してください`);
+      else if (from && atOther) errs.push(`${name} は他店（${r.from}）からのヘルプですが、打刻の店（${stampHelp}）がこの一覧の店（${store}）と違います`);
+      else if (!from && stampHelp != null && !atOther) errs.push(`${name} の打刻に自店（${stampHelp}）へのヘルプが付いています。数え方を確認してください`);
+      r.help = !from && atOther; // 他店へヘルプに行った（この店の分としては数えない）
       if (st != null && (st < 0 || st >= 1440)) otherDay.push(name);
       if (st != null && en != null) { if (en - st - rest === work) okRows++; else badRows.push(`${name}（${minHM(en - st)}−休憩${minHM(rest)}≠${minHM(work)}）`); }
     }
     if (errs.length) throw new Error(errs.join('／'));
     const worked = out.rows.filter(r => r.work > 0);
-    const staff = worked.filter(r => r.kind === 'staff' && !r.help), crew = worked.filter(r => r.kind === 'crew');
+    const staff = worked.filter(r => r.kind === 'staff' && !r.help), crew = worked.filter(r => r.kind === 'crew' && !r.help);
     out.staffN = staff.length; out.staffH = 8 * staff.length;
     out.crewN = crew.length; out.crewMin = crew.reduce((a, r) => a + r.work, 0); out.crewH = minHM(out.crewMin);
-    out.helpOut = worked.filter(r => r.kind === 'staff' && r.help).map(r => r.name);
+    out.helpOut = worked.filter(r => r.help).map(r => `${r.name}（${r.at}へ）`);
+    out.helpIn = worked.filter(r => r.helpIn).map(r => `${r.name}（${r.from}から・${r.kind === 'staff' ? '社員' : 'クルー'}）`);
     out.staffReal = staff.map(r => `${r.name} ${minHM(r.work)}`);
     const tot = fc.all_work_time?.[0] ?? '', restT = fc.rest_time?.[0] ?? '';
     const inN = +((fc.start_end_timerecord?.[0] || '').match(/(\d+)\s*人/) || [])[1], outN = +((fc.start_end_timerecord?.[1] || '').match(/(\d+)\s*人/) || [])[1];
@@ -539,7 +551,8 @@ td.vd{min-width:7.5em}
     chk(ck, '一人ずつ：退勤 − 出勤 − 休憩 = 労働合計', !badRows.length, badRows.length ? badRows.join('、') : `${okRows}人とも一致`);
     chk(ck, `出勤の打刻がすべて ${M}/${D}`, !otherDay.length, otherDay.length ? otherDay.join('、') : 'すべてこの日');
     chk(ck, '一覧が途中で切れていない（表示件数より少ない）', !limit || rows.length < limit, `${rows.length}人 / 表示件数${limit || '—'}件`);
-    if (out.helpOut.length) out.notes.push(`ヘルプ先で働いた社員は数えていません：${out.helpOut.join('、')}`);
+    if (out.helpOut.length) out.notes.push(`他店へヘルプに行った人は数えていません：${out.helpOut.join('、')}`);
+    if (out.helpIn.length) out.notes.push(`他店からヘルプに来た人を数えています：${out.helpIn.join('、')}`);
     return out;
   }
 
@@ -1461,7 +1474,7 @@ def run_labor(payload):
     out = {}
     for d, e in data.items():
         staff = [x for x in e['staff'] if hm(x['w']) > 0 and not x['help']]
-        crew = [hm(w) for w in e['crew'] if hm(w) > 0]
+        crew = [hm(x['w']) for x in e['crew'] if hm(x['w']) > 0 and not x['help']]
         t = sum(crew)
         out[d] = {'sn': len(staff), 'sh': 8 * len(staff), 'cn': len(crew), 'ch': '%d.%02d' % (t // 60, t % 60)}
     return json.dumps(out)
@@ -1498,7 +1511,7 @@ function pyLPayload() {
   const p = {};
   for (const d of Object.keys(state.labor).sort()) {
     const L = state.labor[d];
-    p[d] = { staff: L.rows.filter(r => r.kind === 'staff').map(r => ({ w: r.workStr, help: r.help })), crew: L.rows.filter(r => r.kind === 'crew').map(r => r.workStr) };
+    p[d] = { staff: L.rows.filter(r => r.kind === 'staff').map(r => ({ w: r.workStr, help: r.help })), crew: L.rows.filter(r => r.kind === 'crew').map(r => ({ w: r.workStr, help: r.help })) };
   }
   return JSON.stringify(p);
 }
@@ -1574,7 +1587,7 @@ function renderLab() {
     const ck = `<details><summary>照合チェック ${L.checks.filter(c => c.ok).length}/${L.checks.length}</summary><ul>${L.checks.map(c => `<li class="${c.ok ? '' : 'ng'}">${c.ok ? '✓' : '✗'} ${esc(c.name)}（${esc(c.detail)}）</li>`).join('')}${L.notes.map(n => `<li>ℹ️ ${esc(n)}</li>`).join('')}${L.staffReal.length ? `<li>ℹ️ 社員の実際の労働時間（8時間で数えています）：${esc(L.staffReal.join('、'))}</li>` : ''}</ul></details>`;
     return `<tr><td><b>${esc(dlabel(d))}</b><br><span class="hint">${esc(L.store)}</span></td><td>${L.staffN}人</td><td>${L.staffH}</td><td>${L.crewN}人</td><td>${esc(L.crewH)}</td><td class="vd">${st}</td><td class="ckc">${ck}</td></tr>`;
   });
-  $('labOut').innerHTML = `<h3 class="labh">🕒 レーバー（勤怠・Touch On Time）</h3><p class="hint">計画レーバーと実績レーバーに同じ値を書き込みます。時間は Touch On Time と同じ「時間.分」の表示（39.57 = 39時間57分）。社員はその店で働いた人を1人8時間で数え（8時間を超えても8時間）、出勤していない人とヘルプ先で働いた人は数えません。新店トレーニング・有給休暇の欄は書き込みません。</p>
+  $('labOut').innerHTML = `<h3 class="labh">🕒 レーバー（勤怠・Touch On Time）</h3><p class="hint">計画レーバーと実績レーバーに同じ値を書き込みます。時間は Touch On Time と同じ「時間.分」の表示（39.57 = 39時間57分）。その店で働いた人を数えます（他店からヘルプに来た人は数え、他店へヘルプに行った人は数えません）。社員は1人8時間（8時間を超えても8時間）、クルーは実際の労働合計です。ブラウザの翻訳がかかったファイルは使えません。新店トレーニング・有給休暇の欄は書き込みません。</p>
   <div class="scroll"><table class="labt stack2"><thead><tr><th>日付</th><th>社員 人数</th><th>社員 時間</th><th>クルー 人数</th><th>クルー 時間</th><th>確認</th><th>くわしく</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   { const t = $('labOut').querySelector('table'); const hs = [...t.rows[0].cells].map(c => c.textContent); for (const tr of t.tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || ''); }
 }
@@ -1677,7 +1690,7 @@ async function openViewer(i) {
     if (L) {
       const fm = m => m == null ? '' : `${String(Math.floor((m + 1440 * 3) / 60) % 24).padStart(2, '0')}:${String(((m % 60) + 60) % 60).padStart(2, '0')}`;
       const t = document.createElement('table'); t.className = 'csvt';
-      t.innerHTML = '<tr><td>名前</td><td>雇用区分</td><td>出勤</td><td>退勤</td><td>休憩</td><td>労働合計</td><td>数え方</td></tr>' + L.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${fm(r.st)}</td><td>${fm(r.en)}</td><td class="n">${r.rest ? Core.minHM(r.rest) : ''}</td><td class="n">${r.work ? Core.minHM(r.work) : ''}</td><td>${!r.work ? '' : r.kind === 'staff' ? (r.help ? 'ヘルプ先のため数えない' : '社員（8時間で数える）') : 'クルー'}</td></tr>`).join('');
+      t.innerHTML = '<tr><td>名前</td><td>雇用区分</td><td>出勤</td><td>退勤</td><td>休憩</td><td>労働合計</td><td>数え方</td></tr>' + L.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${fm(r.st)}</td><td>${fm(r.en)}</td><td class="n">${r.rest ? Core.minHM(r.rest) : ''}</td><td class="n">${r.work ? Core.minHM(r.work) : ''}</td><td>${!r.work ? '' : r.help ? `他店（${esc(r.at)}）へヘルプのため数えない` : (r.kind === 'staff' ? '社員（8時間で数える）' : 'クルー') + (r.helpIn ? `・他店（${esc(r.from)}）からのヘルプ` : '')}</td></tr>`).join('');
       body.className = 'vwsc vwtab'; body.replaceChildren(t); return;
     }
     if (ext === 'pdf') {
