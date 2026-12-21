@@ -187,6 +187,16 @@ td.vd{min-width:7.5em}
 .pdate{width:auto;min-height:36px;font-size:15px;text-align:left;background:#fff;color:#10201c;border:0;padding:0 8px}
 .pok{min-height:36px;padding:0 12px;font-size:13px}
 .pdh{color:#ffd166}
+.alertm{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:grid;place-items:center;padding:16px}
+.albox{background:var(--bg);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:26px 24px 22px;border-top:8px solid var(--coral);box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center}
+.alic{font-size:48px;line-height:1}
+.albox h2{margin:10px 0 8px;font-size:22px;color:var(--coral)}
+.alrd{font-size:16px;line-height:1.7;margin:0 0 12px}
+.alfiles{list-style:none;padding:8px 12px;margin:0 0 14px;background:light-dark(#fff0ed,#3a1f1a);border-radius:10px;font-size:13px;word-break:break-all}
+.alhow{text-align:left;background:light-dark(#f2f7f3,#0f1d19);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
+.alhow ol{margin:6px 0 0;padding-left:20px}
+.alwhy{font-size:12px;opacity:.75;margin:12px 0 16px;line-height:1.6}
+.alok{min-width:180px;min-height:48px;font-size:16px;font-weight:700;border-radius:12px}
 .viewer{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:grid;place-items:center;padding:16px}
 .vwbox{background:var(--bg);border-radius:14px;max-width:min(1400px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
 .vwbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
@@ -212,7 +222,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-21 18:52</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-21 18:56</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。レーバーも書き込むときは、Aに<em>勤怠</em>（Touch On Time の日別データ）も入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><span class="gls"><button class="gl" type="button" data-how="hs-a">📷 写真で見る</button><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></span></li>
@@ -284,6 +294,18 @@ td.vd{min-width:7.5em}
   </details>
 </div></section>
 <div class="toast" id="toast"></div>
+<div class="alertm" id="alertm" hidden role="alertdialog" aria-modal="true" aria-labelledby="alT" aria-describedby="alD"><div class="albox">
+  <div class="alic" aria-hidden="true">⚠️</div>
+  <h2 id="alT">翻訳されたファイルは使えません</h2>
+  <p id="alD" class="alrd">このファイルは、ブラウザの翻訳機能がオンのまま出力されています。<br><b>翻訳されていないファイルをダウンロードして、もう一度入れてください。</b></p>
+  <ul id="alFiles" class="alfiles"></ul>
+  <div class="alhow"><b>翻訳をオフにする方法</b>
+    <ol><li>Touch On Time の画面で、アドレスバーの右にある<b>翻訳のアイコン</b>（文字と「あ」のマーク）を押す</li>
+    <li><b>「元の言語で表示」</b>（Chromeなら「日本語」）を選ぶ。「この言語は翻訳しない」にしておくと、次から翻訳されません</li>
+    <li>名前や見出しが元に戻ったのを確かめてから、もう一度ダウンロードする</li></ol></div>
+  <p class="alwhy">翻訳がかかると、名前や「出勤 ○人」などの見出しが書き換わり、正しく数えられないため使えないようにしています。</p>
+  <button type="button" id="alOk" class="alok">わかった</button>
+</div></div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="ファイルの中身"><div class="vwbox"><div class="vwbar"><span id="vwCap"></span><button type="button" id="vwClose">閉じる</button></div><div class="vwsc" id="vwBody"></div></div></div>
 
 <script>
@@ -477,7 +499,7 @@ td.vd{min-width:7.5em}
   const shopKey = t => N(t).replace(/[・･\s]/g, '').replace(/ゴンチャ/g, '').replace(/より$/, '').replace(/店$/, '');
   function parseWorkList(html) {
     // ブラウザの翻訳（Edge・Chrome）がかかったまま出力されたファイルは、名前や見出しが書き換わっているので使わない
-    if (/\s_mst(?:texthash|hash)=|\s_istranslated=|translated-(?:ltr|rtl)|<font style="vertical-align: inherit;?">/.test(html)) throw new Error('ブラウザの翻訳機能がオンのまま出力されたファイルです（名前や見出しが翻訳で書き換わっています）。Touch On Time の画面で翻訳をオフにして（Edgeならアドレスバーの翻訳アイコン →「元の言語で表示」）、もう一度出力してください');
+    if (/\s_mst(?:texthash|hash)=|\s_istranslated=|translated-(?:ltr|rtl)|<font style="vertical-align: inherit;?">/.test(html)) throw Object.assign(new Error('翻訳されたファイルです。翻訳されていないファイルをダウンロードして入れてください'), { code: 'translated' });
     html = String(html).replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
     if (!/ALL_WORK_MINUTE/.test(html)) return null;
     const head = htmlText(html.slice(0, html.search(/<table\b/i)));
@@ -1313,6 +1335,7 @@ async function handle(file, zone = 'data') {
     if (/Invalid PDF|PDF header|password|Missing PDF|InvalidPDF/i.test(m)) m = 'PDFを開けませんでした。ファイルが壊れているか、パスワード付きのPDFです。Tasty Qubeからもう一度ダウンロードしてください';
     else if (/zip|end of central directory|Corrupted|Unsupported/i.test(m)) m = 'ファイルを開けませんでした。壊れているか、対応していない形式です（xlsxで保存し直してください）';
     f.type = 'エラー'; f.note = m; f.err = true;
+    if (e?.code === 'translated') showTranslated(file.name || '');
   }
   f.done = true;
   renderFiles(); render();
@@ -1728,7 +1751,16 @@ document.querySelectorAll('.gsteps img').forEach(img => {
   };
 });
 $('viewer').addEventListener('click', e => { if (e.target.id === 'viewer') $('viewer').hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('viewer').hidden) $('viewer').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('alertm').hidden) { $('alertm').hidden = true; return; } if (e.key === 'Escape' && !$('viewer').hidden) $('viewer').hidden = true; });
+// 翻訳されたファイルを入れたとき、大きく知らせる（何個入れても1つの窓にまとめる）
+function showTranslated(name) {
+  const ul = $('alFiles');
+  if ($('alertm').hidden) ul.innerHTML = '';
+  ul.insertAdjacentHTML('beforeend', `<li>📄 ${esc(name)}</li>`);
+  $('alertm').hidden = false; $('alOk').focus();
+}
+$('alOk').onclick = () => { $('alertm').hidden = true; };
+$('alertm').onclick = e => { if (e.target === $('alertm')) $('alertm').hidden = true; };
 
 // ===== スコアカード =====
 let scSeq = 0;
