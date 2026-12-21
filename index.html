@@ -222,7 +222,7 @@ td.vd{min-width:7.5em}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細と営業日報から、店頭・Uber・mobileの税抜売上と客数を出して、スコアカードに書き込みます。</p></div>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-21 18:56</p></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-21 19:06</p></div>
   </div>
   <ol class="steps" id="steps" aria-label="使い方">
     <li data-step="1"><a href="#drop"><span class="no">1</span><b>ファイルを入れる</b><span class="tx"><em>A</em>の台に同じ日の<em>売上明細</em>と<em>営業日報</em>（CSV・PDF、またはPOS画面のスクショ）、<em>B</em>の台に<em>スコアカード</em>を入れます。レーバーも書き込むときは、Aに<em>勤怠</em>（Touch On Time の日別データ）も入れます。スクショは画面上部の日付まで写るように撮ると日付も自動で読み取り、写っていないときは一覧で日付を入れます。</span><span class="st"></span></a><span class="gls"><button class="gl" type="button" data-how="hs-a">📷 写真で見る</button><button class="gl" type="button" data-guide>📥 ダウンロード方法を見る</button></span></li>
@@ -575,6 +575,8 @@ td.vd{min-width:7.5em}
     chk(ck, '一覧が途中で切れていない（表示件数より少ない）', !limit || rows.length < limit, `${rows.length}人 / 表示件数${limit || '—'}件`);
     if (out.helpOut.length) out.notes.push(`他店へヘルプに行った人は数えていません：${out.helpOut.join('、')}`);
     if (out.helpIn.length) out.notes.push(`他店からヘルプに来た人を数えています：${out.helpIn.join('、')}`);
+    const noStamp = worked.filter(r => r.st == null && r.en == null && !r.help);
+    if (noStamp.length) out.notes.push(`打刻がなく、時間だけ入力されている人も数えています：${noStamp.map(r => `${r.name} ${minHM(r.work)}（${r.kind === 'staff' ? '社員・8時間で数える' : 'クルー'}）`).join('、')}`);
     return out;
   }
 
