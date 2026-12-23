@@ -187,6 +187,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 #logSec{margin-bottom:36px}
 .loglast{display:grid;gap:8px;margin:0 0 14px}.loglast>div{padding:13px 16px;border-radius:13px;background:var(--okbg);font-size:15px;line-height:1.7}.loglast>.no{background:var(--card)}.loglast strong{display:block;font-size:17px;font-weight:700;color:var(--ok);line-height:1.45}.loglast .no strong{color:var(--ink)}.loglast b{font-weight:700}.loglast small{display:block;font-size:12.5px;color:var(--sub);word-break:break-all}.loglast .ow{color:var(--coral);font-weight:600;display:block;font-size:14px}
 .logt th,.logt td{text-align:left}.logt td{font-size:14px;white-space:normal;vertical-align:top}.logt td:first-child{white-space:nowrap;font-weight:600}.logt .nil{color:var(--sub)}
+.lognet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--sub)}.lognet.ng{color:var(--coral);font-weight:600}.lognet button{min-height:34px;padding:4px 14px;font-size:13px}
 .logb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.logb button{min-height:36px;padding:6px 13px;font-size:13px}#logDel{border-color:transparent;background:transparent;color:var(--sub);margin-left:auto}#logDel:hover,#logDel.sure{color:var(--coral);background:var(--coralbg)}
 /* ダウンロード方法・くわしい使い方 */
 .gd>.wrap{background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:26px 28px 30px}
@@ -274,7 +275,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細・営業日報・勤怠から数字を出して、スコアカードに書き込みます。</p>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-23 20:39</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-23 21:01</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2221,6 +2222,28 @@ $('scGo').onclick = writeSC;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
 const Log = (() => {
   const KEY = 'nippoLog', MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
+  // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名だけを送る（売上の数字やファイルは送らない）
+  const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec', SKEY = 'nippoShare', DKEY = 'nippoShareDel';
+  const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let shared = SHARE ? load(SKEY, null) : null, dels = SHARE ? [].concat(load(DKEY, [])) : [], net = '', busy = false, timer = 0;
+  if (shared && !Array.isArray(shared.list)) shared = null;
+  const waiting = () => read().filter(r => r.n === 1);
+  // 画面に出す一覧：共通の履歴に、まだ送れていないこの端末の分を重ねる
+  const view = () => { if (!SHARE) return read(); const m = new Map((shared?.list || []).filter(r => r && typeof r.at === 'number').map(r => [r.id, r])); waiting().forEach(r => m.set(r.id, r)); dels.forEach(id => { if (!m.get(id)?.os && !m.get(id)?.ol) m.delete(id); }); return [...m.values()]; };
+  function later(ms) { if (!SHARE) return; clearTimeout(timer); timer = setTimeout(sync, ms); }
+  async function sync() {
+    if (!SHARE) return; if (busy) { later(1500); return; }
+    busy = true; clearTimeout(timer); net = net || 'load'; const add = waiting().slice(0, 40), del = dels.slice(0, 40), stop = new AbortController(), to = setTimeout(() => stop.abort(), 25000);
+    try {
+      const body = JSON.stringify({ app: 'nippo', add: add.map(({ n, ...r }) => r), del });
+      const res = await (await fetch(SHARE, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, keepalive: add.length > 0 && body.length < 20000, redirect: 'follow' })).json();
+      if (!res?.ok || !Array.isArray(res.list)) throw new Error('共通の履歴：' + (res?.code || '返事の形が違います'));
+      write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
+      shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
+    } catch (e) { console.warn(e); net = 'ng'; }
+    clearTimeout(to); busy = false; draw();
+    if (net === 'ok' && (waiting().length || dels.length)) later(500);
+  }
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(r => r && typeof r.at === 'number') : []; } catch { return mem; } };
   const write = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); ok = true; } catch { ok = false; } };
   const day = t => new Date(t).toDateString();
@@ -2251,13 +2274,13 @@ const Log = (() => {
     cur.is = S; cur.il = L; cur.store = storesOf(S, L).join('・') || cur.store;
     const r = { id: cur.id, store: cur.store, ost: cur.ost, s: range(S), l: range(L), os: range([...cur.s].sort()), ol: range([...cur.l].sort()), copy: cur.copy, file: cur.file, oat: cur.oat }, sig = JSON.stringify(r);
     if (sig === last) return; last = sig;
-    write([{ ...r, at: t }, ...read().filter(x => x.id !== cur.id)].slice(0, MAX)); draw();
+    write([{ ...r, at: t, ...(SHARE ? { n: 1 } : {}) }, ...read().filter(x => x.id !== cur.id)].slice(0, MAX)); later(cur.done ? 0 : 4000); draw();
   }
   // 1件＝ファイルを入れてから出力（コピー）するまで。出力したあとの件は書き換えず、新しい日や別の店のファイルを足したら次の件にする
   function save() {
     try {
       const [S, L] = fresh(), t = Date.now();
-      if (!S.length && !L.length) { if (cur && !cur.done) { const id = cur.id; write(read().filter(r => r.id !== id)); cur = null; last = ''; draw(); } return; }
+      if (!S.length && !L.length) { if (cur && !cur.done) { const id = cur.id; write(read().filter(r => r.id !== id)); cur = null; last = ''; if (SHARE) { dels.push(id); keep(DKEY, dels); later(1500); } draw(); } return; }
       if (!cur || cur.done || day(cur.t0) !== day(t)) start(t);
       put(S, L, t);
     } catch (e) { console.error(e); }
@@ -2276,8 +2299,10 @@ const Log = (() => {
   const short = t => esc(String(t || '').replace(new RegExp('^' + new Date().getFullYear() + '/'), ''));
   const nil = t => `<span class="nil">${t}</span>`;
   function draw() {
-    const list = read().sort((a, b) => b.at - a.at), el = $('logList');
-    if (!list.length) { el.innerHTML = '<div class="empty">まだ記録がありません。ファイルを入れると、ここに残ります。</div>'; return; }
+    const list = view().sort((a, b) => b.at - a.at), el = $('logList'), left = SHARE ? waiting().length : 0;
+    const bar = !SHARE ? '' : `<p class="lognet${net === 'ng' ? ' ng' : ''}"><span>${net === 'ng' ? `共通の履歴につながりません。${shared ? `${esc(when(shared.t))} に読み込んだ内容です。` : ''}${left ? 'この端末の分は、つながったときに自動で送ります。' : ''}` : net === 'ok' ? `${esc(when(shared.t))} 時点の共通の履歴です。` : '共通の履歴を読み込んでいます…'}</span><button type="button" id="logRe"${busy ? ' disabled' : ''}>更新</button></p>`;
+    const re = () => { if ($('logRe')) $('logRe').onclick = () => { sync(); draw(); }; };
+    if (!list.length) { el.innerHTML = bar + (SHARE && net !== 'ok' ? '' : '<div class="empty">まだ記録がありません。ファイルを入れると、ここに残ります。</div>'); re(); return; }
     const what = (s, l, x, y) => [s && `${x} ${short(s)}`, l && `${y} ${short(l)}`].filter(Boolean).join('・'), isOut = r => !!(r.os || r.ol), oat = r => r.oat || r.at;
     const nameOf = r => nice(isOut(r) && r.ost || r.store);
     // 店ごとに、最後に出力した分と、そのあと入れただけの分
@@ -2289,13 +2314,18 @@ const Log = (() => {
         + (a ? `<span class="ow">${o ? 'そのあと、' : ''}${esc(when(a.at))} に ${what(a.s, a.l, '売上', '勤怠')} を入れていますが、${a.copy ? 'コピーだけで、出力はしていません。' : 'まだ出力していません。'}</span>` : '') + (o?.file ? `<small>${esc(o.file)}</small>` : '') + '</div>';
     }).join('') || '<div class="no">まだ出力した記録はありません。</div>';
     const show = more ? list : list.slice(0, 10);
-    el.innerHTML = `<div class="loglast">${box}</div>${ok ? '' : '<p class="warn">このブラウザの設定で、履歴を保存できません。ページを閉じると消えます。</p>'}
+    el.innerHTML = `${bar}<div class="loglast">${box}</div>${ok ? '' : '<p class="warn">このブラウザの設定で、履歴を保存できません。ページを閉じると消えます。</p>'}
     <table class="logt"><thead><tr><th>使った日時</th><th>店</th><th>入れた売上</th><th>入れた勤怠</th><th>書き込んだ売上</th><th>書き込んだレーバー</th></tr></thead><tbody>${show.map(r => `<tr><td>${esc(when(r.at))}</td><td>${esc(nameOf(r)) || nil('店名不明')}</td><td data-l="入れた売上">${short(r.s) || nil('なし')}</td><td data-l="入れた勤怠">${short(r.l) || nil('なし')}</td><td data-l="書き込んだ売上">${short(r.os) || nil(r.copy ? 'コピーのみ' : 'なし')}</td><td data-l="書き込んだレーバー">${short(r.ol) || nil('なし')}</td></tr>`).join('')}</tbody></table>
-    <div class="logb">${list.length > show.length ? `<button type="button" id="logMore">残り${list.length - show.length}件も見る</button>` : ''}<button type="button" id="logDel">履歴を消す</button></div>`;
+    <div class="logb">${list.length > show.length ? `<button type="button" id="logMore">残り${list.length - show.length}件も見る</button>` : ''}${SHARE ? '' : '<button type="button" id="logDel">履歴を消す</button>'}</div>`; re();
     if ($('logMore')) $('logMore').onclick = () => { more = true; draw(); };
-    const b = $('logDel'); b.onclick = () => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'もう一度押すと、全部消えます'; setTimeout(() => { if (b.isConnected) { b.classList.remove('sure'); b.textContent = '履歴を消す'; } }, 4000); return; } write([]); more = false; draw(); };
+    const b = $('logDel'); if (b) b.onclick = () => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'もう一度押すと、全部消えます'; setTimeout(() => { if (b.isConnected) { b.classList.remove('sure'); b.textContent = '履歴を消す'; } }, 4000); return; } write([]); more = false; draw(); };
   }
-  addEventListener('storage', e => { if (e.key === KEY || e.key === null) draw(); });
+  addEventListener('storage', e => { if (SHARE && e.key === SKEY) shared = load(SKEY, shared); if ([KEY, SKEY, null].includes(e.key)) draw(); });
+  if (SHARE) {
+    $('logSec').querySelector('.hint').textContent = 'どのパソコン・スマホで見ても、同じ履歴が出ます。送るのは使った日時・店名・日付・出力ファイル名だけで、売上の数字やファイルは送りません。';
+    const look = () => { if (document.visibilityState === 'visible') sync(); };
+    document.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 180000); setTimeout(sync, 0);
+  } else if (window.claude) $('logSec').querySelector('.hint').textContent = 'Claude上のアプリで使った分だけが、この端末のこのブラウザに残ります。';
   return { draw, save, range, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
 })();
 Log.draw();
