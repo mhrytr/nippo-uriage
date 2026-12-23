@@ -267,7 +267,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細・営業日報・勤怠から数字を出して、スコアカードに書き込みます。</p>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-23 12:32</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-23 13:03</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -805,12 +805,13 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
   async function sheetInfo(sc, sh) {
     if (sc.cache[sh.path]) return sc.cache[sh.path];
     const xml = await sc.zip.file(sh.path).async('string');
-    const info = { xml, header: null, cols: null, store: '', lab: null };
-    const groups = [];
+    const info = { xml, header: null, cols: null, store: '', lab: null, zero: null };
+    const groups = [], subs = [];
     for (let r = 1; r <= 15; r++) {
       const row = rowXml(xml, r); if (!row) continue;
       const cells = [...row.str.matchAll(cellRe)].map(m => { const raw = cellText(m[0], sc.ss); return { col: m[1], t: N(raw), raw }; });
       for (const c of cells) if (/^(計画|実績|差異)レーバー$/.test(c.t)) groups.push({ g: c.t.slice(0, 2), col: colNum(c.col) });
+      for (const c of cells) if (c.t === '新店トレーニング' || c.t === '有給休暇') subs.push({ k: c.t, col: colNum(c.col) });
       if (r <= 3) { const e = cells.find(c => c.col === 'E' && c.t); if (e && !info.store) info.store = cellText(row.str.match(new RegExp('<c\\b[^>]*?\\sr="E' + r + '"[^>]*?(?:/>|>[\\s\\S]*?</c>)'))[0], sc.ss).trim(); }
       if (cells.filter(c => c.t === '店頭').length >= 2) {
         const find = (lab, nth) => cells.filter(c => c.t.toLowerCase() === N(lab).toLowerCase())[nth]?.col || null;
@@ -830,6 +831,18 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
           if (Object.values(o).every(Boolean)) lab[g === '計画' ? 'plan' : 'act'] = o;
         }
         if (lab.plan && lab.act) info.lab = lab;
+        // 計画・実績の「新店トレーニング」「有給休暇」（社員時間・クルー時間の2列ずつ、合わせて8列）
+        const zero = [];
+        for (const g of ['計画', '実績']) {
+          const i = groups.findIndex(x => x.g === g); if (i < 0) continue;
+          const lo = groups[i].col, hi = groups[i + 1]?.col ?? Infinity;
+          for (const k of ['新店トレーニング', '有給休暇']) {
+            const b = subs.filter(x => x.k === k && x.col >= lo && x.col < hi); if (b.length !== 1) continue;
+            const pair = [0, 1].map(n => cells.find(c => colNum(c.col) === b[0].col + n));
+            if (pair[0]?.t === '店舗社員時間' && pair[1]?.t === '店舗クルー時間') pair.forEach(c => zero.push({ k, col: c.col }));
+          }
+        }
+        if (zero.length === 8) info.zero = zero;
         break;
       }
     }
@@ -877,7 +890,9 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
       labOld = {};
       for (const g of ['plan', 'act']) { labOld[g] = {}; for (const [k, col] of Object.entries(info.lab[g])) { const x = at(col); labOld[g][k] = x.v; if (x.f) labFormula.push(col + r); } }
     }
-    return { ok: true, sheet: sh, info, row: r, store: info.store, budget, budgetFormula: bc.f, budgetCol: info.budgetCol, old, salesFormula, missing, salesOk: !!(info.cols.s.tento && info.cols.c.tento), lab: info.lab, labOld, labFormula };
+    // 空欄の「新店トレーニング」「有給休暇」（値や数式が入っている欄は含めない）
+    const zeroBlank = (info.zero || []).filter(z => { const x = at(z.col); return x.v == null && !x.f; });
+    return { ok: true, zeroBlank, sheet: sh, info, row: r, store: info.store, budget, budgetFormula: bc.f, budgetCol: info.budgetCol, old, salesFormula, missing, salesOk: !!(info.cols.s.tento && info.cols.c.tento), lab: info.lab, labOld, labFormula };
   }
   async function writeScorecard(sc, entries) {
     const done = [];
@@ -899,6 +914,8 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
         if (p.labFormula.length) { done.push({ date: e.date, ok: false, why: `レーバーの欄に数式があるので書き込みません（${p.labFormula.join('・')}）` }); continue; }
         // 計画と実績に同じ値
         for (const g of ['plan', 'act']) for (const k of ['sn', 'sh', 'cn', 'ch']) vals[p.lab[g][k]] = e.labor[k];
+        // 新店トレーニング・有給休暇は、空欄のときだけ0（休暇の人がいた日は、有給休暇を0と決めつけない）
+        for (const z of p.zeroBlank) if (z.k === '新店トレーニング' ? e.zeroT : e.zeroL) vals[z.col] = 0;
       }
       const row = rowXml(p.info.xml, p.row);
       const nr = setCells(row.str, p.row, vals);
@@ -1801,7 +1818,7 @@ function renderLab() {
   });
   const howOpen = $('labOut').querySelector('.how')?.open;
   $('labOut').innerHTML = `<h3 class="labh">レーバー（勤怠）</h3><p class="hint">計画レーバーと実績レーバーに、同じ値を書き込みます。</p>
-  <details class="how"${howOpen ? ' open' : ''}><summary>数え方を見る</summary><p>その店で働いた人を数えます。他店からヘルプに来た人は数え、他店へヘルプに行った人と、打刻がなく休暇になっている人は数えません。社員は1人8時間（8時間を超えても8時間）、クルーは実際の労働合計です。時間は Touch On Time と同じ「時間.分」の表示です（39.57 = 39時間57分）。新店トレーニング・有給休暇の欄には書き込みません。</p></details>
+  <details class="how"${howOpen ? ' open' : ''}><summary>数え方を見る</summary><p>その店で働いた人を数えます。他店からヘルプに来た人は数え、他店へヘルプに行った人と、打刻がなく休暇になっている人は数えません。社員は1人8時間（8時間を超えても8時間）、クルーは実際の労働合計です。時間は Touch On Time と同じ「時間.分」の表示です（39.57 = 39時間57分）。新店トレーニングと有給休暇は、空欄のときだけ0を入れます（休暇の人がいた日の有給休暇は、空欄のままにします）。</p></details>
   <div class="scroll"><table class="labt stack2"><thead><tr><th>日付</th><th>社員 人数</th><th>社員 時間</th><th>クルー 人数</th><th>クルー 時間</th><th class="l">確認</th><th class="l">くわしく</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   { const t = $('labOut').querySelector('table'); const hs = [...t.rows[0].cells].map(c => c.textContent); for (const tr of t.tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || ''); }
 }
@@ -2028,7 +2045,8 @@ async function renderSC() {
     else if (!p.lab) { st = `<span class="na">「${esc(p.sheet.name)}」に計画レーバー・実績レーバーの列が見つかりません</span>`; can = false; }
     else if (p.labFormula.length) { st = `<span class="na">レーバーの欄に数式があるので書き込みません（${esc(p.labFormula.join('・'))}）</span>`; can = false; }
     else {
-      const where = `${esc(p.sheet.name)} の ${p.row}行目（計画 ${p.lab.plan.sn}〜${p.lab.plan.ch}列・実績 ${p.lab.act.sn}〜${p.lab.act.ch}列）`;
+      const zb = p.zeroBlank.filter(z => z.k === '新店トレーニング' || !L.leave.length), zk = [...new Set(zb.map(z => z.k))].join('・');
+      const where = `${esc(p.sheet.name)} の ${p.row}行目（計画 ${p.lab.plan.sn}〜${p.lab.plan.ch}列・実績 ${p.lab.act.sn}〜${p.lab.act.ch}列${zb.length ? `。空欄の${zk}に0` : ''}）`;
       const scStore = p.store || sc0.storeHint || '';
       const NM = { sn: '社員人数', sh: '社員時間', cn: 'クルー人数', ch: 'クルー時間' };
       const olds = ['plan', 'act'].flatMap(g => Object.keys(NM).map(k => [g, k, p.labOld[g][k]]));
@@ -2036,11 +2054,12 @@ async function renderSC() {
       const cf = diff.length ? `<span class="ow">すでに入っている値と違います（上書きするときだけチェック）：${esc(diff.join('、'))}</span><br>` : '';
       if (!sameLabStore(scStore, L.store)) { st = `<span class="ow">店舗が違います（勤怠：${esc(L.store)}／スコアカード：${esc(scStore)}）</span><br>${cf}${where}`; def = false; }
       else if (olds.every(([, , o]) => !o)) st = `<span class="new">新しく記入</span><br>${where}`;
+      else if (!diff.length && olds.every(([, , o]) => o != null) && zb.length) st = `<span class="new">空欄に0を記入：${zk}</span><br>${where}`;
       else if (!diff.length && olds.every(([, , o]) => o != null)) { st = `<span class="na">記入済み（同じ値）</span><br>${where}`; def = false; }
       else if (!diff.length) st = `<span class="new">空欄を記入</span><br>${where}`;
       else { st = `<span class="ow">すでに入っている値と違います（上書きするときだけチェック）：${esc(diff.join('、'))}</span><br>${where}`; def = false; }
     }
-    if (can && L.leave.length) { st = `<span class="ow">休暇の人を数えていません：${esc(L.leave.join('、'))}。合っていればチェックしてください</span><br>` + st; def = false; }
+    if (can && L.leave.length) { st = `<span class="ow">休暇の人を数えていません：${esc(L.leave.join('、'))}。合っていればチェックしてください。有給休暇の欄は空欄のままにするので、必要なら手で入れてください</span><br>` + st; def = false; }
     setPick('pickL', d, can, def, [L.store, nw, sc0.name, st]);
     lrows.push(`<tr><td><input type="checkbox" data-pickl="${esc(d)}" ${state.pickL[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}のレーバーを書き込む"></td><td><b>${esc(dlabel(d))}</b></td><td class="st">${st}</td><td>${nw.sn}人</td><td>${nw.sh}</td><td>${nw.cn}人</td><td>${esc(L.crewH)}</td></tr>`);
   }
@@ -2075,7 +2094,7 @@ async function writeSC() {
     if (badL.length) throw new Error('レーバーを確認できていない日があります：' + badL.map(dlabel).join('、'));
     const byD = {};
     for (const d of ds) { const e = { date: d, budget: state.reports[d]?.budget ?? null, ...Core.compute(state.sales[d], state.reports[d]) }; if (e.s.tento != null) byD[d] = e; }
-    for (const d of dl) (byD[d] ||= { date: d }).labor = labVals(state.labor[d]);
+    for (const d of dl) Object.assign(byD[d] ||= { date: d }, { labor: labVals(state.labor[d]), zeroT: true, zeroL: !state.labor[d].leave.length });
     const entries = Object.values(byD).sort((a, b) => a.date < b.date ? -1 : 1);
     const cur = state.scorecard, sc = await openSC();
     const done = await Core.writeScorecard(sc, entries);
@@ -2149,7 +2168,7 @@ document.addEventListener('paste', e => {
 });
 $('out').addEventListener('click', e => { const tr = e.target.closest('tr[data-d]'); if (tr) { state.sel = tr.dataset.d; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
 $('cpS').onclick = () => copy('s'); $('cpC').onclick = () => copy('c');
-$('clear').onclick = () => { epoch++; setTimeout(updCopyLabels, 0); Object.assign(state, { files: [], sales: {}, reports: {}, labor: {}, answers: {}, sel: null, scorecard: null, pick: {}, pickL: {}, pickSig: {}, pickUser: {}, confirm: {}, py: {}, pyL: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
+$('clear').onclick = () => { epoch++; pySig = pyLSig = ''; /* 同じファイルを入れ直しても検算し直す */ setTimeout(updCopyLabels, 0); Object.assign(state, { files: [], sales: {}, reports: {}, labor: {}, answers: {}, sel: null, scorecard: null, pick: {}, pickL: {}, pickSig: {}, pickUser: {}, confirm: {}, py: {}, pyL: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
 $('scGo').onclick = writeSC;
 setTimeout(loadPy, 300);
 updCopyLabels(); updSteps(); renderSC();
