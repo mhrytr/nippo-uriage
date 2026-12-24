@@ -274,7 +274,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
   <div class="hd">
     <div><h1>日報 売上計算</h1>
     <p class="lead">売上明細・営業日報・勤怠から数字を出して、スコアカードに書き込みます。</p>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 10:59</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 11:49</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2365,7 +2365,7 @@ const Log = (() => {
   }
   addEventListener('storage', e => { if (SHARE && e.key === SKEY) shared = load(SKEY, shared); if ([KEY, SKEY, null].includes(e.key)) draw(); });
   if (SHARE) {
-    $('logSec').querySelector('.hint').textContent = 'どのパソコン・スマホで見ても、同じ履歴が出ます。送るのは使った日時・店名・日付・出力ファイル名だけで、売上の数字やファイルは送りません。';
+    $('logSec').querySelector('.hint').remove();
     const look = () => { if (document.visibilityState === 'visible') sync(); };
     document.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 180000); setTimeout(sync, 0);
   } else if (window.claude) $('logSec').querySelector('.hint').textContent = 'Claude上のアプリで使った分だけが、この端末のこのブラウザに残ります。';
