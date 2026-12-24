@@ -277,7 +277,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 <section class="band top"><div class="wrap">
   <div class="hd">
     <div><h1>日報 売上計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 12:09</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 12:19</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -338,18 +338,6 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
   <div id="scLog"></div>
 </div></section>
 
-<section class="band"><div class="wrap rule">
-  <details><summary>計算のしかた・確認していること</summary>
-  <p>デリバリー・mobileの税抜 = <code>税込 − 切り捨て(税込 × 8 ÷ 108)</code>（売上明細の「売掛」欄の金額と枚数）<br>
-  店頭の税抜 = <code>営業日報の純売上 − Uber − 出前館 − Menu − Wolt − mobile（すべて税抜）</code><br>
-  予算 = <code>営業日報の「売上」行の「計画」</code>（スコアカードの予算が空欄の日だけ記入）<br>
-  店頭の客数 = <code>営業日報の客数（実績） − 各デリバリーとmobileの件数</code><br>
-  コピーはタブ区切りで、日付の古い順に1日1行です。スコアカードの店頭売上と店頭客数の列を選んで貼り付けてください。</p>
-  <p>確認していること：帳票の中の合計どうし（現金・現金外・各支払いの計と内訳）、純売上＋消費税＝総売上、計画比・客単価からの逆算、時間帯別の売上・客数の合計、明細と日報の突き合わせ、Pythonでの再計算、書き込んだセルの読み直し。スクショはPOS画面の文字の形と1ドット単位で照合して読み、合わない文字があれば止まります。</p>
-  <p>止まるとき：同じ日のファイルが2つあって中身が違う、複数の日をまとめて出力したファイル、勤怠の雇用区分をしぼった一覧、退勤の打刻忘れ、1日の中で自店と他店の両方で働いた人、同じ月のシートが2つあるスコアカード、数式が入っている欄。すでに違う値が入っている日は、チェックを入れたときだけ上書きします。</p>
-  <p>アプリでは見つけられないこと：Touch On Time で直し忘れた打刻（退勤の打刻忘れは見つけて止まります）。打刻を直してから出力したファイルを入れてください。営業日報が営業日当日の20時より前に出力されているときは、途中の売上でないか確認を求めます。</p>
-  </details>
-</div></section>
 <section class="band panel" id="logSec"><div class="wrap">
   <div class="head"><div><h2>使った履歴</h2></div></div>
   <div id="logList"></div>
