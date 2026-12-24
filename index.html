@@ -223,6 +223,7 @@ html.lock{overflow:hidden}
 .alertm,.viewer{position:fixed;inset:0;background:rgba(5,25,20,.66);z-index:60;display:grid;place-items:center;padding:16px}.viewer{z-index:50}
 .albox{background:var(--bg);color:var(--ink);border-radius:20px;max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:28px 24px 24px;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:center}
 .alic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--coralbg);color:var(--coral);font:800 30px/1 "Inter Tight",sans-serif}
+.akyes{display:block;width:100%;margin-top:10px;background:none;border-color:transparent;color:var(--coral)}.akyes:hover{background:var(--coralbg);border-color:transparent}
 .albox h2{display:block;margin:14px 0 8px;font-size:21px;color:var(--coral)}
 .alrd{font-size:15.5px;line-height:1.8;margin:0 0 14px}
 .alfiles{list-style:none;padding:9px 12px;margin:0 0 14px;background:var(--coralbg);border-radius:10px;font-size:13px;word-break:break-all}
@@ -285,7 +286,7 @@ html.lock{overflow:hidden}
 <section class="band top"><div class="wrap">
   <div class="hd">
     <div><h1>日報 売上計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 12:32</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 12:50</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -358,6 +359,7 @@ html.lock{overflow:hidden}
   <p class="alwhy">翻訳がかかると、名前や「出勤 ○人」などの見出しが書き換わり、正しく数えられないため使えないようにしています。</p>
   <button type="button" id="alOk" class="alok">わかった</button>
 </div></div>
+<div class="alertm" id="askm" hidden role="alertdialog" aria-modal="true" aria-labelledby="akT" aria-describedby="akD"><div class="albox"><div class="alic" aria-hidden="true">!</div><h2 id="akT"></h2><p id="akD" class="alrd"></p><button type="button" id="akNo" class="alok"></button><button type="button" id="akYes" class="akyes"></button></div></div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="ファイルの中身"><div class="vwbox"><div class="vwbar"><span id="vwCap"></span><button type="button" id="vwClose">閉じる</button></div><div class="vwsc" id="vwBody"></div></div></div>
 
 <script>
@@ -1989,8 +1991,17 @@ function renderScInfo() {
   if (!sc) { const w = state.files.find(f => f.zone === 'sc'); mxRow('scInfo', 'k4', 'スコアカード', false, `<span class="sb">${w && !w.err ? '確認しています…' : 'いちばん新しい xlsx'}</span>`); return; }
   const F = sc.filled, gaps = F ? [gap('売上', F.s), gap('レーバー', F.l)].filter(Boolean).join('、') : '';
   const st = sc.storeHint || F?.store || Object.values(state.answers).find(a => a.store)?.store || '店名：ファイル名からはわかりません';
+  const old = Log.missing(scStoreName(), F, { s: dates(), l: Object.keys(state.labor) }); // 今入れてある日は、これから書き込むので数えない
   // 途中の空きは、入力もれとは限らないので「!」にはしない
-  mxRow('scInfo', 'k4', 'スコアカード', true, `<span class="sb"><b>${esc(st)}</b></span>${F ? `<span class="sb">${fill(F)}</span>${gaps ? `<span class="no">途中で空いている日：${gaps}</span>` : ''}` : ''}<span class="sb lo">${esc(sc.name)}</span>`, '', '<button type="button" id="scRm" title="スコアカードを外す">× 外す</button>');
+  mxRow('scInfo', 'k4', 'スコアカード', true, `<span class="sb"><b>${esc(st)}</b></span>${F ? `<span class="sb">${fill(F)}</span>${gaps ? `<span class="no">途中で空いている日：${gaps}</span>` : ''}` : ''}<span class="sb lo">${esc(sc.name)}</span>`, old ? `古いスコアカードかもしれません<br>${oldWhat(old)}が入っていません（${esc(old.when)} に出力した記録あり）${old.file ? `<br>最後に出力したファイル：${esc(old.file)}` : ''}` : '', '<button type="button" id="scRm" title="スコアカードを外す">× 外す</button>');
+}
+const scStoreName = () => state.scorecard?.storeHint || state.scorecard?.filled?.store || Object.values(state.answers).find(a => a.store)?.store || '';
+// 例：12/18〜12/20 の売上・レーバー
+const oldWhat = m => { const s = m.s.length ? Log.range(m.s, mdS) : '', l = m.l.length ? Log.range(m.l, mdS) : ''; return esc(s && s === l ? `${s} の売上・レーバー` : [s && `${s} の売上`, l && `${l} のレーバー`].filter(Boolean).join('、')); };
+function goOut() {
+  const on = o => Object.keys(o).filter(d => o[d]), m = Log.missing(scStoreName(), state.scorecard?.filled, { s: on(state.pick), l: on(state.pickL) });
+  if (!m) { writeSC(); return; }
+  ask({ title: '古いスコアカードかもしれません', body: `${oldWhat(m)}が、このスコアカードに入っていません（${esc(m.when)} に出力した記録があります）。<br><b>このまま出力すると、その分が抜けたファイルになります。</b>${m.file ? `<br>最後に出力したファイル：${esc(m.file)}` : ''}`, no: 'やめる', yes: 'このまま出力する', go: writeSC });
 }
 $('mxl').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -2065,7 +2076,7 @@ document.querySelectorAll('.gsteps img').forEach(img => {
   };
 });
 $('viewer').addEventListener('click', e => { if (e.target.id === 'viewer') $('viewer').hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('alertm').hidden) { $('alertm').hidden = true; return; } if (e.key === 'Escape' && !$('viewer').hidden) { $('viewer').hidden = true; return; } if (e.key === 'Escape' && pops.length) closePop(pops[pops.length - 1]); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('askm').hidden) { $('askm').hidden = true; return; } if (e.key === 'Escape' && !$('alertm').hidden) { $('alertm').hidden = true; return; } if (e.key === 'Escape' && !$('viewer').hidden) { $('viewer').hidden = true; return; } if (e.key === 'Escape' && pops.length) closePop(pops[pops.length - 1]); });
 // 翻訳されたファイルを入れたとき、大きく知らせる（何個入れても1つの窓にまとめる）
 function showTranslated(name) {
   const ul = $('alFiles');
@@ -2073,6 +2084,13 @@ function showTranslated(name) {
   ul.insertAdjacentHTML('beforeend', `<li>${esc(name)}</li>`);
   $('alertm').hidden = false; $('alOk').focus();
 }
+// 安全な方（no）を大きいボタンにする。閉じる・外側・Esc・戻る操作は、すべて安全な方と同じ
+function ask({ title, body, no, yes, go }) {
+  $('akT').textContent = title; $('akD').innerHTML = body; $('akNo').textContent = no; $('akYes').textContent = yes;
+  $('akYes').onclick = () => { $('askm').hidden = true; go(); }; $('askm').hidden = false; $('akNo').focus();
+}
+$('akNo').onclick = () => { $('askm').hidden = true; };
+$('askm').onclick = e => { if (e.target === $('askm')) $('askm').hidden = true; };
 $('alOk').onclick = () => { $('alertm').hidden = true; };
 $('alertm').onclick = e => { if (e.target === $('alertm')) $('alertm').hidden = true; };
 
@@ -2080,7 +2098,7 @@ $('alertm').onclick = e => { if (e.target === $('alertm')) $('alertm').hidden = 
 let scSeq = 0;
 // スコアカードに今どこまで入っているかを読んで、チェック表に出す（読めなくても、ほかの動きには影響させない）
 async function readFilled(sc) {
-  try { needLib('JSZip'); const t = new Date(), p = n => String(n).padStart(2, '0'), buf = sc.buf, F = await Core.filledTo(await Core.openScorecard(JSZip, buf.slice(0)), `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`); if (sc.buf === buf) sc.filled = F; }
+  try { needLib('JSZip'); const t = new Date(), p = n => String(n).padStart(2, '0'), buf = sc.buf, o = await Core.openScorecard(JSZip, buf.slice(0)), F = await Core.filledTo(o, `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`); F.ms = o.sheets.map(x => x.ym).filter(Boolean); if (sc.buf === buf) sc.filled = F; }
   catch (e) { console.error(e); sc.filled = null; }
   if (state.scorecard === sc) renderScInfo();
 }
@@ -2269,7 +2287,27 @@ document.addEventListener('paste', e => {
 $('out').addEventListener('click', e => { const tr = e.target.closest('tr[data-d]'); if (tr) { state.sel = tr.dataset.d; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
 $('cpS').onclick = () => copy('s'); $('cpC').onclick = () => copy('c');
 $('clear').onclick = () => { Log.end(); epoch++; chain = Promise.resolve(); prog.n = prog.of = 0; drawProg(); pySig = pyLSig = ''; /* 同じファイルを入れ直しても検算し直す */ setTimeout(updCopyLabels, 0); Object.assign(state, { files: [], sales: {}, reports: {}, labor: {}, answers: {}, sel: null, scorecard: null, cards: null, pick: {}, pickL: {}, pickSig: {}, pickUser: {}, confirm: {}, py: {}, pyL: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
-$('scGo').onclick = writeSC;
+// 戻る操作：重ねて出した窓があればそれだけ閉じる。まだ出力していないファイルがあれば、離れる前に確認する。
+// 必要になったときだけ履歴に1つ足しておき、戻られたらここで受け止める（Claude上のアプリでは、外側の画面に影響するので使わない）
+const canGuard = !window.claude && window.top === window; let guarded = false, leaving = false;
+const overs = () => [...['askm', 'alertm', 'viewer'].map($).filter(e => !e.hidden), ...pops.slice(-1)];
+function guard() { if (canGuard && !guarded && !leaving && (overs().length || Log.pending())) { try { history.pushState({ nippo: 1 }, ''); guarded = true; } catch (e) { console.warn(e); } } }
+function askLeave() { ask({ title: 'まだ出力していません', body: 'ページを離れると、入れたファイルが画面から消えます。', no: 'このまま使う', yes: '消してページを離れる', go: () => { leaving = true; history.go(-2); setTimeout(() => { leaving = false; guard(); }, 1500); } }); }
+if (canGuard) {
+  try { history.scrollRestoration = 'manual'; guarded = !!history.state?.nippo; } catch {}
+  addEventListener('popstate', () => {
+    if (history.state?.nippo) { guarded = true; return; }
+    if (!guarded || leaving) return;
+    guarded = false; const o = overs()[0];
+    if (o) { if (o.matches('.pop')) closePop(o); else o.hidden = true; } else if (Log.pending()) askLeave(); else { history.back(); return; } // 守るものがなければ、そのまま戻す
+    guard();
+  });
+  addEventListener('beforeunload', e => { if (!leaving && Log.pending()) { e.preventDefault(); e.returnValue = ''; } });
+  const ob = new MutationObserver(guard); for (const id of ['askm', 'alertm', 'viewer', 'howSec', 'guideSec']) ob.observe($(id), { attributes: true, attributeFilter: ['hidden'] });
+}
+// ページの中の移動は、戻る操作の行き先を増やさない
+document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; e.preventDefault(); document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
 const Log = (() => {
   const KEY = 'nippoLog', MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
@@ -2292,7 +2330,7 @@ const Log = (() => {
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
     } catch (e) { console.warn(e); net = 'ng'; }
-    clearTimeout(to); busy = false; draw();
+    clearTimeout(to); busy = false; draw(); if (state.scorecard) renderScInfo(); // ほかの人の出力が届いたら、古いかどうかも見直す
     if (net === 'ok' && (waiting().length || dels.length)) later(500);
   }
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(r => r && typeof r.at === 'number') : []; } catch { return mem; } };
@@ -2325,7 +2363,7 @@ const Log = (() => {
     cur.is = S; cur.il = L; cur.store = storesOf(S, L).join('・') || cur.store;
     const r = { id: cur.id, store: cur.store, ost: cur.ost, s: range(S), l: range(L), os: range([...cur.s].sort()), ol: range([...cur.l].sort()), copy: cur.copy, file: cur.file, oat: cur.oat }, sig = JSON.stringify(r);
     if (sig === last) return; last = sig;
-    write([{ ...r, at: t, ...(SHARE ? { n: 1 } : {}) }, ...read().filter(x => x.id !== cur.id)].slice(0, MAX)); later(cur.done ? 0 : 4000); draw();
+    write([{ ...r, at: t, ...(SHARE ? { n: 1 } : {}) }, ...read().filter(x => x.id !== cur.id)].slice(0, MAX)); later(cur.done ? 0 : 4000); draw(); if (!cur.done) guard();
   }
   // 1件＝ファイルを入れてから出力（コピー）するまで。出力したあとの件は書き換えず、新しい日や別の店のファイルを足したら次の件にする
   function save() {
@@ -2376,7 +2414,26 @@ const Log = (() => {
     const look = () => { if (document.visibilityState === 'visible') sync(); };
     document.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 180000); setTimeout(sync, 0);
   }
-  return { draw, save, range, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
+  // 「2026/12/14〜12/20、12/22」を1日ずつに戻す
+  const expand = t => {
+    const out = []; let y = '';
+    const one = x => { const m = x.match(/^(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})$/); if (!m) return ''; y = m[1] || y; return y ? `${y}-${two(m[2])}-${two(m[3])}` : ''; };
+    for (const part of String(t || '').split('、')) { const [a, b] = part.split('〜'), s = one(a), e = b ? one(b) : s; if (!s || !e) continue; for (let d = s, n = 0; d <= e && n < 400; n++) { out.push(d); d = new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10); } }
+    return out;
+  };
+  // 同じ店で出力済み（60日以内）なのに、スコアカード F に入っていない日。skip は、これから書き込む日
+  function missing(store, F, skip) {
+    store = nice(store); if (!store || !F?.ms) return null;
+    const now = new Date(), today = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`, miss = { s: new Set(), l: new Set() }, at = r => r.oat || r.at; let hit = null, last = null;
+    const blank = (x, d) => d <= today && F.ms.includes(d.slice(0, 7)) && (!x || d > x.last || x.gaps.includes(d));
+    for (const r of view()) {
+      if (!(r.os || r.ol) || Date.now() - at(r) > 60 * 864e5 || !same(nice(r.ost || r.store), store)) continue;
+      if (!last || at(r) > at(last)) last = r;
+      for (const k of ['s', 'l']) for (const d of expand(r['o' + k])) if (!skip[k].includes(d) && blank(F[k], d)) { miss[k].add(d); if (!hit || at(r) > at(hit)) hit = r; }
+    }
+    return hit && { s: [...miss.s].sort(), l: [...miss.l].sort(), when: when(at(hit)), file: last.file };
+  }
+  return { draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
 })();
 Log.draw();
 setTimeout(loadPy, 300);
