@@ -1,7 +1,7 @@
 {
-  "name": "日報 売上計算",
-  "short_name": "売上計算",
-  "description": "売上明細と営業日報から税抜売上・客数を計算し、スコアカードに書き込む",
+  "name": "店舗メニュー",
+  "short_name": "店舗メニュー",
+  "description": "売上明細・営業日報・勤怠から売上・客数・レーバーを計算し、スコアカードに書き込む",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

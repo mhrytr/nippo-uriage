@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>日報 売上計算</title>
+<title>店舗メニュー</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="売上計算">
+<meta name="apple-mobile-web-app-title" content="店舗メニュー">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#00463c">
 
@@ -292,6 +292,37 @@ html.lock{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:640px),(pointer:coarse){button:not(.rm):not(.vw):not(.rowb),input:not([type=checkbox]):not(.vh){min-height:44px}.hnav a,.steps a,summary,.labt summary,.how summary{min-height:44px}}
+
+/* ==== ログインとメニュー ==== */
+.scr{min-height:100vh;min-height:100dvh}.scr[hidden]{display:none}
+.sband{background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + clamp(30px,6vh,64px)) max(4vw,16px) 118px}
+.swrap{max-width:920px;margin:0 auto}.scr h1:focus{outline:0}
+.mark{display:block;width:92px;height:92px}
+#vLogin .swrap{display:grid;justify-items:center;gap:6px;text-align:center}#vLogin h1{font-size:27px;letter-spacing:.03em}
+.lcard{position:relative;max-width:420px;margin:-84px auto 0;width:calc(100% - 32px);padding:28px 26px 26px;background:var(--bg);border-radius:20px;box-shadow:0 14px 40px rgba(0,40,30,.16)}
+.lcard .fl{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}.lcard .fl~.fl{margin-top:18px}
+.lcard input:not([type=checkbox]){text-align:left;min-height:52px;font-size:17px;border-width:1.5px;border-radius:12px}
+.pw{position:relative}.pw input{padding-right:78px}.pw button{position:absolute;right:4px;top:4px;height:44px;min-height:44px;padding:0 14px;border-color:transparent;background:transparent;color:light-dark(#00463c,#a9d47c);font-weight:700}
+.lerr{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--coralbg);color:var(--coral);font-weight:700;font-size:14.5px;line-height:1.6}.lerr[hidden]{display:none}
+.keep{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 8px;font-size:14.5px;color:var(--ink);cursor:pointer}
+.lgo[type][type][type]{min-height:56px}.lgo{width:100%;font-size:17px;font-weight:700;border-radius:13px;border-color:transparent;background:light-dark(#00463c,#7fd8a8);color:light-dark(#fff,#08211a)}
+#vMenu .swrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}#vMenu .sband{padding-bottom:104px}
+.lcard{margin-bottom:48px}#vMenu .hm{display:flex;align-items:center;gap:14px}#vMenu .hm svg{flex:none;width:58px;height:58px}
+#vMenu .who{margin:0;font-size:14px;color:#cfe3d8}#vMenu h1{font-size:clamp(24px,3.6vw,34px);letter-spacing:.02em}
+.gbtn2{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700;min-height:44px}
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;max-width:920px;width:calc(100% - 32px);margin:-68px auto 48px;padding:0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;height:100%;min-height:212px;padding:22px 22px 20px;text-align:left;border:0;border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 10px 30px rgba(0,40,30,.13);white-space:normal}
+button.tile{transition:transform .16s,box-shadow .16s}
+.tile .ti{width:60px;height:60px;border-radius:15px;margin-bottom:16px}.tile strong{display:flex;align-items:center;justify-content:space-between;width:100%;font:700 20px/1.35 "Inter Tight","Noto Sans JP",sans-serif}.tile strong svg{width:22px;height:22px;flex:none;fill:none;stroke:light-dark(#00463c,#a9d47c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tile small{display:block;margin-top:8px;font-size:13.5px;font-weight:500;line-height:1.65;color:var(--sub)}.tile small b{color:var(--ink);font-weight:700}
+.tile em{margin-top:10px;padding:4px 11px;border-radius:99px;background:var(--bbg);color:light-dark(#7d4a17,#e8b27a);font:700 13px/1.6 Inter,"Noto Sans JP",sans-serif}
+.tile.yet{align-items:center;justify-content:center;box-shadow:none;background:var(--ground);border:2px dashed light-dark(#a9bcb2,#3f5a4f);color:var(--sub);font-weight:600;font-size:15px}
+.acbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 16px}.acbar .gbtn2{padding:6px 16px 6px 10px;gap:4px}.acbar .gbtn2 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.acbar span{font-size:14px;font-weight:600;color:#e6f5c8;text-align:right}
+.accw{margin:0 0 12px;padding:13px 18px;border-radius:14px;background:var(--coralbg);border:1.5px solid var(--coral);color:var(--coral);font-weight:700;font-size:15px;line-height:1.6}.accw[hidden]{display:none}
+.scr button:focus-visible,.acbar button:focus-visible{outline-offset:3px}.sband button:focus-visible,.acbar button:focus-visible{outline-color:#fff}
+@media(hover:hover){.gbtn2:hover{background:rgba(255,255,255,.14);border-color:#fff}button.tile:hover{background:var(--bg);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,40,30,.2)}.lgo:hover{background:light-dark(#0b5a4d,#97e3ba);border-color:transparent}}
+@media(max-width:640px){.sband{padding-top:calc(env(safe-area-inset-top) + 30px)}.mark{width:80px;height:80px}.lcard{padding:24px 20px 20px}.tile{min-height:0;padding:18px}.tile.yet{min-height:112px}#vMenu .swrap{align-items:center}#vMenu .swrap>div{flex:1 1 60%}}
+@media(prefers-reduced-motion:reduce){button.tile{transition:none}button.tile:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -301,10 +332,25 @@ html.lock{overflow:hidden}
 <symbol id="i-pic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 3.5 3 3-2.5 4.5 4"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5a2 2 0 0 0-2-1h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 1 2"/></symbol>
 </defs></svg>
-<header class="band top"><div class="wrap">
+<main class="scr" id="vLogin" aria-labelledby="lgT" hidden>
+<div class="sband"><div class="swrap"><svg class="mark" viewBox="0 0 98 98" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><h1 id="lgT">店舗メニュー</h1></div></div>
+<form class="lcard" id="lgF" novalidate>
+<label class="fl" for="lgI">ログインID</label><input id="lgI" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" aria-describedby="lgE">
+<label class="fl" for="lgP">パスワード</label><div class="pw"><input id="lgP" name="password" type="password" autocomplete="current-password" aria-describedby="lgE"><button type="button" id="lgS" aria-pressed="false" aria-label="パスワードを表示">表示</button></div>
+<p class="lerr" id="lgE" role="alert" hidden></p>
+<label class="keep"><input type="checkbox" id="lgK">次からログインを省く</label>
+<button class="lgo" id="lgB" type="submit">ログイン</button>
+</form>
+</main>
+<main class="scr" id="vMenu" aria-labelledby="mnT">
+<div class="sband"><div class="swrap"><div class="hm"><svg id="mnI" viewBox="10 12 78 76" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><div><p class="who" id="mnH" hidden>ログイン中</p><h1 id="mnT" tabindex="-1">店舗メニュー</h1></div></div><button type="button" class="gbtn2" id="mnO" hidden>ログアウト</button></div></div>
+<ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li><div class="tile yet">次の機能がここに入ります</div></li></ul>
+</main>
+<header class="band top" hidden><div class="wrap">
+  <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
-    <div><h1>日報 売上計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 14:41</p></div></div>
+    <div><h1>売上・勤怠計算</h1>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-24 15:36</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -315,8 +361,9 @@ html.lock{overflow:hidden}
   </ol>
   <div class="nowbar" id="now" hidden><p id="nowTx"></p></div>
 </div></header>
-<main>
+<main hidden>
 <section class="band in" id="inbox"><div class="wrap">
+  <p class="accw" id="accW" role="status" hidden></p>
   <div class="mx">
   <div class="mxd" id="drop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4.5M7.5 8.5L12 4l4.5 4.5M4 14.5V18a2 2 0 002 2h12a2 2 0 002-2v-3.5"/></svg>
@@ -2340,9 +2387,10 @@ $('cpS').onclick = () => copy('s'); $('cpC').onclick = () => copy('c');
 $('clear').onclick = () => { Log.end(); epoch++; chain = Promise.resolve(); prog.n = prog.of = 0; drawProg(); pySig = pyLSig = ''; /* 同じファイルを入れ直しても検算し直す */ setTimeout(updCopyLabels, 0); Object.assign(state, { files: [], sales: {}, reports: {}, labor: {}, answers: {}, sel: null, scorecard: null, cards: null, pick: {}, pickL: {}, pickSig: {}, pickUser: {}, confirm: {}, py: {}, pyL: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
 // 戻る操作：重ねて出した窓があればそれだけ閉じる。まだ出力していないファイルがあれば、離れる前に確認する。
 // 必要になったときだけ履歴に1つ足しておき、戻られたらここで受け止める（Claude上のアプリでは、外側の画面に影響するので使わない）
+let scr = 'menu'; // いま出している画面：login・menu・app
 const canGuard = !window.claude && window.top === window; let guarded = false, leaving = false;
 const overs = () => [topWin()].filter(Boolean);
-function guard() { if (canGuard && !guarded && !leaving && (overs().length || Log.pending())) { try { history.pushState({ nippo: 1 }, ''); guarded = true; } catch (e) { console.warn(e); } } }
+function guard() { if (canGuard && !guarded && !leaving && (overs().length || scr === 'app' || Log.pending())) { try { history.pushState({ nippo: 1 }, ''); guarded = true; } catch (e) { console.warn(e); } } }
 function askLeave() { ask({ title: 'まだ出力していません', body: 'ページを離れると、入れたファイルが画面から消えます。', no: 'このまま使う', yes: '消してページを離れる', go: () => { leaving = true; history.go(-2); setTimeout(() => { leaving = false; guard(); }, 1500); } }); }
 if (canGuard) {
   try { history.scrollRestoration = 'manual'; guarded = !!history.state?.nippo; } catch {}
@@ -2350,7 +2398,7 @@ if (canGuard) {
     if (history.state?.nippo) { guarded = true; return; }
     if (!guarded || leaving) return;
     guarded = false; const o = overs()[0];
-    if (o) { if (o.matches('.pop')) closePop(o); else o.hidden = true; } else if (Log.pending()) askLeave(); else { history.back(); return; } // 守るものがなければ、そのまま戻す
+    if (o) { if (o.matches('.pop')) closePop(o); else o.hidden = true; } else if (scr === 'app') Acc.show('menu'); else if (Log.pending()) askLeave(); else { history.back(); return; } // 守るものがなければ、そのまま戻す
     guard();
   });
   addEventListener('beforeunload', e => { if (!leaving && Log.pending()) { e.preventDefault(); e.returnValue = ''; } });
@@ -2360,10 +2408,11 @@ if (canGuard) {
 document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; e.preventDefault(); document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
+const LogHook = { draw() {}, token() {} };
 const Log = (() => {
-  const KEY = 'nippoLog', MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
+  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名だけを送る（売上の数字やファイルは送らない）
-  const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec', SKEY = 'nippoShare', DKEY = 'nippoShareDel';
+  const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   let shared = SHARE ? load(SKEY, null) : null, dels = SHARE ? [].concat(load(DKEY, [])) : [], net = '', busy = false, timer = 0;
   if (shared && !Array.isArray(shared.list)) shared = null;
@@ -2372,15 +2421,17 @@ const Log = (() => {
   const view = () => { if (!SHARE) return read(); const m = new Map((shared?.list || []).filter(r => r && typeof r.at === 'number').map(r => [r.id, r])); waiting().forEach(r => m.set(r.id, r)); dels.forEach(id => { if (!m.get(id)?.os && !m.get(id)?.ol) m.delete(id); }); return [...m.values()]; };
   function later(ms) { if (!SHARE) return; clearTimeout(timer); timer = setTimeout(sync, ms); }
   async function sync() {
-    if (!SHARE) return; if (busy) { later(1500); return; }
-    busy = true; clearTimeout(timer); net = net || 'load'; const add = waiting().slice(0, 40), del = dels.slice(0, 40), stop = new AbortController(), to = setTimeout(() => stop.abort(), 25000);
+    if (!SHARE || hold) return; if (busy) { later(1500); return; }
+    const g = gen; busy = true; clearTimeout(timer); net = net || 'load'; const add = waiting().slice(0, 40), del = dels.slice(0, 40), stop = new AbortController(), to = setTimeout(() => stop.abort(), 25000);
     try {
-      const body = JSON.stringify({ app: 'nippo', add: add.map(({ n, ...r }) => r), del });
+      const body = JSON.stringify({ app: 'nippo', ...(tok ? { token: tok } : {}), add: add.map(({ n, ...r }) => r), del });
       const res = await (await fetch(SHARE, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, keepalive: add.length > 0 && body.length < 20000, redirect: 'follow' })).json();
+      if (g !== gen) { clearTimeout(to); return; } // 店が切り替わったあとに届いた返事は使わない
+      if (tok && res?.code === 'token') { hold = true; busy = false; net = 'ng'; clearTimeout(to); LogHook.token(); return; }
       if (!res?.ok || !Array.isArray(res.list)) throw new Error('共通の履歴：' + (res?.code || '返事の形が違います'));
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
-    } catch (e) { console.warn(e); net = 'ng'; }
+    } catch (e) { if (g !== gen) { clearTimeout(to); return; } console.warn(e); net = 'ng'; }
     clearTimeout(to); busy = false; draw(); if (state.scorecard) renderScInfo(); // ほかの人の出力が届いたら、古いかどうかも見直す
     if (net === 'ok' && (waiting().length || dels.length)) later(500);
   }
@@ -2438,7 +2489,8 @@ const Log = (() => {
   const when = t => { const d = new Date(t); return `${d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '/' : ''}${d.getMonth() + 1}/${d.getDate()}（${WDJ[d.getDay()]}）${d.getHours()}:${two(d.getMinutes())}`; };
   const short = t => esc(String(t || '').replace(new RegExp('^' + new Date().getFullYear() + '/'), ''));
   const nil = t => `<span class="nil">${t}</span>`;
-  function draw() {
+  function draw() { drawLog(); LogHook.draw(); }
+  function drawLog() {
     const list = view().sort((a, b) => b.at - a.at), el = $('logList'), left = SHARE ? waiting().length : 0;
     const bar = !SHARE ? '' : `<p class="lognet${net === 'ng' ? ' ng' : ''}"><span>${net === 'ng' ? `共通の履歴につながりません。${shared ? `${esc(when(shared.t))} に読み込んだ内容です。` : ''}${left ? 'この端末の分は、つながったときに自動で送ります。' : ''}` : net === 'ok' ? `${esc(when(shared.t))} 時点` : '読み込んでいます…'}</span><button type="button" id="logRe"${busy ? ' disabled' : ''}>更新</button></p>`;
     const re = () => { if ($('logRe')) $('logRe').onclick = () => { sync(); draw(); }; };
@@ -2484,11 +2536,83 @@ const Log = (() => {
     }
     return hit && { s: [...miss.s].sort(), l: [...miss.l].sort(), when: when(at(hit)), file: last.file };
   }
-  return { draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
+  const latest = () => { const r = view().filter(r => r.os || r.ol).sort((a, b) => (b.oat || b.at) - (a.oat || a.at))[0]; return r && { ...r, when: when(r.oat || r.at) }; };
+  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
+  // 店に入る。同じ店に入り直したときは、途中の作業を残す
+  const use = (id, t) => { if (KEY !== 'nippoLog:' + id) turn(id); tok = t; hold = false; draw(); later(0); };
+  // 店から出る。まだ送れていない記録があれば、出る前に送っておく
+  const off = () => { if (tok && !hold && waiting().length) fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, add: waiting().slice(0, 40).map(({ n, ...r }) => r) }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true }).catch(() => {}); turn('-'); tok = ''; hold = true; draw(); };
+  return { url: SHARE, use, off, latest, same, nice, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
 })();
 Log.draw();
 setTimeout(loadPy, 300);
 updCopyLabels(); renderMx(); updSteps(); renderSC();
+
+// ==== ログインとメニュー ====
+const Acc = (() => {
+  const LOGIN = false, SITE = '店舗メニュー', on = !!Log.url && (LOGIN || new URLSearchParams(location.search).get('login') === '1');
+  const top = document.querySelector('header.top'), app = document.querySelector('main:not(.scr)'), LK = 'tenpoLogin', VK = 'tenpoView'; let me = null, prev = '', stale = false;
+  const get = (s, k) => { try { return window[s].getItem(k); } catch { return null; } }, set = (s, k, v) => { try { v === null ? window[s].removeItem(k) : window[s].setItem(k, v); } catch {} };
+  const saved = () => { for (const s of ['sessionStorage', 'localStorage']) try { const v = JSON.parse(get(s, LK)); if (v?.id && v.token && v.store) return v; } catch {} return null; };
+  const forget = () => { set('sessionStorage', LK, null); set('localStorage', LK, null); };
+  function show(v, first) {
+    if (on && (!me || stale)) v = 'login';
+    scr = v; $('vLogin').hidden = v !== 'login'; $('vMenu').hidden = v !== 'menu'; top.hidden = app.hidden = v !== 'app'; if (v !== 'login') set('sessionStorage', VK, v); if (v === 'menu') draw(); scrollTo(0, 0);
+    if (!first) { $({ login: 'lgI', menu: 'mnT', app: 'acM' }[v]).focus({ preventScroll: true }); guard(); }
+  }
+  function draw() {
+    const r = Log.latest(), md = t => esc(String(t).replace(new RegExp('^' + new Date().getFullYear() + '/'), ''));
+    $('mnT').textContent = me ? me.store : SITE; $('mnH').hidden = $('mnO').hidden = !me; $('mnI').style.display = me ? 'none' : ''; $('acS').textContent = me ? me.store : '';
+    const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && '売上 ' + md(r.os), r.ol && 'レーバー ' + md(r.ol)].filter(Boolean).join('・')}` : 'まだ出力した記録はありません';
+    if ($('mnL').innerHTML !== h) $('mnL').innerHTML = h; $('mnW').hidden = !Log.pending();
+  }
+  function enter(a, first) {
+    if (prev && prev !== a.id && state.files.length) $('clear').onclick(); // 前の人のファイルを、別の店に見せない
+    me = a; prev = a.id; stale = false; Log.use(a.id, a.token); foreign(); if (!first) show('menu');
+  }
+  function leave() { while (pops.length) closePop(pops[pops.length - 1]); $('clear').onclick(); Log.off(); me = null; prev = ''; forget(); foreign(); $('lgF').reset(); hidePw(); err(''); show('login'); }
+  // 期限が切れた・パスワードが変わった：作業の途中なら、メニューに戻るときまで待つ
+  function expired() { if (!me || stale) return; stale = true; forget(); if (scr === 'app' && Log.pending()) toast('ログインの期限が切れました。出力はこのまま続けられます', 5000); else { show('login'); err('ログインの期限が切れました。もう一度ログインしてください'); } }
+  async function verify(id, pw, keep) {
+    const stop = new AbortController(), to = setTimeout(() => stop.abort(), 30000);
+    try { return await (await fetch(Log.url, { method: 'POST', body: JSON.stringify({ app: 'nippo', login: { id, pw, keep } }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, redirect: 'follow' })).json(); } finally { clearTimeout(to); }
+  }
+  const hidePw = () => { $('lgP').type = 'password'; $('lgS').textContent = '表示'; $('lgS').setAttribute('aria-pressed', 'false'); $('lgS').setAttribute('aria-label', 'パスワードを表示'); };
+  const err = (t, ...bad) => { $('lgE').hidden = !t; $('lgE').textContent = t; for (const i of ['lgI', 'lgP']) { $(i).classList.toggle('bad', bad.includes(i)); bad.includes(i) ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (bad[0]) $(bad[0]).focus(); };
+  const MSG = { wait: '何度も間違えたため、いまは入れません。10分ほど待ってから試してください', nologin: 'Google側に、まだ店舗が登録されていません', setup: 'Google側の店舗の書き方に間違いがあります。パスワードは8文字以上、IDは半角の英数字にしてください', old: 'Google側のプログラムが、まだ古いままです' };
+  $('lgF').onsubmit = async e => {
+    e.preventDefault(); if ($('lgB').disabled) return;
+    const id = $('lgI').value.normalize('NFKC').trim().toLowerCase(), pw = $('lgP').value, keep = $('lgK').checked;
+    if (!id) return err('ログインIDを入れてください', 'lgI'); if (!pw) return err('パスワードを入れてください', 'lgP');
+    err(''); $('lgB').disabled = true; $('lgB').textContent = '確かめています…'; let r = null;
+    try { r = await verify(id, pw, keep); } catch (x) { console.warn(x); }
+    $('lgB').disabled = false; $('lgB').textContent = 'ログイン';
+    if (!r) return err('つながりませんでした。電波を確かめて、もう一度押してください');
+    if (!r.ok && r.code === 'login') { $('lgP').value = ''; return err('ログインIDかパスワードが違います', 'lgP', 'lgI'); }
+    if (!r.ok || !r.token || !r.id || !r.store) return err(MSG[r.ok ? 'old' : r.code] || 'うまくいきませんでした。少し待って、もう一度押してください');
+    const a = { id: String(r.id), store: String(r.store), token: String(r.token) }; forget(); set(keep ? 'localStorage' : 'sessionStorage', LK, JSON.stringify(a)); hidePw(); enter(a);
+    try { history.replaceState(history.state, '', location.href); } catch {} // 画面が移ったことをブラウザに伝えて、パスワードの保存を案内しやすくする
+    setTimeout(() => { if (scr !== 'login') $('lgF').reset(); }, 1500);
+  };
+  $('lgS').onclick = () => { if ($('lgP').type !== 'password') return hidePw(); $('lgP').type = 'text'; $('lgS').textContent = '隠す'; $('lgS').setAttribute('aria-pressed', 'true'); $('lgS').setAttribute('aria-label', 'パスワードを隠す'); };
+  for (const i of ['lgI', 'lgP']) $(i).addEventListener('input', () => { if (!$('lgE').hidden) err(''); });
+  $('mnN').onclick = () => show('app'); $('acM').onclick = () => show('menu');
+  $('mnO').onclick = () => Log.pending() ? ask({ title: 'まだ出力していません', body: 'ログアウトすると、入れたファイルが画面から消えます。', no: 'このまま使う', yes: '消してログアウト', go: leave }) : leave();
+  // ログイン中の店と違う店のファイルが入ったら知らせる
+  function foreign() {
+    const out = [], add = n => { n = Log.nice(n); if (n && me && !Log.same(n, me.store) && !out.some(o => Log.same(o, n))) out.push(n); };
+    if (me) { for (const g of ['sales', 'reports', 'labor']) for (const d in state[g]) add(state[g][d]?.store); const sc = state.scorecard; if (sc) add(sc.storeHint || sc.filled?.store); }
+    const w = $('accW'), t = out.length ? `ログイン中の店（${me.store}）と違う店のファイルが入っています：${out.join('、')}` : ''; if (w.textContent !== t) w.textContent = t; w.hidden = !t;
+  }
+  new MutationObserver(foreign).observe($('mxl'), { childList: true, subtree: true });
+  // ログインとメニューの画面では、ファイルを落としたり貼り付けたりしても計算に入れない
+  for (const t of ['dragenter', 'dragover', 'drop']) addEventListener(t, e => { if (scr !== 'app') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  addEventListener('paste', e => { if (scr !== 'app') e.stopImmediatePropagation(); }, true);
+  Object.assign(LogHook, { draw: () => { if (scr === 'menu') draw(); }, token: expired });
+  if (on) { Log.off(); const a = saved(); if (a) enter(a, true); }
+  show(get('sessionStorage', VK) === 'app' ? 'app' : 'menu', true);
+  return { show };
+})();
 
 }
 </script>
