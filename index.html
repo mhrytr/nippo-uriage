@@ -301,11 +301,11 @@ html.lock{overflow:hidden}
 .mark{display:block;width:92px;height:92px}
 #vLogin .swrap{display:grid;justify-items:center;gap:6px;text-align:center}#vLogin h1{font-size:27px;letter-spacing:.03em}
 .lcard{position:relative;max-width:420px;margin:-84px auto 0;width:calc(100% - 32px);padding:28px 26px 26px;background:var(--bg);border-radius:20px;box-shadow:0 14px 40px rgba(0,40,30,.16)}
-.lcard .fl{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}.lcard .fl~.fl{margin-top:18px}
-.lcard input:not([type=checkbox]){text-align:left;min-height:52px;font-size:17px;border-width:1.5px;border-radius:12px}
+.lcard .fl{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}#lgIb{margin-bottom:18px}.lcard .seg{margin-bottom:22px}.lcard .seg label{flex:1}
+.lcard input:not([type=checkbox]):not([type=radio]){text-align:left;min-height:52px;font-size:17px;border-width:1.5px;border-radius:12px}
 .pw{position:relative}.pw input{padding-right:78px}.pw button{position:absolute;right:4px;top:4px;height:44px;min-height:44px;padding:0 14px;border-color:transparent;background:transparent;color:light-dark(#00463c,#a9d47c);font-weight:700}
 .lerr{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--coralbg);color:var(--coral);font-weight:700;font-size:14.5px;line-height:1.6}.lerr[hidden]{display:none}
-.keep{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 8px;font-size:14.5px;color:var(--ink);cursor:pointer}
+.keep[hidden]{display:none!important}.lcard:has(.keep[hidden]) .lgo{margin-top:22px}.keep{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 8px;font-size:14.5px;color:var(--ink);cursor:pointer}
 .lgo[type][type][type]{min-height:56px}.lgo{width:100%;font-size:17px;font-weight:700;border-radius:13px;border-color:transparent;background:light-dark(#00463c,#7fd8a8);color:light-dark(#fff,#08211a)}
 #vMenu .swrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}#vMenu .sband{padding-bottom:104px}
 .lcard{margin-bottom:48px}#vMenu .hm{display:flex;align-items:center;gap:14px}#vMenu .hm svg{flex:none;width:58px;height:58px}
@@ -340,7 +340,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 .sw{flex:none;position:relative;width:62px;min-height:44px!important;padding:0;border:0;background:none}.sw::before{content:"";position:absolute;left:0;right:0;top:6px;height:32px;border-radius:99px;background:light-dark(#7b8c85,#4a6157);transition:background .16s}.sw::after{content:"";position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s}.sw[aria-checked=true]::before{background:light-dark(#0b7a5a,#3f9c74)}.sw[aria-checked=true]::after{transform:translateX(30px)}.sw:hover{background:none}
 .sform{display:grid;gap:14px;padding:14px 0 6px}.sform[hidden]{display:none}.sform label{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}.sform input{text-align:left}.sform .two{display:grid;grid-template-columns:1fr auto;gap:8px}.sform .act{display:flex;flex-wrap:wrap;gap:10px}.sform small{display:block;margin-top:5px;font-size:13px;color:var(--sub)}
 .tryp{min-height:44px;border:1.5px dashed var(--field);background:transparent;font-weight:600}.tryp b{font-size:16px;letter-spacing:.03em}.tryp[hidden]{display:none}
-.shops{list-style:none;margin:0;padding:0}.shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:13px 0;border-top:1px solid var(--line)}.shops b{display:block;font-size:16px;line-height:1.45}.shops small{font-size:13.5px;color:var(--sub)}.shops .act{display:flex;gap:8px}
+.shops{list-style:none;margin:0;padding:0}.shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:13px 0;border-top:1px solid var(--line)}.shops b{display:block;font-size:16px;line-height:1.45}.shops small{margin-right:14px;font-size:13.5px;color:var(--sub)}.shops .act{display:flex;gap:8px}
 .smsg{margin:12px 0 0;padding:11px 15px;border-radius:11px;font-size:14.5px;font-weight:700;line-height:1.6;background:var(--coralbg);color:var(--coral)}.smsg.ok{background:var(--okbg);color:var(--ink);font-weight:500}.smsg[hidden]{display:none}.smsg button{margin-top:10px}.smsg dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0}.smsg dt{color:var(--sub)}.smsg dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .sqr{display:flex;align-items:center;gap:22px;padding-top:10px}.qr{flex:none;width:148px;height:148px;border-radius:12px;border:1px solid var(--line)}.sqr p{margin:0 0 12px;font-size:14.5px;overflow-wrap:anywhere;color:var(--ink)}
 .lset{display:flex;flex-wrap:wrap;max-width:calc(100% - 32px);gap:4px 14px;margin:16px auto 48px;color:var(--ink)}.lcard:has(+.lset:not([hidden])){margin-bottom:0}.sl small{overflow-wrap:anywhere}.srow.col[hidden]{display:none}
@@ -358,10 +358,11 @@ button.tile{transition:transform .16s,box-shadow .16s}
 <main class="scr" id="vLogin" aria-labelledby="lgT" hidden>
 <div class="sband"><div class="swrap"><svg class="mark" viewBox="0 0 98 98" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><h1 id="lgT">店舗メニュー</h1></div></div>
 <form class="lcard" id="lgF" novalidate>
-<label class="fl" for="lgI">ログインID</label><input id="lgI" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" aria-describedby="lgE">
+<fieldset style="border:0;margin:0;padding:0;min-width:0"><legend class="vh">ログインする人</legend><div class="seg"><label><input type="radio" name="lgW" value="" checked><span>店舗</span></label><label><input type="radio" name="lgW" value="admin"><span>管理者</span></label></div></fieldset>
+<div id="lgIb"><label class="fl" for="lgI">ログインID</label><input id="lgI" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" aria-describedby="lgE"></div>
 <label class="fl" for="lgP">パスワード</label><div class="pw"><input id="lgP" name="password" type="password" autocomplete="current-password" aria-describedby="lgE"><button type="button" id="lgS" aria-pressed="false" aria-label="パスワードを表示">表示</button></div>
 <p class="lerr" id="lgE" role="alert" hidden></p>
-<label class="keep"><input type="checkbox" id="lgK">次からログインを省く</label>
+<label class="keep" id="lgKl"><input type="checkbox" id="lgK">次からログインを省く</label>
 <button class="lgo" id="lgB" type="submit">ログイン</button>
 </form>
 <button type="button" class="tryp lset" id="lgT2" hidden></button>
@@ -394,7 +395,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 <form class="sform" id="shF" novalidate hidden autocomplete="off"><h3 id="shT" style="margin:0;font-size:16.5px"></h3>
 <div><label for="shS">店舗名</label><input id="shS" type="text" maxlength="40" placeholder="ららぽーと湘南平塚店" autocomplete="off"></div>
 <div><label for="shI">ログインID</label><input id="shI" type="text" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email"><small>半角の英数字</small></div>
-<div><label for="shP" id="shPl">パスワード</label><div class="two"><input id="shP" type="text" maxlength="100" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="sbtn" id="shG">自動で作る</button></div><small>8文字以上</small></div>
+<div><label for="shP" id="shPl">パスワード</label><div class="two"><input id="shP" type="text" maxlength="100" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="sbtn" id="shG">自動で作る</button></div><small>8文字以上。店舗ごとに違うもの</small></div>
 <div class="act"><button class="sbtn pri" id="shB"></button><button type="button" class="sbtn" id="shX">やめる</button></div></form>
 <p class="smsg" id="adE" role="alert" hidden></p><div class="smsg ok" id="adD" role="status" hidden></div>
 </section>
@@ -408,7 +409,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 11:33</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 14:14</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2644,31 +2645,35 @@ const Acc = (() => {
     if (prev && prev !== a.id && state.files.length) $('clear').onclick(); // 前の人のファイルを、別の店に見せない
     me = a; prev = a.id; stale = false; Log.use(a.id, a.token, a.store); foreign(); if (!first) show(home());
   }
-  function leave() { while (pops.length) closePop(pops[pops.length - 1]); $('clear').onclick(); Log.off(); me = null; prev = ''; forget(); foreign(); $('lgF').reset(); hidePw(); err(''); if (!need) Log.anon(); show(need ? 'login' : 'menu'); }
+  function leave() { while (pops.length) closePop(pops[pops.length - 1]); $('clear').onclick(); Log.off(); me = null; prev = ''; forget(); foreign(); who(false); err(''); if (!need) Log.anon(); show(need ? 'login' : 'menu'); }
   // 期限が切れた・パスワードが変わった：作業の途中なら、メニューに戻るときまで待つ
   function expired() { if (!me || stale) return; forget(); if (!need) { me = null; prev = ''; Log.anon(); foreign(); if (scr === 'menu') draw(); return; } stale = true; if (scr === 'app' && Log.pending()) toast('ログインの期限が切れました。出力はこのまま続けられます', 5000); else { show('login'); err('ログインの期限が切れました。もう一度ログインしてください'); } }
   async function api(o) {
     const stop = new AbortController(), to = setTimeout(() => stop.abort(), 30000);
     try { return await (await fetch(url, { method: 'POST', body: JSON.stringify({ app: 'nippo', ...o }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, redirect: 'follow' })).json(); } finally { clearTimeout(to); }
   }
+  // ログイン画面の「店舗／管理者」。管理者はパスワードだけなので、IDの欄を出さない
+  const isAdm = () => document.querySelector('input[name=lgW]:checked')?.value === 'admin';
+  function who(admin) { $('lgF').reset(); for (const e of document.querySelectorAll('input[name=lgW]')) e.checked = (e.value === 'admin') === admin; $('lgIb').hidden = $('lgKl').hidden = admin; hidePw(); }
+  for (const e of document.querySelectorAll('input[name=lgW]')) e.onchange = () => { who(e.value === 'admin'); err(''); };
   const hidePw = () => { $('lgP').type = 'password'; $('lgS').textContent = '表示'; $('lgS').setAttribute('aria-pressed', 'false'); $('lgS').setAttribute('aria-label', 'パスワードを表示'); };
   const err = (t, ...bad) => { $('lgE').hidden = !t; $('lgE').textContent = t; for (const i of ['lgI', 'lgP']) { $(i).classList.toggle('bad', bad.includes(i)); bad.includes(i) ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (bad[0]) $(bad[0]).focus(); };
   const MSG = { wait: '何度も間違えたため、いまは入れません。10分ほど待ってから試してください', nologin: 'まだ店舗が登録されていません。管理者でログインして、店舗を追加してください', noadmin: 'Google側に、管理者のパスワードがまだ書かれていません', short: 'Google側の管理者のパスワードが短すぎます。8文字以上にしてください', old: 'Google側のプログラムが、まだ古いままです' };
   $('lgF').onsubmit = async e => {
     e.preventDefault(); if ($('lgB').disabled) return;
-    const id = $('lgI').value.normalize('NFKC').trim().toLowerCase(), pw = $('lgP').value, keep = $('lgK').checked;
-    if (!id) return err('ログインIDを入れてください', 'lgI'); if (!pw) return err('パスワードを入れてください', 'lgP');
+    const id = $('lgI').value.normalize('NFKC').trim().toLowerCase(), pw = $('lgP').value, keep = $('lgK').checked, admin = isAdm();
+    if (!id && !admin) return err('ログインIDを入れてください', 'lgI'); if (!pw) return err('パスワードを入れてください', 'lgP');
     err(''); $('lgB').disabled = true; $('lgB').textContent = '確かめています…'; let r = null;
-    try { r = await api({ login: { id, pw, keep } }); } catch (x) { console.warn(x); }
+    try { r = await api({ login: admin ? { admin: true, pw } : { id, pw, keep } }); } catch (x) { console.warn(x); }
     $('lgB').disabled = false; $('lgB').textContent = 'ログイン';
     if (!r) return err('つながりませんでした。電波を確かめて、もう一度押してください');
-    if (!r.ok && r.code === 'login') { $('lgP').value = ''; return err('ログインIDかパスワードが違います', 'lgP', 'lgI'); }
-    if (r.v !== 2) return err(MSG.old);
-    if (r.ok && r.admin === true && r.token && Array.isArray(r.list)) { hidePw(); enterAdmin(r); try { history.replaceState(history.state, '', location.href); } catch {} setTimeout(() => { if (scr !== 'login') $('lgF').reset(); }, 1500); return; }
-    if (!r.ok || !r.token || !r.id || !r.store) return err(MSG[r.ok ? '' : r.code] || 'うまくいきませんでした。少し待って、もう一度押してください');
+    if (!(r.v >= (admin ? 3 : 2))) return err(MSG.old);
+    if (!r.ok && r.code === 'login') { $('lgP').value = ''; return admin ? err('パスワードが違います', 'lgP') : err('ログインIDかパスワードが違います', 'lgP', 'lgI'); }
+    if (admin && r.ok && r.admin === true && r.token && Array.isArray(r.list)) { hidePw(); enterAdmin(r); try { history.replaceState(history.state, '', location.href); } catch {} setTimeout(() => { if (scr !== 'login') who(false); }, 1500); return; }
+    if (admin || !r.ok || !r.token || !r.id || !r.store) return err(MSG[r.ok ? '' : r.code] || 'うまくいきませんでした。少し待って、もう一度押してください');
     const a = { id: String(r.id), store: String(r.store), token: String(r.token) }; forget(); set(keep ? 'localStorage' : 'sessionStorage', LK, JSON.stringify(a)); hidePw(); enter(a);
     try { history.replaceState(history.state, '', location.href); } catch {} // 画面が移ったことをブラウザに伝えて、パスワードの保存を案内しやすくする
-    setTimeout(() => { if (scr !== 'login') $('lgF').reset(); }, 1500);
+    setTimeout(() => { if (scr !== 'login') who(false); }, 1500);
   };
   $('lgS').onclick = () => { if ($('lgP').type !== 'password') return hidePw(); $('lgP').type = 'text'; $('lgS').textContent = '隠す'; $('lgS').setAttribute('aria-pressed', 'true'); $('lgS').setAttribute('aria-label', 'パスワードを隠す'); };
   for (const i of ['lgI', 'lgP']) $(i).addEventListener('input', () => { if (!$('lgE').hidden) err(''); });
@@ -2689,19 +2694,19 @@ const Acc = (() => {
   const PREF = { stMode: ['tenpoMode', 'mode', ['light', 'dark']], stSize: ['tenpoSize', 'size', ['l']], stStart: ['tenpoStart', '', ['app']] }, radios = n => [...document.querySelectorAll(`input[name=${n}]`)];
   for (const n in PREF) for (const e of radios(n)) e.onchange = () => { const [k, d, ok] = PREF[n], v = ok.includes(e.value) ? e.value : ''; set('localStorage', k, v || null); if (d) v ? document.documentElement.dataset[d] = v : delete document.documentElement.dataset[d]; };
   const DIR = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''); let adm = '', shops = [], edit = '';
-  const NG = { nostore: '先に店舗を追加してください', dup: 'このログインIDは、もう使われています', id: 'ログインIDは、半角の英数字で2〜30文字にしてください', pw: 'パスワードは8文字以上にしてください', store: '店舗名を入れてください', full: '店舗は30までです', gone: 'この店舗は、もう消されています', net: 'つながりませんでした。電波を確かめて、もう一度押してください' };
+  const NG = { nostore: '先に店舗を追加してください', dup: 'このログインIDは、もう使われています', same: 'このパスワードは、ほかで使われています。店舗ごとに違うものにしてください', id: 'ログインIDは、半角の英数字で2〜30文字にしてください', pw: 'パスワードは8文字以上にしてください', store: '店舗名を入れてください', full: '店舗は30までです', gone: 'この店舗は、もう消されています', net: 'つながりませんでした。電波を確かめて、もう一度押してください' };
   const bad = (c, el) => { const t = c && (NG[c] || 'うまくいきませんでした。少し待って、もう一度押してください'); $('adE').textContent = t; $('adE').hidden = !t; for (const i of ['shS', 'shI', 'shP']) { $(i).classList.toggle('bad', i === el); i === el ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (el) $(el).focus(); };
   const done = h => { $('adD').innerHTML = h; $('adD').hidden = !h; };
   function lock() { adm = ''; shops = []; edit = ''; $('adL').innerHTML = ''; form(null); bad(''); done(''); }
   function list() {
     $('adU').hidden = srvNeed || !!window.claude; $('adUt').textContent = `${DIR.replace(/^https?:\/\//, '')}?login=1`; $('adN').setAttribute('aria-checked', String(srvNeed)); $('adN').disabled = !shops.length; $('adNs').textContent = shops.length ? '' : '店舗を追加すると選べます';
-    $('adL').innerHTML = shops.map(s => `<li><span><b>${esc(s.store)}</b><small>ID：${esc(s.id)}</small></span><span class="act"><button type="button" class="sbtn" data-ed="${esc(s.id)}" aria-label="${esc(s.store)}を変更">変更</button><button type="button" class="sbtn red" data-dl="${esc(s.id)}" aria-label="${esc(s.store)}を削除">削除</button></span></li>`).join('');
+    $('adL').innerHTML = shops.map(s => `<li><span><b>${esc(s.store)}</b><small>ID：${esc(s.id)}</small><small>パスワード：設定済み</small></span><span class="act"><button type="button" class="sbtn" data-ed="${esc(s.id)}" aria-label="${esc(s.store)}を変更">変更</button><button type="button" class="sbtn red" data-dl="${esc(s.id)}" aria-label="${esc(s.store)}を削除">削除</button></span></li>`).join('');
   }
   let srvNeed = false, working = false;
   const took = r => { adm = String(r.token); shops = r.list; srvNeed = r.need === true; onNeed(srvNeed); list(); };
-  // 管理者のIDでログインしたとき：店舗のメニューではなく、管理者メニューを開く
+  // 管理者でログインしたとき：店舗のメニューではなく、管理者メニューを開く
   function enterAdmin(r) { took(r); show('adm'); }
-  function adminOut(msg) { lock(); show('menu'); if (scr !== 'login') { if (msg) toast(msg, 4000); return; } $('lgF').reset(); hidePw(); err(msg || ''); }
+  function adminOut(msg) { lock(); show('menu'); if (scr !== 'login') { if (msg) toast(msg, 4000); return; } who(!!msg); err(msg || ''); }
   $('amO').onclick = () => adminOut();
   // 管理の操作。返事が来るまでは、ほかのボタンを押しても何もしない
   async function manage(o, btn) {
@@ -2722,7 +2727,7 @@ const Acc = (() => {
   $('shF').onsubmit = async e => {
     e.preventDefault(); const was = edit, store = $('shS').value.normalize('NFKC').trim(), id = was || $('shI').value.normalize('NFKC').trim().toLowerCase(), pass = $('shP').value;
     if (!store) return bad('store', 'shS'); if (!was && !/^[a-z0-9_-]{2,30}$/.test(id)) return bad('id', 'shI'); if ((!was || pass) && pass.length < 8) return bad('pw', 'shP');
-    const r = await manage({ op: was ? 'edit' : 'add', id, pass, store }, $('shB')); if (!r) return; if (r.ng) return bad(r.ng, { dup: 'shI', id: 'shI', pw: 'shP', store: 'shS' }[r.ng]);
+    const r = await manage({ op: was ? 'edit' : 'add', id, pass, store }, $('shB')); if (!r) return; if (r.ng) return bad(r.ng, { dup: 'shI', id: 'shI', pw: 'shP', same: 'shP', store: 'shS' }[r.ng]);
     form(null); const name = shops.find(s => s.id === id)?.store || store;
     done(pass ? `${esc(name)}${was ? 'を変更しました' : 'を追加しました'}<dl><dt>ログインID</dt><dd>${esc(id)}</dd><dt>パスワード</dt><dd>${esc(pass)}</dd></dl><button type="button" class="sbtn" id="shC">店舗に伝える内容をコピー</button>` : `${esc(name)}に変更しました`);
     if (pass) { $('shC').onclick = () => copy(`店舗メニュー（${name}）\n${DIR}\nログインID：${id}\nパスワード：${pass}`, 'コピーしました'); $('shC').focus(); } else $('adA').focus();
@@ -2742,9 +2747,9 @@ const Acc = (() => {
   const KEPT = url ? '設定とログイン' : '設定と使った履歴'; $('stDt').textContent = `保存した${KEPT}`;
   $('stD').onclick = () => ask({ title: 'この端末に保存したものを消しますか？', body: `${KEPT}が消えて、最初の状態に戻ります。${Log.pending() ? 'まだ出力していないファイルも消えます。' : ''}${Log.unsent() ? '共通の履歴にまだ送れていない記録も消えます。' : ''}`, no: 'やめる', yes: '消す', go: () => { for (const s of ['localStorage', 'sessionStorage']) try { for (const k of Object.keys(window[s])) if (/^(nippo|tenpo)/.test(k)) window[s].removeItem(k); } catch {} $('clear').onclick(); for (const s of ['localStorage', 'sessionStorage']) try { for (const k of Object.keys(window[s])) if (/^(nippo|tenpo)/.test(k)) window[s].removeItem(k); } catch {} location.reload(); } });
   // 試し用の管理者：Google側が試し用のままの間だけ届く。押すと入力欄に入る
-  let tried = null;
-  function trial() { api({ ask: 1 }).then(r => { if (!r?.ok) return; onNeed(r.need === true); tried = r.trial?.id && r.trial.pw ? r.trial : null; $('lgT2').hidden = !tried; $('lgT2').innerHTML = tried ? `<span>試し用の管理者</span><span>ID <b>${esc(tried.id)}</b></span><span>パスワード <b>${esc(tried.pw)}</b></span>` : ''; }).catch(() => {}); }
-  $('lgT2').onclick = () => { $('lgI').value = tried.id; $('lgP').value = tried.pw; err(''); $('lgB').focus(); };
+  let tried = '';
+  function trial() { api({ ask: 1 }).then(r => { if (!r?.ok) return; onNeed(r.need === true); tried = typeof r.trial === 'string' ? r.trial : ''; $('lgT2').hidden = !tried; $('lgT2').innerHTML = tried ? `<span>試し用の管理者パスワード</span><b>${esc(tried)}</b>` : ''; }).catch(() => {}); }
+  $('lgT2').onclick = () => { who(true); $('lgP').value = tried; err(''); $('lgB').focus(); };
   function openSet() { for (const n in PREF) { const v = get('localStorage', PREF[n][0]) || ''; for (const e of radios(n)) e.checked = e.value === (PREF[n][2].includes(v) ? v : ''); } $('stV').textContent = $('ver').textContent.replace(/^版 /, ''); }
   if (window.claude) { $('stShare').hidden = true; $('stN').hidden = true; } $('stU').textContent = DIR.replace(/^https?:\/\//, '');
   $('mnS').onclick = () => show('set'); $('stB').onclick = () => show('menu');
