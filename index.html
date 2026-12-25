@@ -76,7 +76,7 @@ label{font-size:12.5px;color:var(--sub);display:block}
 @media(min-width:641px){.nowbar{display:none}}/* 広い画面では、同じ知らせがステップの下に出る */
 @media(max-width:640px){.gobar p:empty{display:none}}
 .dw{position:relative;display:inline-flex}.dw i{display:none}
-@supports (-webkit-touch-callout:none){.dw input{min-width:9em;min-height:44px}.dw i:not([hidden]){display:flex;align-items:center;position:absolute;inset:0 14px;font-style:normal;font-size:15px;color:var(--sub);pointer-events:none}}
+@supports (-webkit-touch-callout:none){.dw input{-webkit-appearance:none;appearance:none;min-width:9em;height:44px;min-height:44px}.dw i:not([hidden]){display:flex;align-items:center;position:absolute;inset:0 14px;font-style:normal;font-size:15px;color:var(--sub);pointer-events:none}}
 /* 入れ口とチェック表 */
 .in.band{margin-top:-64px}
 .mx{display:grid;grid-template-columns:1fr 1.12fr;gap:16px}
@@ -475,7 +475,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 04:34</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 05:03</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2616,7 +2616,7 @@ $('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
 const LogHook = { draw() {}, token() {}, need() {}, news() {} };
 const Log = (() => {
-  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], noted = [], recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
+  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], noted = [], mine = '', recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名を送る。店舗でログインしているときは、出力した売上とレーバーの数字も送る（ファイルや名前は送らない）
   const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -2624,7 +2624,7 @@ const Log = (() => {
   if (shared && !Array.isArray(shared.list)) shared = null;
   const waiting = () => read().filter(r => r.n === 1);
   // 画面に出す一覧：共通の履歴に、まだ送れていないこの端末の分を重ねる
-  const view = () => { if (!SHARE) return read(); const m = new Map((shared?.list || []).filter(r => r && typeof r.at === 'number').map(r => [r.id, r])); waiting().forEach(r => m.set(r.id, r)); dels.forEach(id => { if (!m.get(id)?.os && !m.get(id)?.ol) m.delete(id); }); return [...m.values()]; };
+  const view = () => { if (!SHARE) return read(); const m = new Map((shared?.list || []).filter(r => r && typeof r.at === 'number').map(r => [r.id, r])); waiting().forEach(r => m.set(r.id, r)); dels.forEach(id => { if (!m.get(id)?.os && !m.get(id)?.ol) m.delete(id); }); return [...m.values()].filter(r => !tok || r.store || r.ost || r.os || r.ol || r.copy); };
   function later(ms) { if (!SHARE) return; clearTimeout(timer); timer = setTimeout(sync, ms); }
   async function sync() {
     if (!SHARE || hold) return; if (busy) { later(1500); return; }
@@ -2662,7 +2662,7 @@ const Log = (() => {
   function storesOf(S, L) {
     const sc = state.scorecard, hint = sc?.storeHint || sc?.filled?.store || '', out = [];
     for (let n of [...S.map(d => state.sales[d]?.store || state.reports[d]?.store), ...L.map(d => state.labor[d]?.store)]) { n = nice(n); if (n && hint && !/店$/.test(n) && same(n, hint)) n = nice(hint); if (n && !out.some(o => same(o, n))) out.push(n); }
-    if (!out.length && hint) out.push(nice(hint));
+    if (!out.length && (hint || mine)) out.push(nice(hint || mine));
     return out;
   }
   // 出力（コピー）し終えた数字の控え。同じ日でも数字が変わったら、新しい作業として数える
@@ -2670,7 +2670,8 @@ const Log = (() => {
   const key = (k, d) => { try { if (k === 's') { const { s, c } = Core.compute(state.sales[d], state.reports[d]); return k + d + JSON.stringify([s, c, state.sales[d]?.store || state.reports[d]?.store]); } return k + d + JSON.stringify([labVals(state.labor[d]), state.labor[d].store]); } catch { return k + d; } };
   // 出力したあとにファイルを外しただけなら、残ったファイルで数字が変わっても新しい作業には数えない
   const parts = d => [state.sales[d], state.reports[d]].filter(Boolean).map(g => 'f' + d + g.kind + (g.store || '') + JSON.stringify(snap(g)));
-  const labD = () => Object.keys(state.labor).sort(), fresh = () => [dates().filter(d => !seen.has(key('s', d)) && parts(d).some(x => !seen.has(x))), labD().filter(d => !seen.has(key('l', d)))];
+  const labD = () => Object.keys(state.labor).sort(), blank = d => { const s = state.sales[d], r = state.reports[d]; return (!s || (!!s.manual && Core.CH.every(c => !s.ch?.[c.k]?.n && !s.ch?.[c.k]?.amt))) && (!r || (!!r.manual && r.net == null && r.customers == null && r.budget == null)); },
+    fresh = () => [dates().filter(d => !blank(d) && !seen.has(key('s', d)) && parts(d).some(x => !seen.has(x))), labD().filter(d => !seen.has(key('l', d)))];
   const start = t => { cur = { id: t.toString(36) + Math.random().toString(36).slice(2, 8), t0: t, is: [], il: [], s: new Set(), l: new Set(), store: '', ost: '', copy: false, file: '', oat: 0, done: false }; };
   function put(S, L, t) {
     cur.is = S; cur.il = L; cur.store = storesOf(S, L).join('・') || cur.store;
@@ -2778,11 +2779,11 @@ const Log = (() => {
       const base = SHARE ? [].concat(load('nippoLog', [])).filter(r => r && typeof r.at === 'number') : [], mv = base.filter(r => r.n === 1 && (r.os || r.ol || r.copy) && same(nice(r.ost || r.store), store)); turn(id);
       if (mv.length) { keep('nippoLog', base.filter(r => !mv.includes(r))); write([...mv, ...read()].slice(0, MAX)); }
     }
-    tok = t; hold = false; draw(); later(0); };
+    tok = t; mine = store || ''; hold = false; draw(); later(0); };
   // 店から出る。まだ送れていない記録があれば、出る前に送っておく
-  const off = () => { if (tok && !hold && (waiting().length || box.length)) fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, add: waiting().slice(0, 40).map(({ n, ...r }) => r), days: box.slice(0, 40) }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true }).catch(() => {}); turn('-'); tok = ''; hold = true; draw(); };
+  const off = () => { if (tok && !hold && (waiting().length || box.length)) fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, add: waiting().slice(0, 40).map(({ n, ...r }) => r), days: box.slice(0, 40) }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true }).catch(() => {}); turn('-'); tok = mine = ''; hold = true; draw(); };
   // ログインなしに戻る
-  const anon = () => { if (KEY !== 'nippoLog') turn(''); tok = ''; hold = false; draw(); later(0); };
+  const anon = () => { if (KEY !== 'nippoLog') turn(''); tok = mine = ''; hold = false; draw(); later(0); };
   const near = (a, b) => { const x = labStoreKey(a), y = labStoreKey(b); return x === y || (x.length > 1 && y.length > 1 && (x.includes(y) || y.includes(x))); };
   return { near, url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, when, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store, E) => { finish(ds, dl, t => ({ file, ost: nice(store), oat: t })); note(ds, dl, store, E); }, days, recOn: () => recOn && !!tok, recDraw: () => recSay(recS) };
 })();
