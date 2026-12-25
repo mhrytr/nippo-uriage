@@ -359,7 +359,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 .rday{border-top:1px solid var(--line)}.rday:last-child{border-bottom:1px solid var(--line)}.rday summary{display:grid;grid-template-columns:minmax(6em,auto) 1fr auto 22px;align-items:center;gap:4px 14px;min-height:54px;padding:10px 4px;cursor:pointer;list-style:none;font-size:15px;color:var(--ink)}.rday summary::-webkit-details-marker{display:none}.rday summary::after,.rday summary::before{content:none}.rday summary b{font-weight:700}.rday summary span{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.rday summary svg{width:20px;height:20px;fill:none;stroke:light-dark(#00463c,#a9d47c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.rday[open] summary svg{transform:rotate(90deg)}
 .rdb{padding:2px 4px 18px}.rdb table{width:100%;border-collapse:collapse;font-size:14.5px}.rdb th,.rdb td{padding:7px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}.rdb th{border-bottom:0;background:none}.rdb tbody th{font-size:14.5px}.rdb thead th{border-top:0;color:var(--sub);font-weight:600;font-size:13px}.rdb th:first-child{text-align:left;font-weight:500;white-space:normal}.rdb tr.sum th,.rdb tr.sum td{font-weight:700;border-top:2px solid var(--line)}.rdb p{margin:12px 6px 0;font-size:14.5px;line-height:1.75;color:var(--ink)}.rdb small{display:block;margin:8px 6px 0;font-size:13px;color:var(--sub)}
 .rce{margin:0;padding:26px 8px;text-align:center;color:var(--sub);font-size:15px;line-height:1.8}.rce button{display:block;margin:14px auto 0;min-height:44px}
-a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:1px solid var(--field);border-radius:11px;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}a.sbtn[hidden]{display:none}#arU{margin:6px 0 12px}#arL{margin:4px 0 12px;padding-left:1.3em;font-size:14.5px;line-height:1.85;color:var(--ink)}#arT{margin:0 0 6px;font-size:15px;line-height:1.7;color:var(--ink)}#recS{margin:10px 0 0;font-weight:600}.slog .recb{margin-left:10px;vertical-align:middle}
+a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:1px solid var(--field);border-radius:11px;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}a.sbtn[hidden]{display:none}#arU{margin:6px 0 12px}.goh{flex:1 1 auto;margin:0;font-size:18px;line-height:1.5}.gobar p:empty{display:none}@media(max-width:640px){.goh{display:none}}#arL{margin:4px 0 12px;padding-left:1.3em;font-size:14.5px;line-height:1.85;color:var(--ink)}#arT{margin:0 0 6px;font-size:15px;line-height:1.7;color:var(--ink)}#recS{margin:10px 0 0;font-weight:600}.slog .recb{margin-left:10px;vertical-align:middle}
 @media(max-width:480px){#recSec .pops{padding:16px 14px 24px}.rday summary{grid-template-columns:auto 1fr auto 20px;gap:4px 10px;font-size:14.5px}.rcn button{min-width:70px;padding:6px 10px}}@media(max-width:350px){.rday summary{font-size:13.5px;gap:4px 6px}.rdb th,.rdb td{padding:7px 3px}.rdb table{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.rday summary svg{transition:none}}
 </style>
@@ -452,7 +452,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 00:05</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 00:40</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -496,7 +496,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
     <div><h2><span class="hn">3</span>スコアカードに書き込む</h2><p class="hint" id="scHint"></p></div>
   </div>
   <div class="gowrap"><div id="scOut"></div>
-  <div class="gobar"><span class="hn">4</span><p id="goNote"></p><button id="scGo" type="button" hidden>選んだ日を書き込んで出力</button></div></div>
+  <div class="gobar"><h2 class="goh"><span class="hn">4</span>スコアカードを出力する</h2><p id="goNote"></p><button id="scGo" type="button" hidden>選んだ日を書き込んで出力</button></div></div>
   <div id="scLog"></div>
 </div></section>
 
