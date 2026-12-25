@@ -359,7 +359,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 .rday{border-top:1px solid var(--line)}.rday:last-child{border-bottom:1px solid var(--line)}.rday summary{display:grid;grid-template-columns:minmax(6em,auto) 1fr auto 22px;align-items:center;gap:4px 14px;min-height:54px;padding:10px 4px;cursor:pointer;list-style:none;font-size:15px;color:var(--ink)}.rday summary::-webkit-details-marker{display:none}.rday summary::after,.rday summary::before{content:none}.rday summary b{font-weight:700}.rday summary span{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.rday summary svg{width:20px;height:20px;fill:none;stroke:light-dark(#00463c,#a9d47c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.rday[open] summary svg{transform:rotate(90deg)}
 .rdb{padding:2px 4px 18px}.rdb table{width:100%;border-collapse:collapse;font-size:14.5px}.rdb th,.rdb td{padding:7px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}.rdb th{border-bottom:0;background:none}.rdb tbody th{font-size:14.5px}.rdb thead th{border-top:0;color:var(--sub);font-weight:600;font-size:13px}.rdb th:first-child{text-align:left;font-weight:500;white-space:normal}.rdb tr.sum th,.rdb tr.sum td{font-weight:700;border-top:2px solid var(--line)}.rdb p{margin:12px 6px 0;font-size:14.5px;line-height:1.75;color:var(--ink)}.rdb small{display:block;margin:8px 6px 0;font-size:13px;color:var(--sub)}
 .rce{margin:0;padding:26px 8px;text-align:center;color:var(--sub);font-size:15px;line-height:1.8}.rce button{display:block;margin:14px auto 0;min-height:44px}
-a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:1px solid var(--field);border-radius:11px;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}a.sbtn[hidden]{display:none}#arU{margin:6px 0 12px}#arL{margin:4px 0 12px;padding-left:1.3em;font-size:14.5px;line-height:1.85;color:var(--ink)}#arT{margin:0 0 6px;font-size:15px;line-height:1.7;color:var(--ink)}.slog .recb{margin-left:10px;vertical-align:middle}
+a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:1px solid var(--field);border-radius:11px;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}a.sbtn[hidden]{display:none}#arU{margin:6px 0 12px}#arL{margin:4px 0 12px;padding-left:1.3em;font-size:14.5px;line-height:1.85;color:var(--ink)}#arT{margin:0 0 6px;font-size:15px;line-height:1.7;color:var(--ink)}#recS{margin:10px 0 0;font-weight:600}.slog .recb{margin-left:10px;vertical-align:middle}
 @media(max-width:480px){#recSec .pops{padding:16px 14px 24px}.rday summary{grid-template-columns:auto 1fr auto 20px;gap:4px 10px;font-size:14.5px}.rcn button{min-width:70px;padding:6px 10px}}@media(max-width:350px){.rday summary{font-size:13.5px;gap:4px 6px}.rdb th,.rdb td{padding:7px 3px}.rdb table{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.rday summary svg{transition:none}}
 </style>
@@ -432,7 +432,8 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
 </section>
 <section class="set" aria-labelledby="amH1"><h2 id="amH1">ログイン</h2>
 <div class="srow"><span class="sl" id="adNl">ログインを必要にする<small id="adNs"></small></span><button type="button" class="sw" role="switch" id="adN" aria-checked="false" aria-labelledby="adNl"></button></div>
-<div class="srow" id="aiR"><span class="sl" id="aiL">ログイン画面にIDとパスワードを表示<small>サイトを開いた人みんなに見えます</small></span><button type="button" class="sw" role="switch" id="aiS" aria-checked="false" aria-labelledby="aiL"></button></div>
+<div class="srow" id="aiR"><span class="sl" id="aiL">ログイン画面に、店舗のIDとパスワードを表示<small>サイトを開いた人みんなに見えます</small></span><button type="button" class="sw" role="switch" id="aiS" aria-checked="false" aria-labelledby="aiL"></button></div>
+<div class="srow" id="akR"><span class="sl" id="akL">ログイン画面に、管理者のパスワードを表示<small>サイトを開いた人みんなに見えます</small></span><button type="button" class="sw" role="switch" id="akS" aria-checked="false" aria-labelledby="akL"></button></div>
 <div class="srow col" id="adU" hidden><span class="sl">管理者の入り口<small id="adUt"></small></span><button type="button" class="sbtn" id="adUc">リンクをコピー</button></div>
 </section>
 <section class="set" id="arS" aria-labelledby="amH5"><h2 id="amH5">売上の記録</h2><p id="arT"></p><ul id="arL"></ul><a class="sbtn" id="arU" target="_blank" rel="noopener" hidden>スプレッドシートを開く</a></section>
@@ -451,7 +452,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 22:29</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 00:05</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2517,7 +2518,7 @@ async function writeSC() {
       for (const d of ds) userPick('pick', d, false);
       for (const d of dl) userPick('pickL', d, false);
     }
-    $('scLog').innerHTML = `<div class="log">${msg}${saved ? `<ul>${log}</ul>` : ''}</div>`; say($('scLog').querySelector('p')?.innerText || '');
+    $('scLog').innerHTML = `<div class="log">${msg}${saved ? `<ul>${log}</ul>` : ''}</div>`; if (saved) Log.recDraw(); say($('scLog').querySelector('p')?.innerText || '');
   } catch (e) { $('scLog').innerHTML = `<p class="warn">書き込めませんでした：${esc(e.message || e)}</p>`; say($('scLog').innerText); }
   btn.disabled = false; render();
 }
@@ -2569,7 +2570,7 @@ $('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
 const LogHook = { draw() {}, token() {}, need() {}, news() {} };
 const Log = (() => {
-  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], recOn = false, tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
+  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名を送る。店舗でログインしているときは、出力した売上とレーバーの数字も送る（ファイルや名前は送らない）
   const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -2592,9 +2593,10 @@ const Log = (() => {
       if (!res?.ok || !Array.isArray(res.list)) throw new Error('共通の履歴：' + (res?.code || '返事の形が違います'));
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       // 残さない設定なら控えは捨てる。書けなかったとき（kept:false）は、次につながったときにもう一度送る
+      if (sent.length) recSay(res.data !== true ? '売上の記録は、まだ使えません。管理者メニューの「売上の記録」で確かめられます' : res.kept === false ? 'スプレッドシートに書けませんでした。あとで自動でやり直します' : res.other ? 'ログインしている店舗と違うスコアカードなので、売上の記録には残していません' : `売上の記録に残しました（${new Set(sent.filter(x => x.r === sent[sent.length - 1].r).map(x => x.d)).size}日分）`);
       recOn = !!tok && res.data === true; if (box.length && (!recOn || (res.kept !== false && sent.length))) { box = recOn ? box.filter(x => !sent.includes(x)) : []; keep(QKEY, box); }
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
-    } catch (e) { if (g !== gen) { clearTimeout(to); return; } console.warn(e); net = 'ng'; }
+    } catch (e) { if (g !== gen) { clearTimeout(to); return; } console.warn(e); net = 'ng'; if (sent.length) recSay('売上の記録は、まだ送れていません。つながったときに自動で送ります'); }
     clearTimeout(to); busy = false; draw(); if (state.scorecard) renderScInfo(); // ほかの人の出力が届いたら、古いかどうかも見直す
     if (net === 'ok' && (waiting().length || dels.length || (box.length && !sent.includes(box[0])))) later(500);
   }
@@ -2660,9 +2662,11 @@ const Log = (() => {
         if (!x.s && !x.l) continue;
         const i = box.findIndex(y => y.r === x.r && y.d === d); if (i >= 0) box[i] = { ...box[i], ...x }; else box.push(x);
       }
-      keep(QKEY, box); later(0);
+      keep(QKEY, box); recS = box.length ? '売上の記録に送っています…' : ''; later(0);
     } catch (e) { console.error(e); }
   }
+  // 出力の結果の下に、記録に残ったかどうかを出す
+  function recSay(t) { recS = t; const h = $('scLog').querySelector('.log'); if (!h || !t) return; let p = $('recS'); if (!p) { p = document.createElement('p'); p.id = 'recS'; p.setAttribute('role', 'status'); h.append(p); } p.textContent = t; }
   // 自分の店の記録を読む
   async function days(sel) { const r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })).json(); return r?.ok ? r : { ng: r?.code || 'net' }; }
   const WDJ = '日月火水木金土', two = n => String(n).padStart(2, '0');
@@ -2718,7 +2722,7 @@ const Log = (() => {
     return hit && { s: [...miss.s].sort(), l: [...miss.l].sort(), when: when(at(hit)), file: last.file };
   }
   const latest = () => { const r = view().filter(r => r.os || r.ol).sort((a, b) => (b.oat || b.at) - (a.oat || a.at))[0]; return r && { ...r, when: when(r.oat || r.at) }; };
-  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; recOn = false; gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
+  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; recS = ''; recOn = false; gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
   // 店に入る。同じ店に入り直したときは、途中の作業を残す
   const use = (id, t, store) => {
     if (KEY !== 'nippoLog:' + id) {
@@ -2731,7 +2735,8 @@ const Log = (() => {
   const off = () => { if (tok && !hold && (waiting().length || box.length)) fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, add: waiting().slice(0, 40).map(({ n, ...r }) => r), days: box.slice(0, 40) }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true }).catch(() => {}); turn('-'); tok = ''; hold = true; draw(); };
   // ログインなしに戻る
   const anon = () => { if (KEY !== 'nippoLog') turn(''); tok = ''; hold = false; draw(); later(0); };
-  return { url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, when, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store, E) => { finish(ds, dl, t => ({ file, ost: nice(store), oat: t })); note(ds, dl, store, E); }, days, recOn: () => recOn && !!tok };
+  const near = (a, b) => { const x = labStoreKey(a), y = labStoreKey(b); return x === y || (x.length > 1 && y.length > 1 && (x.includes(y) || y.includes(x))); };
+  return { near, url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, when, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store, E) => { finish(ds, dl, t => ({ file, ost: nice(store), oat: t })); note(ds, dl, store, E); }, days, recOn: () => recOn && !!tok, recDraw: () => recSay(recS) };
 })();
 
 // ===== 売上の記録を見る窓（月ごと・1回の作業ごと） =====
@@ -2835,7 +2840,7 @@ const Acc = (() => {
   $('mnO').onclick = () => Log.pending() ? ask({ title: 'まだ出力していません', body: 'ログアウトすると、入れたファイルが画面から消えます。', no: 'このまま使う', yes: '消してログアウト', go: leave }) : leave();
   // ログイン中の店と違う店のファイルが入ったら知らせる
   function foreign() {
-    const out = [], add = n => { n = Log.nice(n); if (n && me && !Log.same(n, me.store) && !out.some(o => Log.same(o, n))) out.push(n); };
+    const out = [], add = n => { n = Log.nice(n); if (n && me && !Log.near(n, me.store) && !out.some(o => Log.same(o, n))) out.push(n); };
     if (me) { for (const g of ['sales', 'reports', 'labor']) for (const d in state[g]) add(state[g][d]?.store); const sc = state.scorecard; if (sc) add(sc.storeHint || sc.filled?.store); }
     const w = $('accW'), t = out.length ? `ログイン中の店（${me.store}）と違う店のファイルが入っています：${out.join('、')}` : ''; if (w.textContent !== t) w.textContent = t; w.hidden = !t;
   }
@@ -2857,7 +2862,7 @@ const Acc = (() => {
   const days = r => [r.os && '売上 ' + md(r.os), r.ol && 'レーバー ' + md(r.ol)].filter(Boolean).map(t => `<span class="ib">${esc(t)}</span>`).join(' '), lastOf = s => (s.last ? Log.when(s.last.oat || s.last.at) : '');
   function list() {
     $('adU').hidden = srvNeed || !!window.claude; $('adUt').textContent = `${DIR.replace(/^https?:\/\//, '')}?login=1`; $('adN').setAttribute('aria-checked', String(srvNeed)); $('adN').disabled = !shops.length; $('adNs').textContent = shops.length ? '' : '店舗を追加すると選べます';
-    const full = srvV >= 4; $('sdV').hidden = $('sdH').hidden = $('anS').hidden = $('pkS').hidden = !full; $('adV').hidden = srvV >= 6; $('aiR').hidden = srvV < 5;
+    const full = srvV >= 4; $('sdV').hidden = $('sdH').hidden = $('anS').hidden = $('pkS').hidden = !full; $('adV').hidden = srvV >= 7; $('aiR').hidden = srvV < 5; $('akR').hidden = srvV < 7;
     $('adL').innerHTML = shops.map(s => `<li><button type="button" class="shop" data-op="${esc(s.id)}"><span><b>${esc(s.store)}</b>${s.off ? '<em>停止中</em>' : ''}<small>${!full ? 'ID：' + esc(s.id) : s.last ? `前回の出力 ${esc(lastOf(s))}<br>${days(s.last)}` : 'まだ出力した記録はありません'}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('');
     const s = one && shops.find(s => s.id === one); if (!s) { if (one) { one = ''; if (!$('shD').hidden) pane('list'); } return; }
     $('sdT').textContent = s.store; $('sdS').setAttribute('aria-checked', String(!!s.off));
@@ -2866,14 +2871,13 @@ const Acc = (() => {
     if (full) $('sdL').innerHTML = (s.log || []).map(r => { const o = r.os || r.ol; return `<li><b>${esc(Log.when(o ? r.oat || r.at : r.at))}</b>${o ? '<span class="ib">出力</span> ' + days(r) : `<span class="ib">${r.copy ? 'コピー' : '入れただけ'}</span> ` + days({ os: r.s, ol: r.l })}${r.d && see ? `<button type="button" class="recb" data-rec="${esc(r.id)}" data-at="${esc(Log.when(r.oat || r.at))}">内容を見る</button>` : ''}</li>`; }).join('') || '<li>まだありません</li>';
   }
   let srvNeed = false, working = false;
-  const took = r => { adm = String(r.token); shops = r.list; srvV = Number(r.v) >= 4 && 'news' in r ? Number(r.v) : 3; srvNeed = r.need === true; onNeed(srvNeed); drawData(r); list(); tell(r.news); $('aiS').setAttribute('aria-checked', String(r.show === true)); $('pkW').hidden = r.trial !== true; };
+  const took = r => { adm = String(r.token); shops = r.list; srvV = Number(r.v) >= 4 && 'news' in r ? Number(r.v) : 3; srvNeed = r.need === true; onNeed(srvNeed); drawData(r); list(); tell(r.news); $('aiS').setAttribute('aria-checked', String(r.show === true)); $('akS').setAttribute('aria-checked', String(r.showadm === true)); $('pkW').hidden = r.trial !== true || r.showadm === true; };
   // 売上の記録：残っているか、あと何をすれば残るか
   let see = false;
   function drawData(r) {
     const d = r.data; $('arS').hidden = !d; see = !!d?.see; $('sdRr').hidden = !see; if (!d) return;
-    const no = [!d.url && 'Googleの許可（手順のページの手順5）', r.trial === true && '管理者のパスワードを、試し用から変える', r.show === true && 'ログイン画面のIDとパスワードの表示を切る', r.need !== true && 'ログインを必要にする'].filter(Boolean), old = r.show === true ? [] : r.list.filter(s => s.leak).map(s => s.store);
-    if (old.length && old.length === r.list.length) no.push(`表示していた店舗のパスワードを変える：${old.join('、')}`);
-    $('arT').textContent = no.length ? '次のことが終わると、残り始めます。' : d.err ? 'スプレッドシートに書けていません。手順のページの手順5をもう一度行ってください。' : '出力した売上とレーバーを残しています。' + (old.length ? `次の店舗は、パスワードを変えると残り始めます：${old.join('、')}` : '');
+    const no = [!d.url && 'Googleの許可（手順のページの手順5）', d.url && !d.on && 'Google側のプログラムを新しくする（手順のページ）', r.need !== true && 'ログインを必要にする'].filter(Boolean);
+    $('arT').textContent = no.length ? '次のことが終わると、残り始めます。' : d.err ? 'スプレッドシートに書けていません。手順のページの手順5をもう一度行ってください。' : '出力した売上とレーバーを残しています。';
     $('arT').style.color = !no.length && d.err ? 'var(--coral)' : ''; $('arL').hidden = !no.length; $('arL').innerHTML = no.map(t => `<li>${esc(t)}</li>`).join(''); $('arU').hidden = !d.url; if (d.url) $('arU').href = d.url;
   }
   const daysOf = id => async sel => { const r = await manage({ op: 'days', id, ...sel }); return r?.got || { ng: r?.ng || 'net' }; };
@@ -2907,6 +2911,7 @@ const Acc = (() => {
   $('sdS').onclick = async () => { const s = now1(), on = $('sdS').getAttribute('aria-checked') !== 'true'; if (!s) return; done(''); const r = await manage({ op: 'stop', id: s.id, on }, $('sdS')); if (r?.ng) oops(r); else if (r) toast(on ? '止めました。この店舗ではログインできません' : 'またログインできるようにしました'); };
   $('sdK').onclick = () => { const s = now1(); if (s) ask({ title: 'すべての端末をログアウトしますか？', body: `${s.store}でログインしている端末は、もう一度パスワードを入れるまで使えません。`, no: 'やめる', yes: 'ログアウトする', go: async () => { done(''); const r = await manage({ op: 'kick', id: s.id }, $('sdK')); if (r?.ng) oops(r); else if (r) toast('すべての端末をログアウトしました'); } }); };
   $('aiS').onclick = async () => { const on = $('aiS').getAttribute('aria-checked') !== 'true', r = await manage({ op: 'show', on }, $('aiS')); if (r?.ng) oops(r); else if (r) toast(on ? 'ログイン画面に表示します' : 'ログイン画面から消しました'); };
+  $('akS').onclick = async () => { const on = $('akS').getAttribute('aria-checked') !== 'true', r = await manage({ op: 'show', who: 'admin', on }, $('akS')); if (r?.ng) oops(r); else if (r) toast(on ? 'ログイン画面に表示します' : 'ログイン画面から消しました'); };
   // お知らせ
   const post1 = async (text, btn, msg) => { $('anT').classList.remove('bad'); const r = await manage({ op: 'news', text }, btn); if (r?.ng) oops(r); else if (r) { $('anT').value = said; toast(msg); } };
   $('anF').onsubmit = e => { e.preventDefault(); const t = $('anT').value.trim(); if (!t) { $('anT').classList.add('bad'); $('anT').focus(); return toast('お知らせの文を入れてください', 3000); } post1(t, $('anB'), 'お知らせを出しました'); };
@@ -2949,14 +2954,14 @@ const Acc = (() => {
   const KEPT = url ? '設定とログイン' : '設定と使った履歴'; $('stDt').textContent = `保存した${KEPT}`;
   $('stD').onclick = () => ask({ title: 'この端末に保存したものを消しますか？', body: `${KEPT}が消えて、最初の状態に戻ります。${Log.pending() ? 'まだ出力していないファイルも消えます。' : ''}${Log.unsent() ? '共通の履歴にまだ送れていない記録も消えます。' : ''}`, no: 'やめる', yes: '消す', go: () => { for (const s of ['localStorage', 'sessionStorage']) try { for (const k of Object.keys(window[s])) if (/^(nippo|tenpo)/.test(k)) window[s].removeItem(k); } catch {} $('clear').onclick(); for (const s of ['localStorage', 'sessionStorage']) try { for (const k of Object.keys(window[s])) if (/^(nippo|tenpo)/.test(k)) window[s].removeItem(k); } catch {} location.reload(); } });
   // 試し用の管理者：Google側が試し用のままの間だけ届く。押すと入力欄に入る
-  // ログイン画面に出す、店舗のIDとパスワード（Google側から受け取る。端末には残さない）
-  let shown = [];
-  function hint() { api({ ask: 1 }).then(r => { if (!r?.ok) return; onNeed(r.need === true); shown = Array.isArray(r.shown) ? r.shown : []; drawShown(); }).catch(() => {}); }
+  // ログイン画面に出すもの（Google側から受け取る。端末には残さない）。店舗を選んだときは店舗のIDとパスワード、管理者を選んだときは管理者のパスワードだけ
+  let shown = [], shownA = null;
+  function hint() { api({ ask: 1 }).then(r => { if (!r?.ok) return; onNeed(r.need === true); shown = Array.isArray(r.shown) ? r.shown : []; shownA = typeof r.admin === 'string' ? r.admin : null; drawShown(); }).catch(() => {}); }
   function drawShown() {
-    $('lgTl').hidden = !shown.length || isAdm();
-    $('lgSl').innerHTML = shown.map((s, i) => `<li><button type="button" data-i="${i}"><b>${esc(s.store)}</b><span>ID<i>${esc(s.id)}</i></span><span>パスワード<i>${s.pass ? esc(s.pass) : '一度ログインすると出ます'}</i></span></button></li>`).join('');
+    const a = isAdm(), pw = v => `<span>パスワード<i>${v ? esc(v) : '一度ログインすると出ます'}</i></span>`; $('lgTl').hidden = a ? shownA === null : !shown.length; $('lgSt').textContent = a ? '管理者のログイン' : '店舗のログイン';
+    $('lgSl').innerHTML = a ? (shownA === null ? '' : `<li><button type="button" data-a>${pw(shownA)}</button></li>`) : shown.map((s, i) => `<li><button type="button" data-i="${i}"><b>${esc(s.store)}</b><span>ID<i>${esc(s.id)}</i></span>${pw(s.pass)}</button></li>`).join('');
   }
-  $('lgSl').onclick = e => { const s = shown[e.target.closest('button')?.dataset.i]; if (!s) return; err(''); $('lgI').value = s.id; $('lgP').value = s.pass || ''; $(s.pass ? 'lgB' : 'lgP').focus(); };
+  $('lgSl').onclick = e => { const b = e.target.closest('button'), s = b && ('a' in b.dataset ? { pass: shownA } : shown[b.dataset.i]); if (!s) return; err(''); if (s.id) $('lgI').value = s.id; $('lgP').value = s.pass || ''; $(s.pass ? 'lgB' : 'lgP').focus(); };
   function openSet() { for (const n in PREF) { const v = get('localStorage', PREF[n][0]) || ''; for (const e of radios(n)) e.checked = e.value === (PREF[n][2].includes(v) ? v : ''); } $('stV').textContent = $('ver').textContent.replace(/^版 /, ''); }
   if (window.claude) { $('stShare').hidden = true; $('stN').hidden = true; } $('stU').textContent = DIR.replace(/^https?:\/\//, '');
   $('mnS').onclick = () => show('set'); $('stB').onclick = () => show('menu');
