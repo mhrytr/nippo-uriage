@@ -340,7 +340,12 @@ button.tile{transition:transform .16s,box-shadow .16s}
 .sw{flex:none;position:relative;width:62px;min-height:44px!important;padding:0;border:0;background:none}.sw::before{content:"";position:absolute;left:0;right:0;top:6px;height:32px;border-radius:99px;background:light-dark(#7b8c85,#4a6157);transition:background .16s}.sw::after{content:"";position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s}.sw[aria-checked=true]::before{background:light-dark(#0b7a5a,#3f9c74)}.sw[aria-checked=true]::after{transform:translateX(30px)}.sw:hover{background:none}
 .sform{display:grid;gap:14px;padding:14px 0 6px}.sform[hidden]{display:none}.sform label{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}.sform input{text-align:left}.sform .two{display:grid;grid-template-columns:1fr auto;gap:8px}.sform .act{display:flex;flex-wrap:wrap;gap:10px}.sform small{display:block;margin-top:5px;font-size:13px;color:var(--sub)}
 .tryp{min-height:44px;border:1.5px dashed var(--field);background:transparent;font-weight:600}.tryp b{font-size:16px;letter-spacing:.03em}.tryp[hidden]{display:none}
-.shops{list-style:none;margin:0;padding:0}.shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:13px 0;border-top:1px solid var(--line)}.shops b{display:block;font-size:16px;line-height:1.45}.shops small{margin-right:14px;font-size:13.5px;color:var(--sub)}.shops .act{display:flex;gap:8px}
+.shops{list-style:none;margin:0;padding:0}.shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:13px 0;border-top:1px solid var(--line)}.shops li{padding:0}.shop{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:13px 4px;border:0;border-radius:12px;background:none;text-align:left;white-space:normal;color:var(--ink)}.shop span{min-width:0}.shop b{font-size:16px;line-height:1.45;overflow-wrap:anywhere}.shop em{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:99px;background:var(--coralbg);color:var(--coral);font:700 13px/1.7 Inter,"Noto Sans JP",sans-serif}.shop small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;line-height:1.6;color:var(--sub)}.shop svg,.bk svg{flex:none;width:20px;height:20px;fill:none;stroke:light-dark(#00463c,#a9d47c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bk{padding:6px 16px 6px 9px;gap:4px;margin:6px 0 14px}#shD h3{margin:0;font-size:19px;line-height:1.5;overflow-wrap:anywhere}#shD h3:focus{outline:0}.sdl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:8px 0 16px;font-size:14.5px;line-height:1.6}.sdl dt{color:var(--sub)}.sdl dd{margin:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.sdl .no{color:var(--coral)}
+#sdH{border-top:1px solid var(--line);padding-top:16px}#sdH[hidden],#sdV[hidden],#shD[hidden]{display:none}#sdH h4{margin:0 0 4px;font-size:15.5px}.slog{list-style:none;margin:0;padding:0}.slog li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--sub)}.slog li:first-child{border-top:0}.slog b{color:var(--ink);font-weight:600;margin-right:8px}
+.sform textarea{display:block;width:100%;min-height:92px;padding:11px 13px;border:1px solid var(--field);border-radius:11px;background:var(--bg);color:var(--ink);font:500 16px/1.65 Inter,"Noto Sans JP",sans-serif;resize:vertical}.sform textarea.bad{border-color:var(--coral)}.sform .act [hidden]{display:none}.ib{display:inline-block;margin-right:8px}#vAdm.one .set~.set,#vAdm.one .adold{display:none}.adold{margin:0;padding:0 8px;font-size:14px;line-height:1.7;color:var(--sub)}.adold[hidden]{display:none}#pkW{margin:4px 0 12px}
+.news{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 18px;padding:14px 10px 14px 20px;border-radius:16px;background:light-dark(#fff3d6,#3b2f14);color:light-dark(#3d2b06,#ffe9b8);font-size:15px;line-height:1.7}.news[hidden]{display:none}.news b{display:block;font-size:13.5px}.news p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.news button{flex:none;min-height:44px;border-color:transparent;background:transparent;color:inherit;font-weight:700}#mnA{max-width:920px;width:calc(100% - 32px);margin:-68px auto 16px;box-shadow:0 10px 30px rgba(0,40,30,.13)}#mnA:not([hidden])+.tiles{margin-top:0}#acA{margin:0 0 12px}
+@media(hover:hover){.shop:hover{background:light-dark(#f1f6f2,#16241f)}.news button:hover{background:light-dark(rgba(61,43,6,.08),rgba(255,233,184,.12));border-color:transparent}}
 .smsg{margin:12px 0 0;padding:11px 15px;border-radius:11px;font-size:14.5px;font-weight:700;line-height:1.6;background:var(--coralbg);color:var(--coral)}.smsg.ok{background:var(--okbg);color:var(--ink);font-weight:500}.smsg[hidden]{display:none}.smsg button{margin-top:10px}.smsg dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0}.smsg dt{color:var(--sub)}.smsg dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .sqr{display:flex;align-items:center;gap:22px;padding-top:10px}.qr{flex:none;width:148px;height:148px;border-radius:12px;border:1px solid var(--line)}.sqr p{margin:0 0 12px;font-size:14.5px;overflow-wrap:anywhere;color:var(--ink)}
 .lset{display:flex;flex-wrap:wrap;max-width:calc(100% - 32px);gap:4px 14px;margin:16px auto 48px;color:var(--ink)}.lcard:has(+.lset:not([hidden])){margin-bottom:0}.sl small{overflow-wrap:anywhere}.srow.col[hidden]{display:none}
@@ -369,6 +374,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 </main>
 <main class="scr" id="vMenu" aria-labelledby="mnT">
 <div class="sband"><div class="swrap"><div class="hm"><svg id="mnI" viewBox="10 12 78 76" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><div><p class="who" id="mnH" hidden>ログイン中</p><h1 id="mnT" tabindex="-1">店舗メニュー</h1></div></div><button type="button" class="gbtn2" id="mnO" hidden>ログアウト</button></div></div>
+<section class="news" id="mnA" aria-label="お知らせ" hidden><div><b>お知らせ</b><p></p></div><button type="button">閉じる</button></section>
 <ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li><button type="button" class="tile" id="mnS"><span class="ti tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.16 5.35L10.30 2.65L13.70 2.65L13.84 5.35L15.40 6.00L17.41 4.19L19.81 6.59L18.00 8.60L18.65 10.16L21.35 10.30L21.35 13.70L18.65 13.84L18.00 15.40L19.81 17.41L17.41 19.81L15.40 18.00L13.84 18.65L13.70 21.35L10.30 21.35L10.16 18.65L8.60 18.00L6.59 19.81L4.19 17.41L6.00 15.40L5.35 13.84L2.65 13.70L2.65 10.30L5.35 10.16L6.00 8.60L4.19 6.59L6.59 4.19L8.60 6.00z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>設定<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>明るさ・文字の大きさ・最初に開く画面</small></button></li><li><div class="tile yet">次の機能がここに入ります</div></li></ul>
 </main>
 <main class="scr" id="vSet" aria-labelledby="stT" hidden>
@@ -392,6 +398,15 @@ button.tile{transition:transform .16s,box-shadow .16s}
 <section class="set" aria-labelledby="amH2"><h2 id="amH2">店舗</h2>
 <ul class="shops" id="adL"></ul>
 <div class="srow" id="adR"><button type="button" class="sbtn pri" id="adA">店舗を追加</button></div>
+<div id="shD" hidden>
+<button type="button" class="sbtn bk" id="sdX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>店舗の一覧</button>
+<h3 id="sdT" tabindex="-1"></h3><dl class="sdl" id="sdI"></dl>
+<div class="srow"><span class="sl">店舗名とパスワード</span><button type="button" class="sbtn" id="sdE">変更</button></div>
+<div id="sdV"><div class="srow"><span class="sl" id="sdSl">一時停止<small>この店舗だけ、ログインできなくします</small></span><button type="button" class="sw" role="switch" id="sdS" aria-checked="false" aria-labelledby="sdSl"></button></div>
+<div class="srow"><span class="sl">すべての端末をログアウト</span><button type="button" class="sbtn" id="sdK">ログアウト</button></div></div>
+<div class="srow"><span class="sl">店舗を削除</span><button type="button" class="sbtn red" id="sdD">削除</button></div>
+<div id="sdH"><h4 id="sdHt">使った履歴</h4><ul class="slog" id="sdL" aria-labelledby="sdHt"></ul></div>
+</div>
 <form class="sform" id="shF" novalidate hidden autocomplete="off"><h3 id="shT" style="margin:0;font-size:16.5px"></h3>
 <div><label for="shS">店舗名</label><input id="shS" type="text" maxlength="40" placeholder="ららぽーと湘南平塚店" autocomplete="off"></div>
 <div><label for="shI">ログインID</label><input id="shI" type="text" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email"><small>半角の英数字</small></div>
@@ -399,17 +414,30 @@ button.tile{transition:transform .16s,box-shadow .16s}
 <div class="act"><button class="sbtn pri" id="shB"></button><button type="button" class="sbtn" id="shX">やめる</button></div></form>
 <p class="smsg" id="adE" role="alert" hidden></p><div class="smsg ok" id="adD" role="status" hidden></div>
 </section>
+<section class="set" id="anS" aria-labelledby="amH3"><h2 id="amH3">お知らせ</h2>
+<form class="sform" id="anF" novalidate><div><label for="anT">各店舗のメニューに出す文</label><textarea id="anT" rows="3" maxlength="200" aria-describedby="anW"></textarea><small id="anW"></small></div>
+<div class="act"><button class="sbtn pri" id="anB"></button><button type="button" class="sbtn" id="anX" hidden>お知らせを消す</button></div></form>
+</section>
 <section class="set" aria-labelledby="amH1"><h2 id="amH1">ログイン</h2>
 <div class="srow"><span class="sl" id="adNl">ログインを必要にする<small id="adNs"></small></span><button type="button" class="sw" role="switch" id="adN" aria-checked="false" aria-labelledby="adNl"></button></div>
 <div class="srow col" id="adU" hidden><span class="sl">管理者の入り口<small id="adUt"></small></span><button type="button" class="sbtn" id="adUc">リンクをコピー</button></div>
 </section>
+<section class="set" id="pkS" aria-labelledby="amH4"><h2 id="amH4">管理者のパスワード</h2>
+<p class="smsg" id="pkW" hidden>試し用のままです。ログイン画面にも表示されています</p>
+<div class="srow" id="pkR"><span class="sl">パスワード</span><button type="button" class="sbtn" id="pkA">変更</button></div>
+<form class="sform" id="pkF" novalidate hidden><div><label for="pkO">今のパスワード</label><input id="pkO" type="password" maxlength="100" autocomplete="current-password"></div>
+<div><label for="pkN">新しいパスワード</label><div class="two"><input id="pkN" type="password" maxlength="100" autocomplete="new-password"><button type="button" class="sbtn" id="pkV" aria-pressed="false">表示</button></div><small>8文字以上</small></div>
+<div class="act"><button class="sbtn pri" id="pkB">変更する</button><button type="button" class="sbtn" id="pkX">やめる</button></div></form>
+<p class="smsg" id="pkE" role="alert" hidden></p>
+</section>
+<p class="adold" id="adV" hidden>Google側のプログラムを新しくすると、店舗ごとの状況・一時停止・お知らせ・管理者のパスワードの変更が使えます。</p>
 </div>
 </main>
 <header class="band top" hidden><div class="wrap">
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 14:14</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 15:00</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -422,6 +450,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 </div></header>
 <main hidden>
 <section class="band in" id="inbox"><div class="wrap">
+  <section class="news" id="acA" aria-label="お知らせ" hidden><div><b>お知らせ</b><p></p></div><button type="button">閉じる</button></section>
   <p class="accw" id="accW" role="status" hidden></p>
   <div class="mx">
   <div class="mxd" id="drop">
@@ -2467,7 +2496,7 @@ if (canGuard) {
 document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; e.preventDefault(); document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
-const LogHook = { draw() {}, token() {}, need() {} };
+const LogHook = { draw() {}, token() {}, need() {}, news() {} };
 const Log = (() => {
   let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名だけを送る（売上の数字やファイルは送らない）
@@ -2486,9 +2515,9 @@ const Log = (() => {
       const body = JSON.stringify({ app: 'nippo', ...(tok ? { token: tok } : {}), add: add.map(({ n, ...r }) => r), del });
       const res = await (await fetch(SHARE, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, keepalive: add.length > 0 && body.length < 20000, redirect: 'follow' })).json();
       if (g !== gen) { clearTimeout(to); return; } // 店が切り替わったあとに届いた返事は使わない
-      if (tok && res?.code === 'token') { hold = true; busy = false; net = 'ng'; clearTimeout(to); LogHook.token(); return; }
+      if (tok && res?.code === 'token') { hold = true; busy = false; net = 'ng'; clearTimeout(to); LogHook.token(res.off === true); return; }
       if (!tok && res?.code === 'need') { hold = true; busy = false; net = 'ng'; clearTimeout(to); LogHook.need(true); draw(); return; }
-      if (res?.ok && 'need' in res) LogHook.need(res.need === true);
+      if (res?.ok && 'need' in res) { LogHook.news(res.news); LogHook.need(res.need === true); }
       if (!res?.ok || !Array.isArray(res.list)) throw new Error('共通の履歴：' + (res?.code || '返事の形が違います'));
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
@@ -2611,7 +2640,7 @@ const Log = (() => {
   const off = () => { if (tok && !hold && waiting().length) fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, add: waiting().slice(0, 40).map(({ n, ...r }) => r) }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true }).catch(() => {}); turn('-'); tok = ''; hold = true; draw(); };
   // ログインなしに戻る
   const anon = () => { if (KEY !== 'nippoLog') turn(''); tok = ''; hold = false; draw(); later(0); };
-  return { url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
+  return { url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, when, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store) => finish(ds, dl, t => ({ file, ost: nice(store), oat: t })) };
 })();
 Log.draw();
 setTimeout(loadPy, 300);
@@ -2635,10 +2664,17 @@ const Acc = (() => {
     scr = v; $('vLogin').hidden = v !== 'login'; $('vMenu').hidden = v !== 'menu'; $('vSet').hidden = v !== 'set'; $('vAdm').hidden = v !== 'adm'; if (v === 'set') openSet(); if (v === 'login' && url) trial(); if (v !== 'adm') lock(); top.hidden = app.hidden = v !== 'app'; if (v === 'menu' || v === 'app') set('sessionStorage', VK, v); if (v === 'menu') draw(); scrollTo(0, 0);
     if (!first) { $({ login: 'lgI', menu: 'mnT', app: 'acM', set: 'stT', adm: 'amT' }[v]).focus({ preventScroll: true }); guard(); }
   }
+  const md = t => String(t).replace(new RegExp('^' + new Date().getFullYear() + '/'), '');
+  // 管理者からのお知らせ。前に届いたものを覚えておき、開いてすぐ出す。閉じたら、次のお知らせまで出さない
+  let told = null; const NA = 'tenpoNews', NX = 'tenpoNewsX';
+  function news(n) { told = n && n.t ? { t: String(n.t), at: Number(n.at) || 0 } : null; set('localStorage', NA, told && JSON.stringify(told)); drawNews(); }
+  function drawNews() { const on = !!told && get('localStorage', NX) !== String(told.at); for (const i of ['mnA', 'acA']) { const p = $(i).querySelector('p'); if (on && p.textContent !== told.t) p.textContent = told.t; $(i).hidden = !on; } }
+  for (const i of ['mnA', 'acA']) $(i).querySelector('button').onclick = () => { if (told) set('localStorage', NX, String(told.at)); for (const k of ['mnA', 'acA']) $(k).hidden = true; $(i === 'mnA' ? 'mnN' : 'acM').focus({ preventScroll: true }); };
+  if (url) try { told = JSON.parse(get('localStorage', NA)); if (!told?.t) told = null; } catch { told = null; }
   function draw() {
-    const r = Log.latest(), md = t => esc(String(t).replace(new RegExp('^' + new Date().getFullYear() + '/'), ''));
+    const r = Log.latest();
     $('mnT').textContent = me ? me.store : SITE; $('mnH').hidden = $('mnO').hidden = !me; $('mnI').style.display = me ? 'none' : ''; $('acS').textContent = me ? me.store : '';
-    const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && '売上 ' + md(r.os), r.ol && 'レーバー ' + md(r.ol)].filter(Boolean).join('・')}` : 'まだ出力した記録はありません';
+    const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && '売上 ' + esc(md(r.os)), r.ol && 'レーバー ' + esc(md(r.ol))].filter(Boolean).join('・')}` : 'まだ出力した記録はありません';
     if ($('mnL').innerHTML !== h) $('mnL').innerHTML = h; $('mnW').hidden = !Log.pending();
   }
   function enter(a, first) {
@@ -2647,7 +2683,7 @@ const Acc = (() => {
   }
   function leave() { while (pops.length) closePop(pops[pops.length - 1]); $('clear').onclick(); Log.off(); me = null; prev = ''; forget(); foreign(); who(false); err(''); if (!need) Log.anon(); show(need ? 'login' : 'menu'); }
   // 期限が切れた・パスワードが変わった：作業の途中なら、メニューに戻るときまで待つ
-  function expired() { if (!me || stale) return; forget(); if (!need) { me = null; prev = ''; Log.anon(); foreign(); if (scr === 'menu') draw(); return; } stale = true; if (scr === 'app' && Log.pending()) toast('ログインの期限が切れました。出力はこのまま続けられます', 5000); else { show('login'); err('ログインの期限が切れました。もう一度ログインしてください'); } }
+  function expired(off) { if (!me || stale) return; const why = off ? 'この店舗のログインは、いま止められています' : 'ログインの期限が切れました'; forget(); if (!need) { me = null; prev = ''; Log.anon(); foreign(); if (scr === 'menu') draw(); return; } stale = true; if (scr === 'app' && Log.pending()) toast(why + '。出力はこのまま続けられます', 5000); else { show('login'); err(off ? MSG.off : why + '。もう一度ログインしてください'); } }
   async function api(o) {
     const stop = new AbortController(), to = setTimeout(() => stop.abort(), 30000);
     try { return await (await fetch(url, { method: 'POST', body: JSON.stringify({ app: 'nippo', ...o }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, redirect: 'follow' })).json(); } finally { clearTimeout(to); }
@@ -2658,7 +2694,7 @@ const Acc = (() => {
   for (const e of document.querySelectorAll('input[name=lgW]')) e.onchange = () => { who(e.value === 'admin'); err(''); };
   const hidePw = () => { $('lgP').type = 'password'; $('lgS').textContent = '表示'; $('lgS').setAttribute('aria-pressed', 'false'); $('lgS').setAttribute('aria-label', 'パスワードを表示'); };
   const err = (t, ...bad) => { $('lgE').hidden = !t; $('lgE').textContent = t; for (const i of ['lgI', 'lgP']) { $(i).classList.toggle('bad', bad.includes(i)); bad.includes(i) ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (bad[0]) $(bad[0]).focus(); };
-  const MSG = { wait: '何度も間違えたため、いまは入れません。10分ほど待ってから試してください', nologin: 'まだ店舗が登録されていません。管理者でログインして、店舗を追加してください', noadmin: 'Google側に、管理者のパスワードがまだ書かれていません', short: 'Google側の管理者のパスワードが短すぎます。8文字以上にしてください', old: 'Google側のプログラムが、まだ古いままです' };
+  const MSG = { off: 'この店舗のログインは、いま止められています。管理者に確かめてください', wait: '何度も間違えたため、いまは入れません。10分ほど待ってから試してください', nologin: 'まだ店舗が登録されていません。管理者でログインして、店舗を追加してください', noadmin: 'Google側に、管理者のパスワードがまだ書かれていません', short: 'Google側の管理者のパスワードが短すぎます。8文字以上にしてください', old: 'Google側のプログラムが、まだ古いままです' };
   $('lgF').onsubmit = async e => {
     e.preventDefault(); if ($('lgB').disabled) return;
     const id = $('lgI').value.normalize('NFKC').trim().toLowerCase(), pw = $('lgP').value, keep = $('lgK').checked, admin = isAdm();
@@ -2693,17 +2729,28 @@ const Acc = (() => {
   // ---- 設定 ----
   const PREF = { stMode: ['tenpoMode', 'mode', ['light', 'dark']], stSize: ['tenpoSize', 'size', ['l']], stStart: ['tenpoStart', '', ['app']] }, radios = n => [...document.querySelectorAll(`input[name=${n}]`)];
   for (const n in PREF) for (const e of radios(n)) e.onchange = () => { const [k, d, ok] = PREF[n], v = ok.includes(e.value) ? e.value : ''; set('localStorage', k, v || null); if (d) v ? document.documentElement.dataset[d] = v : delete document.documentElement.dataset[d]; };
-  const DIR = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''); let adm = '', shops = [], edit = '';
-  const NG = { nostore: '先に店舗を追加してください', dup: 'このログインIDは、もう使われています', same: 'このパスワードは、ほかで使われています。店舗ごとに違うものにしてください', id: 'ログインIDは、半角の英数字で2〜30文字にしてください', pw: 'パスワードは8文字以上にしてください', store: '店舗名を入れてください', full: '店舗は30までです', gone: 'この店舗は、もう消されています', net: 'つながりませんでした。電波を確かめて、もう一度押してください' };
+  const DIR = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''); let adm = '', shops = [], edit = '', one = '', srvV = 0, said = '';
+  const NG = { nostore: '先に店舗を追加してください', dup: 'このログインIDは、もう使われています', same: 'このパスワードは、ほかで使われています。違うものにしてください', id: 'ログインIDは、半角の英数字で2〜30文字にしてください', pw: 'パスワードは8文字以上にしてください', store: '店舗名を入れてください', full: '店舗は30までです', long: 'お知らせは200文字までです', old: '今のパスワードが違います', kept: '今のパスワードや試し用とは、違うものにしてください', wait: MSG.wait, gone: 'この店舗は、もう消されています', net: 'つながりませんでした。電波を確かめて、もう一度押してください' };
   const bad = (c, el) => { const t = c && (NG[c] || 'うまくいきませんでした。少し待って、もう一度押してください'); $('adE').textContent = t; $('adE').hidden = !t; for (const i of ['shS', 'shI', 'shP']) { $(i).classList.toggle('bad', i === el); i === el ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (el) $(el).focus(); };
   const done = h => { $('adD').innerHTML = h; $('adD').hidden = !h; };
-  function lock() { adm = ''; shops = []; edit = ''; $('adL').innerHTML = ''; form(null); bad(''); done(''); }
+  function lock() { adm = ''; shops = []; edit = one = said = ''; $('vAdm').classList.remove('one'); $('adL').innerHTML = $('sdI').innerHTML = $('sdL').innerHTML = $('sdT').textContent = ''; $('anT').value = ''; form(null); pkOpen(false); bad(''); done(''); }
+  // 店舗の欄に出すもの：list 一覧・one 店舗の画面・form 入力
+  const pane = p => { $('adL').hidden = $('adR').hidden = p !== 'list'; $('shD').hidden = p !== 'one'; $('shF').hidden = p !== 'form'; $('vAdm').classList.toggle('one', !!one && p !== 'list'); };
+  const days = r => [r.os && '売上 ' + md(r.os), r.ol && 'レーバー ' + md(r.ol)].filter(Boolean).map(t => `<span class="ib">${esc(t)}</span>`).join(' '), lastOf = s => (s.last ? Log.when(s.last.oat || s.last.at) : '');
   function list() {
     $('adU').hidden = srvNeed || !!window.claude; $('adUt').textContent = `${DIR.replace(/^https?:\/\//, '')}?login=1`; $('adN').setAttribute('aria-checked', String(srvNeed)); $('adN').disabled = !shops.length; $('adNs').textContent = shops.length ? '' : '店舗を追加すると選べます';
-    $('adL').innerHTML = shops.map(s => `<li><span><b>${esc(s.store)}</b><small>ID：${esc(s.id)}</small><small>パスワード：設定済み</small></span><span class="act"><button type="button" class="sbtn" data-ed="${esc(s.id)}" aria-label="${esc(s.store)}を変更">変更</button><button type="button" class="sbtn red" data-dl="${esc(s.id)}" aria-label="${esc(s.store)}を削除">削除</button></span></li>`).join('');
+    const full = srvV >= 4; $('sdV').hidden = $('sdH').hidden = $('anS').hidden = $('pkS').hidden = !full; $('adV').hidden = full;
+    $('adL').innerHTML = shops.map(s => `<li><button type="button" class="shop" data-op="${esc(s.id)}"><span><b>${esc(s.store)}</b>${s.off ? '<em>停止中</em>' : ''}<small>${!full ? 'ID：' + esc(s.id) : s.last ? `前回の出力 ${esc(lastOf(s))}<br>${days(s.last)}` : 'まだ出力した記録はありません'}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('');
+    const s = one && shops.find(s => s.id === one); if (!s) { if (one) { one = ''; if (!$('shD').hidden) pane('list'); } return; }
+    $('sdT').textContent = s.store; $('sdS').setAttribute('aria-checked', String(!!s.off));
+    const I = [['ログインID', esc(s.id)], ['パスワード', '設定済み'], ...(full ? [...(s.off ? [['状態', '<span class="no">停止中</span>']] : []), ['最後に使った', s.used ? esc(Log.when(s.used)) : 'まだ使っていません'], ['前回の出力', s.last ? `${esc(lastOf(s))}<br>${days(s.last)}` : 'なし']] : [])];
+    $('sdI').innerHTML = I.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    if (full) $('sdL').innerHTML = (s.log || []).map(r => { const o = r.os || r.ol; return `<li><b>${esc(Log.when(o ? r.oat || r.at : r.at))}</b>${o ? '<span class="ib">出力</span> ' + days(r) : `<span class="ib">${r.copy ? 'コピー' : '入れただけ'}</span> ` + days({ os: r.s, ol: r.l })}</li>`; }).join('') || '<li>まだありません</li>';
   }
   let srvNeed = false, working = false;
-  const took = r => { adm = String(r.token); shops = r.list; srvNeed = r.need === true; onNeed(srvNeed); list(); };
+  const took = r => { adm = String(r.token); shops = r.list; srvV = Number(r.v) >= 4 && 'news' in r ? Number(r.v) : 3; srvNeed = r.need === true; onNeed(srvNeed); list(); tell(r.news); $('pkW').hidden = r.trial !== true; };
+  // お知らせ。書きかけの文は、ほかの操作をしても消さない
+  function tell(n) { const t = n && n.t ? String(n.t) : ''; if ($('anT').value.trim() === said) $('anT').value = t; said = t; $('anX').hidden = !t; $('anB').textContent = t ? '書きかえる' : 'お知らせを出す'; $('anW').textContent = t ? `いま出しています（${Log.when(n.at)}）` : '200文字まで'; news(n); }
   // 管理者でログインしたとき：店舗のメニューではなく、管理者メニューを開く
   function enterAdmin(r) { took(r); show('adm'); }
   function adminOut(msg) { lock(); show('menu'); if (scr !== 'login') { if (msg) toast(msg, 4000); return; } who(!!msg); err(msg || ''); }
@@ -2718,10 +2765,31 @@ const Acc = (() => {
   }
   $('adN').onclick = async () => { const on = $('adN').getAttribute('aria-checked') !== 'true'; done(''); const r = await manage({ op: 'need', on }, $('adN')); if (r?.ng) toast(NG[r.ng] || 'うまくいきませんでした。もう一度押してください', 3500); else if (r) toast(on ? 'ログインが必要になりました' : 'ログインなしで使えるようにしました'); };
   function form(id) {
-    const s = shops.find(s => s.id === id), open = id !== null; edit = s ? s.id : ''; $('shF').hidden = !open; $('adR').hidden = open; $('adL').hidden = open; if (!open) { $('shF').reset(); return; }
+    const s = shops.find(s => s.id === id), open = id !== null; edit = s ? s.id : ''; pane(open ? 'form' : one ? 'one' : 'list'); if (!open) { $('shF').reset(); return; }
     $('shF').reset(); $('shT').textContent = s ? `${s.store}を変更` : '店舗を追加'; $('shS').value = s ? s.store : ''; $('shI').value = s ? s.id : ''; $('shI').disabled = !!s; $('shPl').textContent = s ? '新しいパスワード（変えないなら空のまま）' : 'パスワード'; $('shB').textContent = s ? '変更する' : '追加する'; bad(''); done(''); $('shS').focus();
   }
-  $('adA').onclick = () => form(''); $('shX').onclick = () => { const id = edit; form(null); bad(''); (id ? $('adL').querySelector(`[data-ed="${CSS.escape(id)}"]`) : $('adA'))?.focus(); };
+  $('adA').onclick = () => form(''); $('shX').onclick = () => { form(null); bad(''); $(one ? 'sdE' : 'adA').focus(); };
+  // 店舗の画面
+  function openOne(id) { one = id; list(); if (!one) return; bad(''); done(''); pane('one'); $('sdT').focus({ preventScroll: true }); $('amH2').scrollIntoView({ block: 'nearest' }); }
+  $('sdX').onclick = () => { const id = one; one = ''; bad(''); done(''); pane('list'); ($('adL').querySelector(`[data-op="${CSS.escape(id)}"]`) || $('adA')).focus(); };
+  const now1 = () => shops.find(s => s.id === one), oops = r => toast(NG[r.ng] || 'うまくいきませんでした。もう一度押してください', 3500);
+  $('sdE').onclick = () => form(one);
+  $('sdS').onclick = async () => { const s = now1(), on = $('sdS').getAttribute('aria-checked') !== 'true'; if (!s) return; done(''); const r = await manage({ op: 'stop', id: s.id, on }, $('sdS')); if (r?.ng) oops(r); else if (r) toast(on ? '止めました。この店舗ではログインできません' : 'またログインできるようにしました'); };
+  $('sdK').onclick = () => { const s = now1(); if (s) ask({ title: 'すべての端末をログアウトしますか？', body: `${s.store}でログインしている端末は、もう一度パスワードを入れるまで使えません。`, no: 'やめる', yes: 'ログアウトする', go: async () => { done(''); const r = await manage({ op: 'kick', id: s.id }, $('sdK')); if (r?.ng) oops(r); else if (r) toast('すべての端末をログアウトしました'); } }); };
+  // お知らせ
+  const post1 = async (text, btn, msg) => { $('anT').classList.remove('bad'); const r = await manage({ op: 'news', text }, btn); if (r?.ng) oops(r); else if (r) { $('anT').value = said; toast(msg); } };
+  $('anF').onsubmit = e => { e.preventDefault(); const t = $('anT').value.trim(); if (!t) { $('anT').classList.add('bad'); $('anT').focus(); return toast('お知らせの文を入れてください', 3000); } post1(t, $('anB'), 'お知らせを出しました'); };
+  $('anX').onclick = () => post1('', $('anX'), 'お知らせを消しました').then(() => { if (scr === 'adm') $('anT').focus(); });
+  // 管理者のパスワード
+  const pkBad = (t, el) => { $('pkE').textContent = t; $('pkE').hidden = !t; for (const i of ['pkO', 'pkN']) { $(i).classList.toggle('bad', i === el); i === el ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (el) $(el).focus(); };
+  const pkSee = on => { $('pkO').type = $('pkN').type = on ? 'text' : 'password'; $('pkV').textContent = on ? '隠す' : '表示'; $('pkV').setAttribute('aria-pressed', String(on)); $('pkV').setAttribute('aria-label', on ? 'パスワードを隠す' : 'パスワードを表示'); };
+  function pkOpen(on) { $('pkF').reset(); pkSee(false); pkBad(''); $('pkF').hidden = !on; $('pkR').hidden = on; }
+  $('pkA').onclick = () => { pkOpen(true); $('pkO').focus(); }; $('pkX').onclick = () => { pkOpen(false); $('pkA').focus(); }; $('pkV').onclick = () => pkSee($('pkV').getAttribute('aria-pressed') !== 'true');
+  $('pkF').onsubmit = async e => {
+    e.preventDefault(); const old = $('pkO').value, pass = $('pkN').value; if (!old) return pkBad('今のパスワードを入れてください', 'pkO'); if (pass.length < 8) return pkBad(NG.pw, 'pkN'); pkBad('');
+    const r = await manage({ op: 'kanri', old, pass }, $('pkB')); if (!r) return; if (r.ng) return pkBad(NG[r.ng] || 'うまくいきませんでした。少し待って、もう一度押してください', { old: 'pkO', pw: 'pkN', kept: 'pkN', same: 'pkN' }[r.ng]);
+    pkOpen(false); $('pkA').focus(); toast('管理者のパスワードを変えました');
+  };
   // 読みまちがえやすい字（0とo、1とl など）を使わない
   $('shG').onclick = () => { const A = 'abcdefghjkmnpqrstuvwxyz23456789', b = new Uint32Array(12); crypto.getRandomValues(b); $('shP').value = [...b].map((n, i) => (i && i % 4 === 0 ? '-' : '') + A[n % A.length]).join(''); };
   $('shF').onsubmit = async e => {
@@ -2730,10 +2798,13 @@ const Acc = (() => {
     const r = await manage({ op: was ? 'edit' : 'add', id, pass, store }, $('shB')); if (!r) return; if (r.ng) return bad(r.ng, { dup: 'shI', id: 'shI', pw: 'shP', same: 'shP', store: 'shS' }[r.ng]);
     form(null); const name = shops.find(s => s.id === id)?.store || store;
     done(pass ? `${esc(name)}${was ? 'を変更しました' : 'を追加しました'}<dl><dt>ログインID</dt><dd>${esc(id)}</dd><dt>パスワード</dt><dd>${esc(pass)}</dd></dl><button type="button" class="sbtn" id="shC">店舗に伝える内容をコピー</button>` : `${esc(name)}に変更しました`);
-    if (pass) { $('shC').onclick = () => copy(`店舗メニュー（${name}）\n${DIR}\nログインID：${id}\nパスワード：${pass}`, 'コピーしました'); $('shC').focus(); } else $('adA').focus();
+    if (one) $('sdE').focus(); if (pass) { $('shC').onclick = () => copy(`店舗メニュー（${name}）\n${DIR}\nログインID：${id}\nパスワード：${pass}`, 'コピーしました'); $('shC').focus(); } else if (!one) $('adA').focus();
   };
   $('adL').onclick = e => {
-    const b = e.target.closest('button'); if (!b) return; if (b.dataset.ed) return form(b.dataset.ed); const s = shops.find(s => s.id === b.dataset.dl); if (!s) return;
+    const b = e.target.closest('button'); if (b) openOne(b.dataset.op);
+  };
+  $('sdD').onclick = () => {
+    const s = now1(); if (!s) return;
     ask({ title: `${s.store}を削除しますか？`, body: 'この店舗ではログインできなくなります。', no: 'やめる', yes: '削除する', go: async () => { done(''); const r = await manage({ op: 'del', id: s.id }); if (r?.ng) bad(r.ng); else if (r) { done(`${esc(s.store)}を削除しました`); $('adA').focus(); } } });
   };
   async function copy(t, m) { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('コピーできませんでした。長押しして選んでください', 3500); } }
@@ -2754,10 +2825,10 @@ const Acc = (() => {
   if (window.claude) { $('stShare').hidden = true; $('stN').hidden = true; } $('stU').textContent = DIR.replace(/^https?:\/\//, '');
   $('mnS').onclick = () => show('set'); $('stB').onclick = () => show('menu');
 
-  Object.assign(LogHook, { draw: () => { if (scr === 'menu') draw(); }, token: expired, need: onNeed });
+  Object.assign(LogHook, { draw: () => { if (scr === 'menu') draw(); }, token: expired, need: onNeed, news }); drawNews();
   const home = () => get('localStorage', 'tenpoStart') === 'app' ? 'app' : 'menu', a0 = url && saved(); if (need) Log.off(); if (a0) enter(a0, true);
   show(get('sessionStorage', VK) || home(), true);
-  return { show, back: () => { if (scr === 'adm') $('shF').hidden ? adminOut() : $('shX').click(); else show('menu'); } };
+  return { show, back: () => { if (scr === 'adm') (!$('shF').hidden ? $('shX').click() : !$('shD').hidden ? $('sdX').click() : !$('pkF').hidden ? $('pkX').click() : adminOut()); else show('menu'); } };
 })();
 
 }
