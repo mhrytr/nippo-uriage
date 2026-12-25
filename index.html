@@ -437,7 +437,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 15:00</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 19:58</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -732,7 +732,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
   // 時間は「時間.分」の表示（例 9.08 = 9時間8分）。分に直して計算し、スコアカードには同じ表示（39.57 など）で書く
   const hmMin = (t, who) => {
     t = String(t ?? '').replace(/\s+/g, '');
-    if (!t) return 0;
+    if (!t || /^(0|[-–—―－]+)$/.test(t)) return 0; // 空・0・「--」は、時間が出ていない
     const m = t.match(/^(\d+)\.(\d{2})$/);
     if (!m || +m[2] >= 60) throw new Error(`時間の形式が読み取れません（${who}：「${t}」）`);
     return +m[1] * 60 + +m[2];
@@ -747,6 +747,16 @@ button.tile{transition:transform .16s,box-shadow .16s}
     const h = String(raw || ''), ms = [...h.matchAll(/\d{1,2}\/\d{1,2}\s+\d{1,2}:\d{2}/g)];
     return ms.map((m, i) => ({ t: m[0], shop: helpStore(h.slice(m.index, ms[i + 1]?.index)) }));
   };
+  // 休憩の打刻が片方だけ抜けて、合計時間が出ていない人。休憩は1時間として、抜けた側を補う（開始がない → 終了の1時間前、終了がない → 開始の1時間後）
+  // 補えないときは、理由を why で返す
+  const REST1 = 60;
+  function fillRest(sm, em, bs, be) {
+    if (!bs.length && !be.length) return { why: '休憩の打刻がありません' };
+    if (bs.length + be.length > 1) return { why: bs.length === be.length ? '休憩の打刻はそろっています' : '休憩が2回以上あり、片方の打刻がありません' };
+    const a = bs.length ? bs[0] : be[0] - REST1, b = a + REST1;
+    if (!sm.some((x, i) => a >= x && b <= em[i])) return { why: `休憩を1時間とすると、${bs.length ? '終わりが退勤よりあと' : '始まりが出勤より前'}になります` };
+    return { a, b, miss: bs.length ? '休憩終了' : '休憩開始' };
+  }
   const LEAVE = /休(?!憩)|欠勤|忌引|慶弔/; // スケジュール欄の休暇（有休・公休・特休・代休・振休など）
   function parseWorkList(html) {
     // ブラウザの翻訳（Edge・Chrome）がかかったまま出力されたファイルは、名前や見出しが書き換わっているので使わない
@@ -790,12 +800,12 @@ button.tile{transition:transform .16s,box-shadow .16s}
     };
     const out = { kind: 'labor', date: fmtDate(Y, M, D), store, rows: [], checks: [], notes: [] };
     const errs = [], seen = new Set();
-    let sumWork = 0, sumRest = 0, nIn = 0, nOut = 0, okRows = 0, badRows = [], otherDay = [];
+    let sumWork = 0, sumRest = 0, nIn = 0, nOut = 0, okRows = 0, badRows = [], otherDay = [], halfRest = [];
     for (const c of rows) {
       const from = helpStore(c.raw.EMPLOYEE_NAME); // 他店から来たヘルプ（名前の下に「ヘルプ ○○より」）
       const name = (from ? htmlText(String(c.raw.EMPLOYEE_NAME).replace(/<i\b[^>]*specific-helpLabel[\s\S]*$/, '')) : c.EMPLOYEE_NAME).replace(/^\d+\s*/, '');
       const type = c.WORKING_TYPE_NAME || '';
-      const work = hmMin(c.ALL_WORK_MINUTE, name), rest = hmMin(c.REST_MINUTE, name);
+      let work = hmMin(c.ALL_WORK_MINUTE, name), rest = hmMin(c.REST_MINUTE, name);
       const S = stampList(c.raw.START_TIMERECORD), E = stampList(c.raw.END_TIMERECORD);
       const sm = S.map(x => stamp(x.t)), em = E.map(x => stamp(x.t));
       const st = sm.length ? sm[0] : null, en = em.length ? em[em.length - 1] : null; // 最初の出勤・最後の退勤
@@ -825,10 +835,22 @@ button.tile{transition:transform .16s,box-shadow .16s}
       r.leave = noSt && !!leave && !r.help; // 打刻がなく、スケジュールが休暇＝働いていない（有休のみなし時間が労働合計に入っているだけ）
       if (st != null && (st < 0 || st >= 1440)) otherDay.push(name);
       if (st != null && en != null && S.length === E.length) {
+        let why = '';
         const pair = sm.reduce((a, x, i) => a + em[i] - x, 0); // 2回以上出勤した日は、1回ごとの時間を足す
         const orderOk = sm.every((x, i) => em[i] >= x && (!i || x >= em[i - 1]));
+        if (!work && !rest && orderOk && pair > 0 && !leave) { // 合計時間が出ていない
+          const bs = stampList(c.raw.REST_START_TIMERECORD), be = stampList(c.raw.REST_END_TIMERECORD), f = fillRest(sm, em, bs.map(x => stamp(x.t)), be.map(x => stamp(x.t)));
+          if (f.why || pair <= REST1) why = f.why || '休憩を1時間とすると、働いた時間がなくなります';
+          else {
+            work = r.work = pair - REST1; rest = r.rest = REST1; r.workStr = minHM(work); r.fill = f;
+            r.stamps = { s: S.map(x => x.t), e: E.map(x => x.t), rs: bs.map(x => x.t), re: be.map(x => x.t) }; // Pythonでも、打刻から計算し直す
+            continue;
+          }
+        }
+        const b1 = stampList(c.raw.REST_START_TIMERECORD).length, b2 = stampList(c.raw.REST_END_TIMERECORD).length;
+        if (work && b1 !== b2 && !r.help) halfRest.push(`${name} ${minHM(work)}`);
         if (orderOk && (pair - rest === work || en - st - rest === work)) okRows++;
-        else badRows.push(`${name}（${minHM(Math.max(0, pair))}−休憩${minHM(rest)}≠${minHM(work)}${leave ? `。スケジュールが「${leave}」なので、休暇の時間が入っている可能性があります` : ''}）`);
+        else badRows.push(why ? `${name}（合計時間が出ていません。${why}）` : `${name}（${minHM(Math.max(0, pair))}−休憩${minHM(rest)}≠${minHM(work)}${leave ? `。スケジュールが「${leave}」なので、休暇の時間が入っている可能性があります` : ''}）`);
       }
     }
     if (errs.length) throw new Error(errs.join('／'));
@@ -842,16 +864,20 @@ button.tile{transition:transform .16s,box-shadow .16s}
     out.staffReal = staff.map(r => `${r.name} ${minHM(r.work)}`);
     const tot = fc.all_work_time?.[0] ?? '', restT = fc.rest_time?.[0] ?? '';
     const inN = +((fc.start_end_timerecord?.[0] || '').match(/(\d+)\s*人/) || [])[1], outN = +((fc.start_end_timerecord?.[1] || '').match(/(\d+)\s*人/) || [])[1];
-    const ck = out.checks;
+    const ck = out.checks, nFill = out.rows.filter(r => r.fill).length; // 合計時間が出ていない人を、表が人数に入れていないこともある
     chk(ck, '全員の労働合計の合計 = 表の「合計」', sumWork === hmMin(tot, '合計'), `${minHM(sumWork)} / ${tot || '（なし）'}`);
     chk(ck, '全員の休憩の合計 = 表の「合計」', sumRest === hmMin(restT, '合計'), `${minHM(sumRest)} / ${restT || '0'}`);
-    chk(ck, '出勤・退勤した人数 = 表の「出勤・退勤 ○人」', nIn === inN && nOut === outN, `出勤${nIn}人・退勤${nOut}人 / ${inN}人・${outN}人`);
-    chk(ck, '一人ずつ：退勤 − 出勤 − 休憩 = 労働合計', !badRows.length, badRows.length ? badRows.join('、') : `${okRows}人とも一致`);
+    chk(ck, '出勤・退勤した人数 = 表の「出勤・退勤 ○人」', (nIn === inN && nOut === outN) || (nFill > 0 && nIn - nFill === inN && nOut - nFill === outN), `出勤${nIn}人・退勤${nOut}人 / ${inN}人・${outN}人`);
+    chk(ck, '一人ずつ：退勤 − 出勤 − 休憩 = 労働合計', !badRows.length, badRows.length ? badRows.join('、') : `${okRows}人とも一致${nFill ? `（休憩を1時間として計算した${nFill}人を除く）` : ''}`);
     chk(ck, `出勤の打刻がすべて ${M}/${D}`, !otherDay.length, otherDay.length ? otherDay.join('、') : 'すべてこの日');
     chk(ck, '一覧が途中で切れていない（表示件数より少ない）', !limit || rows.length < limit, `${rows.length}人 / 表示件数${limit || '—'}件`);
     if (out.helpOut.length) out.notes.push(`他店へヘルプに行った人は数えていません：${out.helpOut.join('、')}`);
     if (out.helpIn.length) out.notes.push(`他店からヘルプに来た人を数えています：${out.helpIn.join('、')}`);
     if (out.leave.length) out.notes.push(`休暇の時間だけが入っている人（打刻なし）は数えていません：${out.leave.join('、')}`);
+    const clock = m => `${String(Math.floor((m + 1440) / 60) % 24).padStart(2, '0')}:${String((m + 1440) % 60).padStart(2, '0')}`;
+    out.filled = cnt.filter(r => r.fill).map(r => `${r.name} ${minHM(r.work)}（${r.fill.miss}の打刻なし → 休憩 ${clock(r.fill.a)}〜${clock(r.fill.b)}）`);
+    if (out.filled.length) out.notes.push(`合計時間が出ていない人を、休憩1時間として計算しました：${out.filled.join('、')}`);
+    if (halfRest.length) out.notes.push(`休憩の打刻が片方だけですが、表に合計時間が出ているので、そのまま使っています：${halfRest.join('、')}`);
     const twice = cnt.filter(r => r.times > 1);
     if (twice.length) out.notes.push(`1日に2回以上出勤した人は、1人として時間を合計しています：${twice.map(r => `${r.name} ${minHM(r.work)}（${r.times}回）`).join('、')}`);
     const noStamp = cnt.filter(r => r.st == null && r.en == null);
@@ -1879,6 +1905,7 @@ async function copy(kind) {
 const PY_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const PY_CODE = `
 import json
+import datetime
 from decimal import Decimal
 
 def yen(s):
@@ -1905,19 +1932,45 @@ def run(payload):
 def hm(t):
     # 「時間.分」(例 9.08 = 9時間8分) を分に直す
     t = str(t).strip()
-    if not t:
+    if not t or t == '0' or not t.strip('-–—―－'):
         return 0
     h, m = t.split('.')
     if len(m) != 2 or int(m) >= 60:
         raise ValueError('時間の形式: ' + t)
     return int(h) * 60 + int(m)
 
+def at(t, d):
+    # 「12/17 08:24」を、その日（d）の0時からの分に直す。年をまたぐ打刻は、翌年・前年として読む
+    day = datetime.date.fromisoformat(d)
+    a, c = t.split()
+    mo, da = (int(v) for v in a.split('/'))
+    h, m = (int(v) for v in c.split(':'))
+    y = day.year + (1 if mo < day.month - 6 else -1 if mo > day.month + 6 else 0)
+    return (datetime.date(y, mo, da) - day).days * 1440 + h * 60 + m
+
+def worked(x, d):
+    # 合計時間が出ていない人は、打刻から計算し直す（休憩の片方がないとき、休憩は1時間）
+    if 't' not in x:
+        return hm(x['w'])
+    t = x['t']
+    s, e, rs, re_ = ([at(v, d) for v in t[k]] for k in ('s', 'e', 'rs', 're'))
+    if len(s) != len(e) or len(rs) + len(re_) != 1:
+        raise ValueError('休憩の打刻')
+    a = rs[0] if rs else re_[0] - 60
+    b = re_[0] if re_ else rs[0] + 60
+    if not any(i <= a and b <= o for i, o in zip(s, e)):
+        raise ValueError('休憩が出勤から退勤までに入らない')
+    n = sum(o - i for i, o in zip(s, e)) - (b - a)
+    if n != hm(x['w']):
+        raise ValueError('休憩1時間での計算が合わない')
+    return n
+
 def run_labor(payload):
     data = json.loads(payload)
     out = {}
     for d, e in data.items():
-        staff = [x for x in e['staff'] if hm(x['w']) > 0 and not x['help']]
-        crew = [hm(x['w']) for x in e['crew'] if hm(x['w']) > 0 and not x['help']]
+        staff = [x for x in e['staff'] if worked(x, d) > 0 and not x['help']]
+        crew = [worked(x, d) for x in e['crew'] if worked(x, d) > 0 and not x['help']]
         t = sum(crew)
         out[d] = {'sn': len(staff), 'sh': 8 * len(staff), 'cn': len(crew), 'ch': '%d.%02d' % (t // 60, t % 60)}
     return json.dumps(out)
@@ -1953,8 +2006,8 @@ function pyPayload() {
 function pyLPayload() {
   const p = {};
   for (const d of Object.keys(state.labor).sort()) {
-    const L = state.labor[d];
-    p[d] = { staff: L.rows.filter(r => r.kind === 'staff').map(r => ({ w: r.workStr, help: r.help || r.leave })), crew: L.rows.filter(r => r.kind === 'crew').map(r => ({ w: r.workStr, help: r.help || r.leave })) };
+    const L = state.labor[d], one = r => ({ w: r.workStr, help: r.help || r.leave, ...(r.stamps ? { t: r.stamps } : {}) });
+    p[d] = { staff: L.rows.filter(r => r.kind === 'staff').map(one), crew: L.rows.filter(r => r.kind === 'crew').map(one) };
   }
   return JSON.stringify(p);
 }
@@ -2013,8 +2066,8 @@ function labVals(L) { return { sn: L.staffN, sh: L.staffH, cn: L.crewN, ch: Numb
 function labVerdict(d) {
   const L = state.labor[d]; if (!L) return { ok: false, why: '勤怠ファイルがありません' };
   const dup = dupBad('labor', d); if (dup) return { ok: false, why: dup };
-  const ng = L.checks.filter(c => !c.ok);
-  if (ng.length) return { ok: false, why: '照合NG：' + ng[0].name };
+  const ng = L.checks.filter(c => !c.ok), who = ng.find(c => /^一人ずつ/.test(c.name));
+  if (ng.length) return { ok: false, why: '照合NG：' + (who ? who.detail : ng[0].name) };
   if (pyState === 'failed') return { ok: false, why: 'Python検算が使えないため確定できません' };
   if (pyState !== 'ready' || pyLSig !== pyLPayload()) return { ok: false, pending: true, why: 'Python検算中…' };
   const p = state.pyL[d];
@@ -2056,9 +2109,10 @@ function renderLab() {
   const rows = ds.map(d => {
     const L = state.labor[d], v = labVerdict(d);
     const st = v.ok ? '<span class="vok">✓ 照合OK <br>Python検算一致</span>' : v.pending ? `<span class="hint">${esc(v.why)}</span>` : `<span class="vng">要確認</span><br>${esc(v.why)}`;
+    const fl = L.filled.length ? `<br><span class="ow">休憩を1時間として計算：${esc(L.filled.join('、'))}</span>` : '';
     const ck = `<details><summary>照合チェック ${L.checks.filter(c => c.ok).length}/${L.checks.length}</summary><ul>${L.checks.map(c => `<li class="${c.ok ? '' : 'ng'}">${c.ok ? '✓' : '✗'} ${esc(c.name)}（${esc(c.detail)}）</li>`).join('')}${L.notes.map(n => `<li>${esc(n)}</li>`).join('')}${L.staffReal.length ? `<li>社員の実際の労働時間（8時間で数えています）：${esc(L.staffReal.join('、'))}</li>` : ''}</ul></details>`;
     const hmj = t => { const [h, m] = String(t).split('.'); return `${+h}時間${m ? +m + '分' : ''}`; };
-    return `<tr><td><b>${esc(dlabel(d))}</b><br><span class="hint">${esc(L.store)}</span></td><td class="num">${L.staffN}<small>人</small></td><td class="num">${L.staffH}<span class="hmj">${L.staffH}時間</span></td><td class="num">${L.crewN}<small>人</small></td><td class="num">${esc(L.crewH)}<span class="hmj">${hmj(L.crewH)}</span></td><td class="vd">${st}</td><td class="ckc">${ck}</td></tr>`;
+    return `<tr><td><b>${esc(dlabel(d))}</b><br><span class="hint">${esc(L.store)}</span></td><td class="num">${L.staffN}<small>人</small></td><td class="num">${L.staffH}<span class="hmj">${L.staffH}時間</span></td><td class="num">${L.crewN}<small>人</small></td><td class="num">${esc(L.crewH)}<span class="hmj">${hmj(L.crewH)}</span></td><td class="vd">${st}${fl}</td><td class="ckc">${ck}</td></tr>`;
   });
   const howOpen = $('labOut').querySelector('.how')?.open;
   $('labOut').innerHTML = `<h3 class="labh">レーバー（勤怠）</h3>
@@ -2221,7 +2275,7 @@ async function openViewer(i) {
     if (L) {
       const fm = m => m == null ? '' : `${String(Math.floor((m + 1440 * 3) / 60) % 24).padStart(2, '0')}:${String(((m % 60) + 60) % 60).padStart(2, '0')}`;
       const t = document.createElement('table'); t.className = 'csvt';
-      t.innerHTML = '<tr><td>名前</td><td>雇用区分</td><td>出勤</td><td>退勤</td><td>休憩</td><td>労働合計</td><td>数え方</td></tr>' + L.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${fm(r.st)}</td><td>${fm(r.en)}</td><td class="n">${r.rest ? Core.minHM(r.rest) : ''}</td><td class="n">${r.work ? Core.minHM(r.work) : ''}</td><td>${!r.work ? '' : r.help ? `他店（${esc(r.at)}）へヘルプのため数えない` : r.leave ? `休暇（${esc(r.sched)}）のため数えない` : (r.kind === 'staff' ? '社員（8時間で数える）' : 'クルー') + (r.helpIn ? `・他店（${esc(r.from)}）からのヘルプ` : '') + (r.times > 1 ? `・この日${r.times}回出勤（合計）` : '')}</td></tr>`).join('');
+      t.innerHTML = '<tr><td>名前</td><td>雇用区分</td><td>出勤</td><td>退勤</td><td>休憩</td><td>労働合計</td><td>数え方</td></tr>' + L.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${fm(r.st)}</td><td>${fm(r.en)}</td><td class="n">${r.rest ? Core.minHM(r.rest) : ''}</td><td class="n">${r.work ? Core.minHM(r.work) : ''}</td><td>${!r.work ? '' : r.help ? `他店（${esc(r.at)}）へヘルプのため数えない` : r.leave ? `休暇（${esc(r.sched)}）のため数えない` : (r.kind === 'staff' ? '社員（8時間で数える）' : 'クルー') + (r.helpIn ? `・他店（${esc(r.from)}）からのヘルプ` : '') + (r.times > 1 ? `・この日${r.times}回出勤（合計）` : '') + (r.fill ? `・${r.fill.miss}の打刻がないため、休憩1時間で計算` : '')}</td></tr>`).join('');
       body.className = 'vwsc vwtab'; body.replaceChildren(t); return;
     }
     if (ext === 'pdf') {
@@ -2365,6 +2419,7 @@ async function renderSC() {
       else { st = `<span class="ow">すでに入っている値と違います（上書きするときだけチェック）：${esc(diff.join('、'))}</span><br>${where}`; def = false; }
     }
     if (can && L.leave.length) { st = `<span class="ow">休暇の人を数えていません：${esc(L.leave.join('、'))}。合っていればチェックしてください。有給休暇の欄は空欄のままにするので、必要なら手で入れてください</span><br>` + st; def = false; }
+    if (can && L.filled.length) st = `<span class="ow">休憩を1時間として計算：${esc(L.filled.join('、'))}</span><br>` + st;
     setPick('pickL', d, can, def, [L.store, nw, sc0.name, st]);
     lrows.push(`<tr><td><label class="ckl"><input type="checkbox" data-pickl="${esc(d)}" ${state.pickL[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}のレーバーを書き込む"></label></td><td><b>${esc(dlabel(d))}</b></td><td class="st">${st}</td><td>${nw.sn}人</td><td>${nw.sh}</td><td>${nw.cn}人</td><td>${esc(L.crewH)}</td></tr>`);
   }
