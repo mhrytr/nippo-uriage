@@ -339,6 +339,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 .sbtn{flex:none;min-height:44px;font-size:14.5px;font-weight:700;border-color:var(--field)}.sbtn.pri{background:light-dark(#00463c,#7fd8a8);color:light-dark(#fff,#08211a);border-color:transparent}.sbtn.red{color:var(--coral);border-color:var(--coral)}
 .sw{flex:none;position:relative;width:62px;min-height:44px!important;padding:0;border:0;background:none}.sw::before{content:"";position:absolute;left:0;right:0;top:6px;height:32px;border-radius:99px;background:light-dark(#7b8c85,#4a6157);transition:background .16s}.sw::after{content:"";position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s}.sw[aria-checked=true]::before{background:light-dark(#0b7a5a,#3f9c74)}.sw[aria-checked=true]::after{transform:translateX(30px)}.sw:hover{background:none}
 .sform{display:grid;gap:14px;padding:14px 0 6px}.sform[hidden]{display:none}.sform label{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}.sform input{text-align:left}.sform .two{display:grid;grid-template-columns:1fr auto;gap:8px}.sform .act{display:flex;flex-wrap:wrap;gap:10px}.sform small{display:block;margin-top:5px;font-size:13px;color:var(--sub)}
+.tryp{margin-top:12px;min-height:44px;border:1.5px dashed var(--field);background:transparent;font-weight:600}.tryp b{font-size:16px;letter-spacing:.03em}.tryp[hidden]{display:none}
 .shops{list-style:none;margin:0;padding:0}.shops li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:13px 0;border-top:1px solid var(--line)}.shops b{display:block;font-size:16px;line-height:1.45}.shops small{font-size:13.5px;color:var(--sub)}.shops .act{display:flex;gap:8px}
 .smsg{margin:12px 0 0;padding:11px 15px;border-radius:11px;font-size:14.5px;font-weight:700;line-height:1.6;background:var(--coralbg);color:var(--coral)}.smsg.ok{background:var(--okbg);color:var(--ink);font-weight:500}.smsg[hidden]{display:none}.smsg button{margin-top:10px}.smsg dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0}.smsg dt{color:var(--sub)}.smsg dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .sqr{display:flex;align-items:center;gap:22px;padding-top:10px}.qr{flex:none;width:148px;height:148px;border-radius:12px;border:1px solid var(--line)}.sqr p{margin:0 0 12px;font-size:14.5px;overflow-wrap:anywhere;color:var(--ink)}
@@ -378,7 +379,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
 <fieldset class="srow col"><legend class="sl">最初に開く画面</legend><div class="seg"><label><input type="radio" name="stStart" value=""><span>メニュー</span></label><label><input type="radio" name="stStart" value="app"><span>売上・勤怠計算</span></label></div></fieldset>
 </section>
 <section class="set" id="stAdm" aria-labelledby="stH2"><h2 id="stH2">店舗とログイン</h2>
-<form class="sform" id="adF" novalidate><input type="text" name="username" value="店舗メニュー 管理者" autocomplete="username" hidden><div><label for="adP">管理者パスワード</label><div class="two"><input id="adP" name="password" type="password" autocomplete="current-password" aria-describedby="adE"><button class="sbtn pri" id="adB">開く</button></div></div></form>
+<form class="sform" id="adF" novalidate><input type="text" name="username" value="店舗メニュー 管理者" autocomplete="username" hidden><div><label for="adP">管理者パスワード</label><div class="two"><input id="adP" name="password" type="password" autocomplete="current-password" aria-describedby="adE"><button class="sbtn pri" id="adB">開く</button></div><button type="button" class="tryp" id="adT" hidden></button></div></form>
 <div id="adO" hidden>
 <div class="srow"><span class="sl" id="adNl">ログインを必要にする<small id="adNs"></small></span><button type="button" class="sw" role="switch" id="adN" aria-checked="false" aria-labelledby="adNl"></button></div>
 <ul class="shops" id="adL"></ul>
@@ -402,7 +403,7 @@ button.tile{transition:transform .16s,box-shadow .16s}
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 10:22</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-25 11:02</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2733,7 +2734,11 @@ const Acc = (() => {
   };
   const KEPT = url ? '設定とログイン' : '設定と使った履歴'; $('stDt').textContent = `保存した${KEPT}`;
   $('stD').onclick = () => ask({ title: 'この端末に保存したものを消しますか？', body: `${KEPT}が消えて、最初の状態に戻ります。${Log.pending() ? 'まだ出力していないファイルも消えます。' : ''}${Log.unsent() ? '共通の履歴にまだ送れていない記録も消えます。' : ''}`, no: 'やめる', yes: '消す', go: () => { for (const s of ['localStorage', 'sessionStorage']) try { for (const k of Object.keys(window[s])) if (/^(nippo|tenpo)/.test(k)) window[s].removeItem(k); } catch {} $('clear').onclick(); for (const s of ['localStorage', 'sessionStorage']) try { for (const k of Object.keys(window[s])) if (/^(nippo|tenpo)/.test(k)) window[s].removeItem(k); } catch {} location.reload(); } });
-  function openSet() { for (const n in PREF) { const v = get('localStorage', PREF[n][0]) || ''; for (const e of radios(n)) e.checked = e.value === (PREF[n][2].includes(v) ? v : ''); } $('stV').textContent = $('ver').textContent.replace(/^版 /, ''); $('stBt').textContent = needLogin() ? 'ログイン' : 'メニュー'; }
+  // 試し用の管理者パスワード：Google側が試し用のままの間だけ届くので、押すと入力欄に入る
+  let tried = '';
+  function trial() { api({ ask: 1 }).then(r => { if (r?.ok && 'need' in r) onNeed(r.need === true); tried = r?.ok && typeof r.trial === 'string' ? r.trial : ''; $('adT').hidden = !tried; $('adT').innerHTML = tried ? `試し用のパスワード <b>${esc(tried)}</b>` : ''; }).catch(() => {}); }
+  $('adT').onclick = () => { $('adP').value = tried; bad(''); $('adB').focus(); };
+  function openSet() { if (url) trial(); for (const n in PREF) { const v = get('localStorage', PREF[n][0]) || ''; for (const e of radios(n)) e.checked = e.value === (PREF[n][2].includes(v) ? v : ''); } $('stV').textContent = $('ver').textContent.replace(/^版 /, ''); $('stBt').textContent = needLogin() ? 'ログイン' : 'メニュー'; }
   $('stAdm').hidden = !url; if (window.claude) { $('stShare').hidden = true; $('stN').hidden = true; } $('stU').textContent = DIR.replace(/^https?:\/\//, '');
   if (!url) $('mnSs').textContent = '明るさ・文字の大きさ・最初に開く画面';
   $('mnS').onclick = $('lgT2').onclick = () => show('set'); $('stB').onclick = () => show('menu');
