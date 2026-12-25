@@ -362,6 +362,23 @@ button.tile{transition:transform .16s,box-shadow .16s}
 a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border:1px solid var(--field);border-radius:11px;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:700;text-decoration:none}a.sbtn[hidden]{display:none}#arU{margin:6px 0 12px}.goh{flex:1 1 auto;margin:0;font-size:18px;line-height:1.5}.gobar p:empty{display:none}@media(max-width:640px){.goh{display:none}}#arL{margin:4px 0 12px;padding-left:1.3em;font-size:14.5px;line-height:1.85;color:var(--ink)}#arT{margin:0 0 6px;font-size:15px;line-height:1.7;color:var(--ink)}#recS{margin:10px 0 0;font-weight:600}.slog li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}.slog .lb{display:flex;gap:8px;margin-left:auto}.slog .recb{min-height:40px}.recb.red{color:var(--coral);border-color:var(--coral)}.lbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.lbs [hidden]{display:none}#sdHt:focus{outline:0}
 @media(max-width:480px){#recSec .pops{padding:16px 14px 24px}#rpB{padding:18px 14px}.rday summary{grid-template-columns:auto 1fr auto 20px;gap:4px 10px;font-size:14.5px}.rcn button{min-width:70px;padding:6px 10px}}@media(max-width:350px){.rday summary{font-size:13.5px;gap:4px 6px}.rdb th,.rdb td{padding:7px 3px}.rdb table{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.rday summary svg{transition:none}}
+
+/* スマホ：照合OKの日を1行にたたむ */
+.detail>summary h3{margin:0}.detail>summary::after{margin-left:8px}.detail:not([open]){padding-top:6px;padding-bottom:6px}.detail[open]>summary{margin:-8px 0 4px}
+.fallr{display:none}
+@media(max-width:640px){
+ .fallr{display:flex;justify-content:flex-end;margin:-4px 0 -6px}.fallr[hidden]{display:none}.fall{padding:0 4px;border:0;background:none;font-size:13.5px;font-weight:700;color:light-dark(#00463c,#a9d47c)}.fall:hover{background:none;text-decoration:underline}
+ tr.fr{position:relative;cursor:pointer}tr.fr.fr.fr{padding-right:34px}tr.fr::after{content:"";position:absolute;right:12px;top:25px;width:8px;height:8px;border:solid light-dark(#00463c,#a9d47c);border-width:0 2.2px 2.2px 0;transform:rotate(225deg)}tr.fr.fold::after{top:50%;margin-top:-7px;transform:rotate(45deg)}
+ .fb,.fb:hover{min-height:44px;margin:-10px 0;padding:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;text-align:left}
+ tr.fr.fold.fold.fold.fold{align-items:center;gap:4px 12px;padding-top:7px;padding-bottom:7px;grid-template-columns:auto minmax(0,1fr)}tr.fr.fold .fb{margin:0}
+ tr.fr.fold.fold td{display:none}tr.fr.fold.fold.fold.fold td:first-child,tr.fr.fold.fold.fold.fold td.vd{display:block;grid-column:auto}tr.fr.fold td:first-child .hint{display:none}tr.fr.fold td.vd{justify-self:end}
+ #out tbody tr.fr.fold{grid-template-columns:auto minmax(0,1fr);padding:7px 34px 7px 12px}#out tr.fr.fold td:first-child,#out tr.fr.fold td.vd{grid-column:auto}#out tbody tr.fr{padding-right:34px}
+ .stack2:not(.labt) tr.fr.fold.fold.fold.fold{grid-template-columns:30px auto minmax(0,1fr)}.stack2:not(.labt) tr.fr.fold.fold.fold td:nth-child(1),.stack2:not(.labt) tr.fr.fold.fold.fold td:nth-child(2){display:flex;grid-column:auto}
+ .stack2 tr.fr.fold.fold.fold.fold td.st{display:block;grid-column:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}tr.fr.fold td.st br,tr.fr.fold td.st .wh{display:none}.stack2:not(.labt) tr.fr.fold.fold.fold.fold td.kb{display:block;grid-column:2/-1;margin-top:-4px}
+}
+/* 指で押す端末：外すボタンを大きく */
+@media(max-width:640px),(pointer:coarse){.rm{width:44px;height:44px;font-size:20px;margin:-2px -4px -2px 0}.rm::after{inset:0}.files li.k-pend{padding-right:56px}.files li.k-pend .rm{top:4px;right:6px;margin:0}}
+#shD>.srow.last{margin-top:14px}
 </style>
 </head>
 <body>
@@ -386,7 +403,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
 <main class="scr" id="vMenu" aria-labelledby="mnT">
 <div class="sband"><div class="swrap"><div class="hm"><svg id="mnI" viewBox="10 12 78 76" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><div><p class="who" id="mnH" hidden>ログイン中</p><h1 id="mnT" tabindex="-1">店舗メニュー</h1></div></div><button type="button" class="gbtn2" id="mnO" hidden>ログアウト</button></div></div>
 <div class="newsb" id="mnA" hidden></div>
-<ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li id="mnRl" hidden><button type="button" class="tile" id="mnR"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#e6f5c8"/><path d="M24 74h50" stroke="#00463c" stroke-width="5" stroke-linecap="round"/><rect x="28" y="48" width="10" height="20" rx="3" fill="#5fb58a"/><rect x="44" y="36" width="10" height="32" rx="3" fill="#0b7a5a"/><rect x="60" y="24" width="10" height="44" rx="3" fill="#ff6f59"/></svg><strong>売上の記録<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>残した売上とレーバーを、月ごとに見る</small></button></li><li><button type="button" class="tile" id="mnS"><span class="ti tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.16 5.35L10.30 2.65L13.70 2.65L13.84 5.35L15.40 6.00L17.41 4.19L19.81 6.59L18.00 8.60L18.65 10.16L21.35 10.30L21.35 13.70L18.65 13.84L18.00 15.40L19.81 17.41L17.41 19.81L15.40 18.00L13.84 18.65L13.70 21.35L10.30 21.35L10.16 18.65L8.60 18.00L6.59 19.81L4.19 17.41L6.00 15.40L5.35 13.84L2.65 13.70L2.65 10.30L5.35 10.16L6.00 8.60L4.19 6.59L6.59 4.19L8.60 6.00z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>設定<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>明るさ・文字の大きさ・最初に開く画面</small></button></li><li><div class="tile yet">次の機能がここに入ります</div></li></ul>
+<ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li id="mnRl" hidden><button type="button" class="tile" id="mnR"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#e6f5c8"/><path d="M24 74h50" stroke="#00463c" stroke-width="5" stroke-linecap="round"/><rect x="28" y="48" width="10" height="20" rx="3" fill="#5fb58a"/><rect x="44" y="36" width="10" height="32" rx="3" fill="#0b7a5a"/><rect x="60" y="24" width="10" height="44" rx="3" fill="#ff6f59"/></svg><strong>売上の記録<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>残した売上とレーバーを、月ごとに見る</small></button></li><li><button type="button" class="tile" id="mnS"><span class="ti tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.16 5.35L10.30 2.65L13.70 2.65L13.84 5.35L15.40 6.00L17.41 4.19L19.81 6.59L18.00 8.60L18.65 10.16L21.35 10.30L21.35 13.70L18.65 13.84L18.00 15.40L19.81 17.41L17.41 19.81L15.40 18.00L13.84 18.65L13.70 21.35L10.30 21.35L10.16 18.65L8.60 18.00L6.59 19.81L4.19 17.41L6.00 15.40L5.35 13.84L2.65 13.70L2.65 10.30L5.35 10.16L6.00 8.60L4.19 6.59L6.59 4.19L8.60 6.00z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>設定<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>明るさ・文字の大きさ・最初に開く画面</small></button></li></ul>
 </main>
 <main class="scr" id="vSet" aria-labelledby="stT" hidden>
 <div class="sband"><div class="swrap"><div class="acbar"><button type="button" class="gbtn2" id="stB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="stBt">メニュー</span></button></div><h1 id="stT" tabindex="-1">設定</h1></div></div>
@@ -416,12 +433,12 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
 <div id="shD" hidden>
 <button type="button" class="sbtn bk" id="sdX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>店舗の一覧</button>
 <h3 id="sdT" tabindex="-1"></h3><dl class="sdl" id="sdI"></dl>
+<div class="srow" id="sdRr"><span class="sl">売上の記録</span><button type="button" class="sbtn" id="sdR">見る</button></div>
 <div class="srow"><span class="sl">店舗名とパスワード</span><button type="button" class="sbtn" id="sdE">変更</button></div>
 <div id="sdV"><div class="srow"><span class="sl" id="sdSl">一時停止<small>この店舗だけ、ログインできなくします</small></span><button type="button" class="sw" role="switch" id="sdS" aria-checked="false" aria-labelledby="sdSl"></button></div>
 <div class="srow"><span class="sl">すべての端末をログアウト</span><button type="button" class="sbtn" id="sdK">ログアウト</button></div></div>
-<div class="srow"><span class="sl">店舗を削除</span><button type="button" class="sbtn red" id="sdD">削除</button></div>
-<div class="srow" id="sdRr"><span class="sl">売上の記録</span><button type="button" class="sbtn" id="sdR">見る</button></div>
 <div id="sdH"><h4 id="sdHt" tabindex="-1">使った履歴</h4><ul class="slog" id="sdL" aria-labelledby="sdHt"></ul><div class="lbs"><button type="button" class="sbtn" id="sdM" hidden></button><button type="button" class="sbtn red" id="sdA" hidden>履歴を全部消す</button></div></div>
+<div class="srow last"><span class="sl">店舗を削除</span><button type="button" class="sbtn red" id="sdD">削除</button></div>
 </div>
 <form class="sform" id="shF" novalidate hidden autocomplete="off"><h3 id="shT" style="margin:0;font-size:16.5px"></h3>
 <div><label for="shS">店舗名</label><input id="shS" type="text" maxlength="40" placeholder="ららぽーと湘南平塚店" autocomplete="off"></div>
@@ -458,7 +475,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 03:05</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 04:34</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -1827,9 +1844,27 @@ function cell(v, ans, kind) {
   return `<td class="big">${yen(v)}${mark}</td>`;
 }
 
+// ===== たたむ・開く =====
+// スマホでは、照合OKの日だけを1行にたたむ。注意のある日はたためず、いつも全部見える
+const SP = matchMedia('(max-width:640px)'); let opened = new Set(), inOpen = {};
+const frow = (sec, d, need) => SP.matches && !need ? ` data-f="${sec}:${esc(d)}"` : '', fcls = (sec, d, need) => SP.matches && !need ? 'fr' + (opened.has(sec + ':' + d) ? '' : ' fold') : '';
+const fday = (sec, d, need) => SP.matches && !need ? `<button type="button" class="fb" aria-expanded="${opened.has(sec + ':' + d)}">${esc(dlabel(d))}</button>` : `<b>${esc(dlabel(d))}</b>`;
+const fall = n => SP.matches && n > 1 ? '<div class="fallr"><button type="button" class="fall">すべて開く</button></div>' : '';
+const fset = (tr, v) => { opened[v ? 'add' : 'delete'](tr.dataset.f); tr.classList.toggle('fold', !v); tr.querySelector('.fb').setAttribute('aria-expanded', v); };
+const frows = b => [...b.closest('.fallr').parentElement.querySelectorAll('tr.fr')].filter(tr => tr.closest('table') === (b.closest('.fallr').nextElementSibling?.querySelector('table')));
+function drawFall() { for (const b of document.querySelectorAll('.fall')) { const l = frows(b); b.parentElement.hidden = !l.length; b.textContent = l.some(tr => tr.classList.contains('fold')) ? 'すべて開く' : 'すべてたたむ'; } }
+document.addEventListener('click', e => {
+  if (!SP.matches) return; const b = e.target.closest('.fall'); if (b) { const l = frows(b), v = l.some(tr => tr.classList.contains('fold')); l.forEach(tr => fset(tr, v)); drawFall(); return; }
+  const tr = e.target.closest('tr.fr'); if (!tr || e.target.closest('input,label,details,a')) return; const v = tr.classList.contains('fold'); fset(tr, v); drawFall();
+  if (tr.dataset.d && state.sel !== tr.dataset.d) { state.sel = tr.dataset.d; render(); }
+});
+SP.addEventListener('change', () => render());
+// 入力値の欄：直すところや確かめるところがある日だけ、はじめから開く。自分で開け閉めしたら、その日の状態が変わるまで覚えておく
+const inNeed = d => { const v = verdict(d); return (!v.ok && !v.pending) || needConfirm(d); };
+const inIs = d => { const n = inNeed(d), u = inOpen[d]; return u && (u.v || u.n === n) ? u.v : n; }, inSet = (d, v) => { inOpen[d] = { v, n: inNeed(d) }; };
 function focusMark() {
   const a = document.activeElement, box = a && a !== document.body && a.closest('#out,#scOut,#detail,#labOut'); if (!box) return () => {};
-  const q = a.id ? '#' + CSS.escape(a.id) : a.classList.contains('rowb') ? `#out tr[data-d="${a.closest('tr').dataset.d}"] .rowb` : a.dataset.pick ? `[data-pick="${a.dataset.pick}"]` : a.dataset.pickl ? `[data-pickl="${a.dataset.pickl}"]` : '';
+  const q = a.id ? '#' + CSS.escape(a.id) : a.classList.contains('fb') ? `tr[data-f="${a.closest('tr').dataset.f}"] .fb` : a.closest('.detail>summary') ? '#detail .detail>summary' : a.classList.contains('rowb') ? `#out tr[data-d="${a.closest('tr').dataset.d}"] .rowb` : a.dataset.pick ? `[data-pick="${a.dataset.pick}"]` : a.dataset.pickl ? `[data-pickl="${a.dataset.pickl}"]` : '';
   return () => { if (q && !a.isConnected) document.querySelector(q)?.focus({ preventScroll: true }); };
 }
 function render() { const back = focusMark(); renderAll(); back(); announce(); }
@@ -1853,14 +1888,15 @@ function renderAll() {
     }).join('');
     const v = verdict(d);
     const vd = v.ok ? '<span class="vok">✓ 照合OK <br>Python検算一致</span>' : v.pending ? '<span class="hint" style="margin:0">' + esc(v.why[0]) + '</span>' : '<span class="vng">要確認</span><br>' + esc(v.why[0]);
-    return `<tr data-d="${esc(d)}" class="${state.sel === d ? 'sel' : ''}"><td><button type="button" class="rowb" aria-pressed="${state.sel === d}" aria-label="${esc(dlabel(d))} の入力値を見る"><b>${esc(dlabel(d))}</b></button><br><span class="hint" style="margin:0">${esc(store)}</span></td>${tds('s')}${tds('c')}<td class="vd">${vd}</td></tr>`;
+    const need = !(v.ok || v.pending) || /class="ng"/.test(tds('s') + tds('c')), on = state.sel === d && inIs(d);
+    return `<tr data-d="${esc(d)}"${frow('r', d, need)} class="${on ? 'sel ' : ''}${fcls('r', d, need)}"><td>${SP.matches && !need ? fday('r', d) : `<button type="button" class="rowb" aria-pressed="${on}" aria-label="${esc(dlabel(d))} の入力値を見る"><b>${esc(dlabel(d))}</b></button>`}<br><span class="hint" style="margin:0">${esc(store)}</span></td>${tds('s')}${tds('c')}<td class="vd">${vd}</td></tr>`;
   }).join('');
-  $('out').innerHTML = `<div class="scroll"><table><thead><tr><td></td><th class="grp" scope="colgroup" colspan="${ks.length}"><span>税抜売上（円）</span></th><th class="grp" scope="colgroup" colspan="${ks.length}"><span>客数</span></th><td></td></tr>
+  $('out').innerHTML = `${fall(ds.length)}<div class="scroll"><table><thead><tr><td></td><th class="grp" scope="colgroup" colspan="${ks.length}"><span>税抜売上（円）</span></th><th class="grp" scope="colgroup" colspan="${ks.length}"><span>客数</span></th><td></td></tr>
     <tr><th scope="col">日付</th>${ks.map(k => `<th scope="col">${SL[k]}</th>`).join('')}${ks.map(k => `<th scope="col">${SL[k]}</th>`).join('')}<th scope="col" class="l">確認</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   for (const tr of $('out').querySelectorAll('tbody tr')) [...tr.cells].forEach((c, i) => { if (i && i <= ks.length * 2) c.dataset.l = `${SL[ks[(i - 1) % ks.length]]} ${i <= ks.length ? '売上' : '客数'}`; });
   renderDetail();
   renderSC();
-  updSteps();
+  updSteps(); drawFall();
   setTimeout(runPy, 0);
 }
 
@@ -1878,21 +1914,22 @@ function renderDetail() {
   if (s?.fromImage || r?.fromImage) warns.push('画像から読み取った数字があります。下の値が帳票と合っているか確認してください。');
   warns.push(...['sales', 'report'].map(k => dupBad(k, d)).filter(Boolean), ...specialNotes(d));
   const chs = Core.CH.map(c => `<div class="chr" role="group" aria-label="${esc(c.label)}"><span>${esc(c.label)}</span>${inp(`s-${c.k}-amt`, '税込金額', s?.ch?.[c.k]?.amt ?? 0, c.label)}${inp(`s-${c.k}-n`, '件数', s?.ch?.[c.k]?.n ?? 0, c.label)}</div>`).join('');
-  $('detail').innerHTML = `<div class="detail"><h3>${esc(dlabel(d))} の入力値</h3>
+  $('detail').innerHTML = `<details class="detail"${inIs(d) ? ' open' : ''}><summary><h3>${esc(dlabel(d))} の入力値</h3></summary>
     ${warns.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
     ${ckList(d)}
     ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" ${state.confirm[d] ? 'checked' : ''}> ${(state.sales[d]?.dateFrom === 'manual' || state.reports[d]?.dateFrom === 'manual') ? `スクリーンショットの営業日が ${esc(dlabel(d))} で正しいこと、` : ''}${specialNotes(d).length ? '上の注意の内容と、' : ''}下の数字が帳票と合っていることを確認した</label>` : ''}
     <div class="ins"><fieldset><legend>営業日報</legend><div class="g3">${inp('r-net', '純売上', r?.net)}${inp('r-budget', '予算（計画）', r?.budget)}${inp('r-cust', '客数（実績）', r?.customers)}</div></fieldset>
-    <fieldset><legend>売上明細の「売掛」</legend><div class="chs">${chs}</div></fieldset></div></div>`;
+    <fieldset><legend>売上明細の「売掛」</legend><div class="chs">${chs}</div></fieldset></div></details>`;
+  const dt = $('detail').firstElementChild; dt.firstElementChild.onclick = () => { const v = !dt.open, tr = $('out').querySelector(`tr[data-d="${d}"]`); inSet(d, v); tr?.classList.toggle('sel', v); tr?.querySelector('.rowb')?.setAttribute('aria-pressed', v); };
   const cd = $('detail').querySelector('.ckd'); if (cd) cd.querySelector('summary').onclick = () => { ckOpen = !cd.open; };
   $('detail').querySelectorAll('.ins input').forEach(el => el.addEventListener('input', onEdit));
-  const cf = $('conf'); if (cf) cf.onchange = () => { state.confirm[d] = cf.checked; render(); };
+  const cf = $('conf'); if (cf) cf.onchange = () => { inSet(d, true); state.confirm[d] = cf.checked; render(); };
 }
 function onEdit(e) {
   const d = state.sel, id = e.target.id, raw = e.target.value.trim();
   let v;
   try { v = raw === '' ? null : Core.yenInt(raw); if (v != null && v < 0) throw 0; e.target.classList.remove('bad'); } catch { e.target.classList.add('bad'); return; }
-  state.confirm[d] = false;
+  state.confirm[d] = false; inSet(d, true);
   if (id.startsWith('r-')) {
     const r = state.reports[d] ||= { kind: 'report', date: d, net: null, customers: null, budget: null };
     r[{ 'r-net': 'net', 'r-cust': 'customers', 'r-budget': 'budget' }[id]] = v; r.edited = true;
@@ -2135,12 +2172,13 @@ function renderLab() {
     const fl = L.filled.length ? `<br><span class="ow">休憩を1時間として計算：${esc(L.filled.join('、'))}</span>` : '';
     const ck = `<details><summary>照合チェック ${L.checks.filter(c => c.ok).length}/${L.checks.length}</summary><ul>${L.checks.map(c => `<li class="${c.ok ? '' : 'ng'}">${c.ok ? '✓' : '✗'} ${esc(c.name)}（${esc(c.detail)}）</li>`).join('')}${L.notes.map(n => `<li>${esc(n)}</li>`).join('')}${L.staffReal.length ? `<li>社員の実際の労働時間（8時間で数えています）：${esc(L.staffReal.join('、'))}</li>` : ''}</ul></details>`;
     const hmj = t => { const [h, m] = String(t).split('.'); return `${+h}時間${m ? +m + '分' : ''}`; };
-    return `<tr><td><b>${esc(dlabel(d))}</b><br><span class="hint">${esc(L.store)}</span></td><td class="num">${L.staffN}<small>人</small></td><td class="num">${L.staffH}<span class="hmj">${L.staffH}時間</span></td><td class="num">${L.crewN}<small>人</small></td><td class="num">${esc(L.crewH)}<span class="hmj">${hmj(L.crewH)}</span></td><td class="vd">${st}${fl}</td><td class="ckc">${ck}</td></tr>`;
+    const need = !(v.ok || v.pending) || !!L.filled.length;
+    return `<tr${frow('l', d, need)} class="${fcls('l', d, need)}"><td>${fday('l', d, need)}<br><span class="hint">${esc(L.store)}</span></td><td class="num">${L.staffN}<small>人</small></td><td class="num">${L.staffH}<span class="hmj">${L.staffH}時間</span></td><td class="num">${L.crewN}<small>人</small></td><td class="num">${esc(L.crewH)}<span class="hmj">${hmj(L.crewH)}</span></td><td class="vd">${st}${fl}</td><td class="ckc">${ck}</td></tr>`;
   });
   const howOpen = $('labOut').querySelector('.how')?.open;
   $('labOut').innerHTML = `<h3 class="labh">レーバー（勤怠）</h3>
   <details class="how"${howOpen ? ' open' : ''}><summary>数え方を見る</summary><p>その店で働いた人を数えます。他店からヘルプに来た人は数え、他店へヘルプに行った人と、打刻がなく休暇になっている人は数えません。社員は1人8時間（8時間を超えても8時間）、クルーは実際の労働合計です。時間は Touch On Time と同じ「時間.分」の表示です（39.57 = 39時間57分）。新店トレーニングと有給休暇は、空欄のときだけ0を入れます（休暇の人がいた日の有給休暇は、空欄のままにします）。</p></details>
-  <div class="scroll"><table class="labt stack2"><thead><tr><th scope="col">日付</th><th scope="col">社員 人数</th><th scope="col">社員 時間</th><th scope="col">クルー 人数</th><th scope="col">クルー 時間</th><th scope="col" class="l">確認</th><th scope="col" class="l">くわしく</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  ${fall(ds.length)}<div class="scroll"><table class="labt stack2"><thead><tr><th scope="col">日付</th><th scope="col">社員 人数</th><th scope="col">社員 時間</th><th scope="col">クルー 人数</th><th scope="col">クルー 時間</th><th scope="col" class="l">確認</th><th scope="col" class="l">くわしく</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   { const t = $('labOut').querySelector('table'); const hs = [...t.rows[0].cells].map(c => c.textContent); for (const tr of t.tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || ''); }
 }
 // Pythonでの検算だけの結果（確認チェックとは別）
@@ -2390,7 +2428,7 @@ async function renderSC() {
     else if (p.salesFormula.length) { st = `<span class="na">売上・客数の欄に数式があるので書き込みません（${esc(p.salesFormula.join('・'))}）</span>`; can = false; }
     else if (p.missing.some(m => res[m.kind][m.k])) { st = `<span class="na">スコアカードに列がないのに値があります：${esc(p.missing.filter(m => res[m.kind][m.k]).map(m => m.label).join('、'))}</span>`; can = false; }
     else {
-      const where = `${esc(p.sheet.name)} の ${p.row}行目`;
+      const where = `<span class="wh">${esc(p.sheet.name)} の ${p.row}行目</span>`;
       const scStore = p.store || sc0.storeHint || '';
       // すでに入っている値と比べる（空欄は記入、違う値は勝手に上書きしない）
       const conf = [], blank = [];
@@ -2414,7 +2452,8 @@ async function renderSC() {
       : p.budget == null ? `${yen(r.budget)}<span class="ok">空欄に記入</span>`
       : p.budget === r.budget ? `${yen(p.budget)}<span class="ok">入力済み</span>`
       : `${esc(oldTxt(p.budget))}<span class="ng">入力済み（日報は${yen(r.budget)}）</span>`;
-    rows.push(`<tr><td><label class="ckl"><input type="checkbox" data-pick="${esc(d)}" ${state.pick[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}を書き込む"></label></td><td><b>${esc(dlabel(d))}</b></td><td class="st">${st}</td><td>${bud}</td><td>${yen(res.s.tento)}</td><td>${yen(res.s.uber)}</td><td>${yen(res.s.mobile)}</td><td>${yen(res.c.tento)}</td><td>${yen(res.c.uber)}</td><td>${yen(res.c.mobile)}</td></tr>`);
+    const need = /class="ow"/.test(st) || (!can && !vv.pending);
+    rows.push(`<tr${frow('w', d, need)} class="${fcls('w', d, need)}"><td><label class="ckl"><input type="checkbox" data-pick="${esc(d)}" ${state.pick[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}を書き込む"></label></td><td>${fday('w', d, need)}</td><td class="st">${st}</td><td${/class="ng"/.test(bud) ? ' class="kb"' : ''}>${bud}</td><td>${yen(res.s.tento)}</td><td>${yen(res.s.uber)}</td><td>${yen(res.s.mobile)}</td><td>${yen(res.c.tento)}</td><td>${yen(res.c.uber)}</td><td>${yen(res.c.mobile)}</td></tr>`);
   }
   // レーバー（計画・実績に同じ値）
   for (const d of dl) {
@@ -2428,7 +2467,7 @@ async function renderSC() {
     else if (p.labFormula.length) { st = `<span class="na">レーバーの欄に数式があるので書き込みません（${esc(p.labFormula.join('・'))}）</span>`; can = false; }
     else {
       const zb = p.zeroBlank.filter(z => z.k === '新店トレーニング' || !L.leave.length), zk = [...new Set(zb.map(z => z.k))].join('・');
-      const where = `${esc(p.sheet.name)} の ${p.row}行目（計画 ${p.lab.plan.sn}〜${p.lab.plan.ch}列・実績 ${p.lab.act.sn}〜${p.lab.act.ch}列）`;
+      const where = `<span class="wh">${esc(p.sheet.name)} の ${p.row}行目（計画 ${p.lab.plan.sn}〜${p.lab.plan.ch}列・実績 ${p.lab.act.sn}〜${p.lab.act.ch}列）</span>`;
       const scStore = p.store || sc0.storeHint || '';
       const NM = { sn: '社員人数', sh: '社員時間', cn: 'クルー人数', ch: 'クルー時間' };
       const olds = ['plan', 'act'].flatMap(g => Object.keys(NM).map(k => [g, k, p.labOld[g][k]]));
@@ -2444,15 +2483,16 @@ async function renderSC() {
     if (can && L.leave.length) { st = `<span class="ow">休暇の人を数えていません：${esc(L.leave.join('、'))}。合っていればチェックしてください。有給休暇の欄は空欄のままにするので、必要なら手で入れてください</span><br>` + st; def = false; }
     if (can && L.filled.length) st = `<span class="ow">休憩を1時間として計算：${esc(L.filled.join('、'))}</span><br>` + st;
     setPick('pickL', d, can, def, [L.store, nw, sc0.name, st]);
-    lrows.push(`<tr><td><label class="ckl"><input type="checkbox" data-pickl="${esc(d)}" ${state.pickL[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}のレーバーを書き込む"></label></td><td><b>${esc(dlabel(d))}</b></td><td class="st">${st}</td><td>${nw.sn}人</td><td>${nw.sh}</td><td>${nw.cn}人</td><td>${esc(L.crewH)}</td></tr>`);
+    const need = /class="ow"/.test(st) || (!can && !v.pending);
+    lrows.push(`<tr${frow('x', d, need)} class="${fcls('x', d, need)}"><td><label class="ckl"><input type="checkbox" data-pickl="${esc(d)}" ${state.pickL[d] ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="${esc(dlabel(d))}のレーバーを書き込む"></label></td><td>${fday('x', d, need)}</td><td class="st">${st}</td><td>${nw.sn}人</td><td>${nw.sh}</td><td>${nw.cn}人</td><td>${esc(L.crewH)}</td></tr>`);
   }
   if (seq !== scSeq) return;
   { const L = sc0.layout, cl = colName;
     const rng = a => a && a.length ? `${cl(a[0][1])}〜${cl(a[a.length - 1][1])}列（${a.map(([k]) => SL[k]).join('・')}）` : '';
     $('scHint').innerHTML = `書き込み先：<b>${esc(sc0.name)}</b>`; }
   const back = focusMark();
-  $('scOut').innerHTML = (rows.length ? `<h3 class="labh">売上・客数</h3><div class="scroll"><table class="stack2"><thead><tr><th scope="col"><span class="vh">書き込む</span></th><th scope="col">日付</th><th scope="col" style="text-align:left">書き込み先</th><th scope="col">予算</th><th scope="col">店頭</th><th scope="col">Uber</th><th scope="col">mobile</th><th scope="col">店頭客数</th><th scope="col">Uber客数</th><th scope="col">mobile客数</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '')
-    + (lrows.length ? `<h3 class="labh">レーバー（計画・実績に同じ値）</h3><div class="scroll"><table class="stack2 labsc"><thead><tr><th scope="col"><span class="vh">書き込む</span></th><th scope="col">日付</th><th scope="col" style="text-align:left">書き込み先</th><th scope="col">社員 人数</th><th scope="col">社員 時間</th><th scope="col">クルー 人数</th><th scope="col">クルー 時間</th></tr></thead><tbody>${lrows.join('')}</tbody></table></div>` : '');
+  $('scOut').innerHTML = (rows.length ? `<h3 class="labh">売上・客数</h3>${fall(rows.length)}<div class="scroll"><table class="stack2"><thead><tr><th scope="col"><span class="vh">書き込む</span></th><th scope="col">日付</th><th scope="col" style="text-align:left">書き込み先</th><th scope="col">予算</th><th scope="col">店頭</th><th scope="col">Uber</th><th scope="col">mobile</th><th scope="col">店頭客数</th><th scope="col">Uber客数</th><th scope="col">mobile客数</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '')
+    + (lrows.length ? `<h3 class="labh">レーバー（計画・実績に同じ値）</h3>${fall(lrows.length)}<div class="scroll"><table class="stack2 labsc"><thead><tr><th scope="col"><span class="vh">書き込む</span></th><th scope="col">日付</th><th scope="col" style="text-align:left">書き込み先</th><th scope="col">社員 人数</th><th scope="col">社員 時間</th><th scope="col">クルー 人数</th><th scope="col">クルー 時間</th></tr></thead><tbody>${lrows.join('')}</tbody></table></div>` : ''); drawFall();
   for (const t of $('scOut').querySelectorAll('table')) { const hs = [...t.rows[0].cells].map(c => c.textContent); for (const tr of t.tBodies[0].rows) [...tr.cells].forEach((c, i) => c.dataset.l = hs[i] || ''); }
   back();
   $('scOut').querySelectorAll('[data-pick]').forEach(el => el.onchange = () => { userPick('pick', el.dataset.pick, el.checked); updGo(); });
@@ -2535,7 +2575,7 @@ $('mAdd').onclick = () => {
   const d = $('mDate').value; if (!d) { toast('日付を選んでください'); return; }
   state.sales[d] ||= { kind: 'sales', date: d, store: '', ch: Object.fromEntries(Core.CH.map(c => [c.k, { n: 0, amt: 0 }])), manual: true };
   state.reports[d] ||= { kind: 'report', date: d, store: '', net: null, customers: null, budget: null, manual: true };
-  state.sel = d; render(); $('r-net')?.focus();
+  state.sel = d; inSet(d, true); render(); $('r-net')?.focus();
 };
 
 $('file').onchange = e => { handleAll(e.target.files); e.target.value = ''; };
@@ -2548,9 +2588,9 @@ document.addEventListener('paste', e => {
   const imgs = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'));
   if (imgs.length) handleAll(imgs);
 });
-$('out').addEventListener('click', e => { const tr = e.target.closest('tr[data-d]'); if (tr) { state.sel = tr.dataset.d; render(); $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
+$('out').addEventListener('click', e => { const tr = e.target.closest('tr[data-d]'); if (tr && !tr.classList.contains('fr')) { const d = tr.dataset.d, v = !(state.sel === d && inIs(d)); state.sel = d; inSet(d, v || inNeed(d)); render(); if (!v) return; $('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
 $('cpS').onclick = () => copy('s'); $('cpC').onclick = () => copy('c');
-$('clear').onclick = () => { Log.end(); epoch++; chain = Promise.resolve(); prog.n = prog.of = 0; drawProg(); pySig = pyLSig = ''; /* 同じファイルを入れ直しても検算し直す */ setTimeout(updCopyLabels, 0); Object.assign(state, { files: [], sales: {}, reports: {}, labor: {}, answers: {}, sel: null, scorecard: null, cards: null, pick: {}, pickL: {}, pickSig: {}, pickUser: {}, confirm: {}, py: {}, pyL: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
+$('clear').onclick = () => { Log.end(); epoch++; chain = Promise.resolve(); prog.n = prog.of = 0; drawProg(); pySig = pyLSig = ''; /* 同じファイルを入れ直しても検算し直す */ setTimeout(updCopyLabels, 0); opened.clear(); inOpen = {}; Object.assign(state, { files: [], sales: {}, reports: {}, labor: {}, answers: {}, sel: null, scorecard: null, cards: null, pick: {}, pickL: {}, pickSig: {}, pickUser: {}, confirm: {}, py: {}, pyL: {} }); $('scLog').innerHTML = ''; renderFiles(); render(); };
 // 戻る操作：重ねて出した窓があればそれだけ閉じる。まだ出力していないファイルがあれば、離れる前に確認する。
 // 必要になったときだけ履歴に1つ足しておき、戻られたらここで受け止める（Claude上のアプリでは、外側の画面に影響するので使わない）
 let scr = 'menu'; // いま出している画面：login・menu・app
@@ -2815,7 +2855,7 @@ const Acc = (() => {
   function draw() {
     const r = Log.latest(); $('mnRl').hidden = !(me && Log.recOn());
     $('mnT').textContent = me ? me.store : SITE; $('mnH').hidden = $('mnO').hidden = !me; $('mnI').style.display = me ? 'none' : ''; $('acS').textContent = me ? me.store : '';
-    const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && '売上 ' + esc(md(r.os)), r.ol && 'レーバー ' + esc(md(r.ol))].filter(Boolean).join('・')}` : 'まだ出力した記録はありません';
+    const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && r.os === r.ol ? '売上・レーバー ' + esc(md(r.os)) : r.os && '売上 ' + esc(md(r.os)), r.os !== r.ol && r.ol && 'レーバー ' + esc(md(r.ol))].filter(Boolean).map(t => `<span class="ib">${t}</span>`).join('')}` : 'まだ出力した記録はありません';
     if ($('mnL').innerHTML !== h) $('mnL').innerHTML = h; $('mnW').hidden = !Log.pending();
   }
   function enter(a, first) {
