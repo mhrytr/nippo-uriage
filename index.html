@@ -452,7 +452,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 01:13</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 02:07</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2570,7 +2570,7 @@ $('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
 const LogHook = { draw() {}, token() {}, need() {}, news() {} };
 const Log = (() => {
-  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
+  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], noted = [], recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名を送る。店舗でログインしているときは、出力した売上とレーバーの数字も送る（ファイルや名前は送らない）
   const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -2593,7 +2593,7 @@ const Log = (() => {
       if (!res?.ok || !Array.isArray(res.list)) throw new Error('共通の履歴：' + (res?.code || '返事の形が違います'));
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       // 残さない設定なら控えは捨てる。書けなかったとき（kept:false）は、次につながったときにもう一度送る
-      if (sent.length) recSay(res.data !== true ? '売上の記録は、まだ使えません。管理者メニューの「売上の記録」で確かめられます' : res.kept === false ? 'スプレッドシートに書けませんでした。あとで自動でやり直します' : res.other ? 'ログインしている店舗と違うスコアカードなので、売上の記録には残していません' : `売上の記録に残しました（${new Set(sent.filter(x => x.r === sent[sent.length - 1].r).map(x => x.d)).size}日分）`);
+      if (sent.length) recSay(res.data !== true ? '売上の記録は、まだ使えません。管理者メニューの「売上の記録」で確かめられます' : res.kept === false ? 'スプレッドシートに書けませんでした。あとで自動でやり直します' : res.other ? 'ログインしている店舗と違うスコアカードなので、売上の記録には残していません' : `売上の記録に残しました（${savedDays(sent)}日分）`);
       recOn = !!tok && res.data === true; if (box.length && (!recOn || (res.kept !== false && sent.length))) { box = recOn ? box.filter(x => !sent.includes(x)) : []; keep(QKEY, box); }
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
     } catch (e) { if (g !== gen) { clearTimeout(to); return; } console.warn(e); net = 'ng'; if (sent.length) recSay('売上の記録は、まだ送れていません。つながったときに自動で送ります'); }
@@ -2651,6 +2651,8 @@ const Log = (() => {
     } catch (e) { console.error(e); }
   }
   // 出力した数字の控え。書き込んで読み直した値と同じもの（E は、書き込みに使った1日ごとの値）
+  // いま出力した日のうち、送り終えた日数。40日ずつに分けて送るので、残りを引いて数える
+  const savedDays = sent => { const r = sent[sent.length - 1].r, left = new Set(box.filter(x => x.r === r && !sent.includes(x)).map(x => x.d)); return noted.length ? noted.filter(d => !left.has(d)).length : new Set(sent.filter(x => x.r === r).map(x => x.d)).size; };
   function note(ds, dl, store, E) {
     try {
       if (!SHARE || !tok || !cur?.oat || !E) return;
@@ -2662,7 +2664,7 @@ const Log = (() => {
         if (!x.s && !x.l) continue;
         const i = box.findIndex(y => y.r === x.r && y.d === d); if (i >= 0) box[i] = { ...box[i], ...x }; else box.push(x);
       }
-      keep(QKEY, box); recS = box.length ? '売上の記録に送っています…' : ''; later(0);
+      noted = [...new Set([...ds, ...dl])].filter(d => box.some(y => y.r === cur.id && y.d === d)); keep(QKEY, box); recS = box.length ? '売上の記録に送っています…' : ''; later(0);
     } catch (e) { console.error(e); }
   }
   // 出力の結果の下に、記録に残ったかどうかを出す
@@ -2722,7 +2724,7 @@ const Log = (() => {
     return hit && { s: [...miss.s].sort(), l: [...miss.l].sort(), when: when(at(hit)), file: last.file };
   }
   const latest = () => { const r = view().filter(r => r.os || r.ol).sort((a, b) => (b.oat || b.at) - (a.oat || a.at))[0]; return r && { ...r, when: when(r.oat || r.at) }; };
-  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; recS = ''; recOn = false; gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
+  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; noted = []; recS = ''; recOn = false; gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
   // 店に入る。同じ店に入り直したときは、途中の作業を残す
   const use = (id, t, store) => {
     if (KEY !== 'nippoLog:' + id) {
