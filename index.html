@@ -363,6 +363,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
 @media(max-width:480px){#recSec .pops{padding:16px 14px 24px}#rpB{padding:18px 14px}.rday summary{grid-template-columns:auto 1fr auto 20px;gap:4px 10px;font-size:14.5px}.rcn button{min-width:70px;padding:6px 10px}}@media(max-width:350px){.rday summary{font-size:13.5px;gap:4px 6px}.rdb th,.rdb td{padding:7px 3px}.rdb table{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.rday summary svg{transition:none}}
 
+.rcw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:8px 8px 8px 14px;border-radius:10px;background:#fff4d6;color:#5c4200;font-size:14px;line-height:1.6}.rcw button{flex:none;min-height:44px}
 /* スマホ：照合OKの日を1行にたたむ */
 .detail>summary h3{margin:0}.detail>summary::after{margin-left:8px}.detail:not([open]){padding-top:6px;padding-bottom:6px}.detail[open]>summary{margin:-8px 0 4px}
 .fallr{display:none}
@@ -475,7 +476,7 @@ a.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;b
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 05:03</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 11:54</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2616,7 +2617,7 @@ $('scGo').onclick = goOut;
 // ===== 使った履歴（このブラウザの中だけに残す。ここで何が起きても、計算と書き込みには影響させない） =====
 const LogHook = { draw() {}, token() {}, need() {}, news() {} };
 const Log = (() => {
-  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], noted = [], mine = '', recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
+  let KEY = 'nippoLog', SKEY = 'nippoShare', DKEY = 'nippoShareDel', QKEY = 'nippoData', box = [], noted = [], mine = '', kept = new Map(), recOn = false, recS = '', tok = '', hold = false, gen = 0; const MAX = 300; let cur = null, last = '', more = false, mem = [], ok = true;
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名を送る。店舗でログインしているときは、出力した売上とレーバーの数字も送る（ファイルや名前は送らない）
   const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -2640,7 +2641,7 @@ const Log = (() => {
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       // 残さない設定なら控えは捨てる。書けなかったとき（kept:false）は、次につながったときにもう一度送る
       if (sent.length) recSay(res.data !== true ? '売上の記録は、まだ使えません。管理者メニューの「売上の記録」で確かめられます' : res.kept === false ? 'スプレッドシートに書けませんでした。あとで自動でやり直します' : res.other ? 'ログインしている店舗と違うスコアカードなので、売上の記録には残していません' : `売上の記録に残しました（${savedDays(sent)}日分）`);
-      recOn = !!tok && res.data === true; if (box.length && (!recOn || (res.kept !== false && sent.length))) { box = recOn ? box.filter(x => !sent.includes(x)) : []; keep(QKEY, box); }
+      recOn = !!tok && res.data === true; if (tok) keep(KEY.replace('nippoLog', 'nippoRec'), recOn ? 1 : 2); if (sent.length) kept = new Map(); if (box.length && (!recOn || (res.kept !== false && sent.length))) { box = recOn ? box.filter(x => !sent.includes(x)) : []; keep(QKEY, box); }
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
     } catch (e) { if (g !== gen) { clearTimeout(to); return; } console.warn(e); net = 'ng'; if (sent.length) recSay('売上の記録は、まだ送れていません。つながったときに自動で送ります'); }
     clearTimeout(to); busy = false; draw(); if (state.scorecard) renderScInfo(); // ほかの人の出力が届いたら、古いかどうかも見直す
@@ -2717,7 +2718,9 @@ const Log = (() => {
   // 出力の結果の下に、記録に残ったかどうかを出す
   function recSay(t) { recS = t; const h = $('scLog').querySelector('.log'); if (!h || !t) return; let p = $('recS'); if (!p) { p = document.createElement('p'); p.id = 'recS'; p.setAttribute('role', 'status'); h.append(p); } p.textContent = t; }
   // 自分の店の記録を読む
-  async function days(sel) { const r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })).json(); return r?.ok ? r : { ng: r?.code || 'net' }; }
+  async function days(sel) { const m = kept, r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })).json(), v = r?.ok ? r : { ng: r?.code || 'net' }; if (v.days && !sel.rec) { m.set(JSON.stringify(sel), v); if (v.ym) m.set(JSON.stringify({ ym: v.ym }), v); } return v; }
+  days.peek = sel => kept.get(JSON.stringify(sel)) || null;
+  days.warm = sel => { const m = kept, k = JSON.stringify(sel); if (!recOn || !tok || hold || m.has(k) || m.wait?.has(k)) return; (m.wait ||= new Set()).add(k); days(sel).catch(() => {}).finally(() => m.wait.delete(k)); };
   const WDJ = '日月火水木金土', two = n => String(n).padStart(2, '0');
   const when = t => { const d = new Date(t); return `${d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '/' : ''}${d.getMonth() + 1}/${d.getDate()}（${WDJ[d.getDay()]}）${d.getHours()}:${two(d.getMinutes())}`; };
   const short = t => esc(String(t || '').replace(new RegExp('^' + new Date().getFullYear() + '/'), ''));
@@ -2771,7 +2774,7 @@ const Log = (() => {
     return hit && { s: [...miss.s].sort(), l: [...miss.l].sort(), when: when(at(hit)), file: last.file };
   }
   const latest = () => { const r = view().filter(r => r.os || r.ol).sort((a, b) => (b.oat || b.at) - (a.oat || a.at))[0]; return r && { ...r, when: when(r.oat || r.at) }; };
-  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; noted = []; recS = ''; recOn = false; gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
+  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; noted = []; recS = ''; recOn = !!SHARE && !!id && id !== '-' && load('nippoRec' + x, 1) !== 2; kept = new Map(); gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
   // 店に入る。同じ店に入り直したときは、途中の作業を残す
   const use = (id, t, store) => {
     if (KEY !== 'nippoLog:' + id) {
@@ -2796,18 +2799,25 @@ const Rec = (() => {
   // 同じ日を何度か出力したときは、売上とレーバーのそれぞれで、いちばん新しいもの
   const merge = l => { const m = new Map(); for (const x of [...l].sort((a, b) => a.t - b.t)) { const o = m.get(x.d) || { d: x.d, t: x.t }; if (x.s) Object.assign(o, { s: x.s, c: x.c, b: x.b, net: x.net, cus: x.cus }); if (x.l) o.l = x.l; o.t = x.t; m.set(x.d, o); } return [...m.values()].sort((a, b) => a.d - b.d); };
   const hm = v => { const [h, m] = Number(v).toFixed(2).split('.'); return `${v.toFixed(2)}（${+h}時間${+m ? +m + '分' : ''}）`; };
-  const one = (x, open) => `<details class="rday"${open ? ' open' : ''}><summary><b>${day(x.d)}</b><span>${x.s ? yen(x.net) : 'レーバーだけ'}</span><span>${x.s ? x.cus.toLocaleString('ja-JP') + '人' : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rdb">${x.s ? `<table><thead><tr><th scope="col">内訳</th><th scope="col">売上（税抜）</th><th scope="col">客数</th></tr></thead><tbody>${NAMES.map((n, i) => `<tr><th scope="row">${esc(n)}</th><td>${yen(x.s[i])}</td><td>${x.c[i].toLocaleString('ja-JP')}人</td></tr>`).join('')}<tr class="sum"><th scope="row">合計</th><td>${yen(x.net)}</td><td>${x.cus.toLocaleString('ja-JP')}人</td></tr></tbody></table>${x.b == null ? '' : `<p>予算　${yen(x.b)}</p>`}` : ''}${x.l ? `<p>社員　${x.l[0]}人・${x.l[1]}時間<br>クルー　${x.l[2]}人・${hm(x.l[3])}</p>` : ''}<small>${esc(Log.when(x.t))} に出力</small></div></details>`;
+  const one = (x, open) => `<details class="rday" data-d="${x.d}"${open ? ' open' : ''}><summary><b>${day(x.d)}</b><span>${x.s ? yen(x.net) : 'レーバーだけ'}</span><span>${x.s ? x.cus.toLocaleString('ja-JP') + '人' : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rdb">${x.s ? `<table><thead><tr><th scope="col">内訳</th><th scope="col">売上（税抜）</th><th scope="col">客数</th></tr></thead><tbody>${NAMES.map((n, i) => `<tr><th scope="row">${esc(n)}</th><td>${yen(x.s[i])}</td><td>${x.c[i].toLocaleString('ja-JP')}人</td></tr>`).join('')}<tr class="sum"><th scope="row">合計</th><td>${yen(x.net)}</td><td>${x.cus.toLocaleString('ja-JP')}人</td></tr></tbody></table>${x.b == null ? '' : `<p>予算　${yen(x.b)}</p>`}` : ''}${x.l ? `<p>社員　${x.l[0]}人・${x.l[1]}時間<br>クルー　${x.l[2]}人・${hm(x.l[3])}</p>` : ''}<small>${esc(Log.when(x.t))} に出力</small></div></details>`;
   async function show(sel) {
-    const my = ++seq, rec = !!sel.rec, box = $(rec ? 'rcB' : 'rpB'); box.innerHTML = '<p class="rce">読み込み中…</p>'; let r = null;
+    const my = ++seq, rec = !!sel.rec, box = $(rec ? 'rcB' : 'rpB'), old = get.peek?.(sel); let r = null; if (old) fill(box, old, rec); else box.innerHTML = '<p class="rce">読み込み中…</p>';
     try { r = await get(sel); } catch (e) { console.warn(e); }
     if (my !== seq || $(rec ? 'recSec' : 'vRec').hidden) return;
-    if (!r?.days) { box.innerHTML = `<p class="rce">${WHY[r?.ng] || 'つながりません。電波のよいところで、もう一度押してください'}<button type="button">もう一度</button></p>`; box.querySelector('button').onclick = () => show(sel); return; }
+    if (!r?.days) {
+      if (old && !['token', 'nodata', 'gone'].includes(r?.ng)) { box.insertAdjacentHTML('afterbegin', `<p class="rcw" role="status"><span>${WHY[r?.ng] || '最新の内容を読めませんでした'}<br>前に読んだ内容を出しています</span><button type="button">もう一度</button></p>`); box.querySelector('.rcw button').onclick = () => show(sel); return; }
+      box.innerHTML = `<p class="rce">${WHY[r?.ng] || 'つながりません。電波のよいところで、もう一度押してください'}<button type="button">もう一度</button></p>`; box.querySelector('button').onclick = () => show(sel); return;
+    }
+    const key = v => JSON.stringify([v.days, v.months, v.ym]); if (!old || key(old) !== key(r)) fill(box, r, rec, old && old.ym === r.ym ? [...box.querySelectorAll('.rday[open]')].map(e => e.dataset.d) : null);
+  }
+  // open：読み直したときに、開いていた日をそのまま開いておく
+  function fill(box, r, rec, open) {
     const L = merge(r.days), S = L.filter(x => x.s), M = r.months || [], i = M.indexOf(r.ym), mv = (k, t) => `<button type="button" data-ym="${k ?? ''}"${k ? '' : ' disabled'}>${k ? t(k) : '−'}</button>`;
     box.innerHTML = (rec ? '' : r.ym ? `<div class="rcn">${mv(M[i - 1], k => `‹ ${k % 100}月`)}<b>${ymT(r.ym)}</b>${mv(M[i + 1], k => `${k % 100}月 ›`)}</div>` : '')
       + (S.length > 1 ? `<div class="rcs"><span>純売上の合計<b>${yen(S.reduce((a, x) => a + x.net, 0))}</b></span><span>客数の合計<b>${S.reduce((a, x) => a + x.cus, 0).toLocaleString('ja-JP')}人</b></span><span>売上の日数<b>${S.length}日分</b></span></div>` : '')
-      + (L.map(x => one(x, L.length < 2)).join('') || '<p class="rce">まだ記録がありません</p>');
+      + (L.map(x => one(x, open && L.length > 1 ? open.includes(String(x.d)) : L.length < 2)).join('') || '<p class="rce">まだ記録がありません</p>');
     for (const b of box.querySelectorAll('[data-ym]')) b.onclick = () => { show({ ym: +b.dataset.ym }); box.focus({ preventScroll: true }); };
-    box.scrollTop = 0;
+    if (!open) box.scrollTop = 0; if (!rec && M[i - 1]) get.warm?.({ ym: M[i - 1] }); // 1つ前の月も先に読んでおく
   }
   // fn は、店舗なら自分の店の分、管理者なら選んだ店舗の分を読む
   function open(store, fn, sel, at) { get = fn; if (sel.rec) { $('rcT').textContent = `${at} に出力した内容`; openPop('recSec'); } else { Acc.show('rec'); if ($('vRec').hidden) return; $('rpS').textContent = store; } show(sel); }
@@ -2854,7 +2864,7 @@ const Acc = (() => {
   if (url) try { const v = JSON.parse(get('localStorage', NA)); told = okNews(v?.l || [v]); toldO = String(v?.o || ''); } catch {}
   $('mnR').onclick = () => Rec.open(me?.store || '', Log.days, {});
   function draw() {
-    const r = Log.latest(); $('mnRl').hidden = !(me && Log.recOn());
+    const r = Log.latest(); $('mnRl').hidden = !(me && Log.recOn()); if (me && scr === 'menu') Log.days.warm({});
     $('mnT').textContent = me ? me.store : SITE; $('mnH').hidden = $('mnO').hidden = !me; $('mnI').style.display = me ? 'none' : ''; $('acS').textContent = me ? me.store : '';
     const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && r.os === r.ol ? '売上・レーバー ' + esc(md(r.os)) : r.os && '売上 ' + esc(md(r.os)), r.os !== r.ol && r.ol && 'レーバー ' + esc(md(r.ol))].filter(Boolean).map(t => `<span class="ib">${t}</span>`).join('')}` : 'まだ出力した記録はありません';
     if ($('mnL').innerHTML !== h) $('mnL').innerHTML = h; $('mnW').hidden = !Log.pending();
