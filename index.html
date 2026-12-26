@@ -394,6 +394,22 @@ button.vng{border:0;min-height:0!important;cursor:pointer;font-family:inherit;te
 .hoth{margin:36px 0 12px;font-size:16px;color:var(--sub);max-width:860px}.gsteps.exl li{padding:0}.exl summary{justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;font-weight:700;font-size:15px;line-height:1.5}
 .exb{padding:0 16px 16px;display:grid;gap:12px}.exb p,.exb .tip{margin:0}.exb>p:not(.tip){font-size:14px;color:var(--sub);line-height:1.75}
 @media(max-width:640px){#chkSec .pops{padding:14px 12px 18px}.cki{padding:14px}.cki .cb button{flex:1}}
+
+/* 売上の記録：計画と実績 */
+#rpB{--up:light-dark(#0a7a4c,#2fa87a);--dn:light-dark(#ef6f57,#f0705a)}
+.rgh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 24px;margin:4px 0 18px}.rgh>div:first-child{font-size:14px;color:var(--sub)}.rgh b{display:block;font-size:clamp(44px,11vw,56px);line-height:1.1;font-weight:700;color:var(--ink);letter-spacing:-.01em}.rgh b small{font-size:.5em;margin-left:2px}
+.rgd{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px;font-weight:700;color:var(--ink)}.rgd svg{width:16px;height:16px;flex:none;fill:var(--dn)}.rgd.up svg{fill:var(--up)}
+.rgn{margin:-8px 0 16px;font-size:13px;color:var(--sub);line-height:1.6}
+.rgl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 16px;padding:0;list-style:none;font-size:12.5px;color:var(--sub)}.rgl li{display:flex;align-items:center;gap:6px}.rgl i{width:12px;height:12px;border-radius:3px;background:var(--dn)}.rgl .up i{background:var(--up)}.rgl .no i{background:var(--field)}.rgl .pl i{width:16px;height:3px;border-radius:0;background:var(--ink)}
+.rgr{display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:baseline;gap:2px 16px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--card);font-size:14px;color:var(--ink)}.rgr b{font-size:15.5px}.rgr span{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.rgr span small{font-weight:500;color:var(--sub);font-size:12.5px;margin-right:6px}.rgr span:last-child{text-align:right}
+.rgp{position:relative;height:210px;margin:0 0 32px 42px;touch-action:pan-y;cursor:pointer;border-radius:4px}.rgp:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.rgy{position:absolute;left:0;right:0;height:1px;background:var(--line)}.rgy span{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:12px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rgc{position:absolute;inset:0;display:flex}.rgc>div{position:relative;flex:1 1 0;min-width:0}.rgc>div.on{background:light-dark(rgba(0,70,60,.09),rgba(230,245,200,.13))}
+.rgc i{position:absolute;bottom:0;left:50%;width:min(24px,calc(100% - max(2px,24%)));transform:translateX(-50%);border-radius:4px 4px 0 0;background:var(--dn)}.rgc .up i{background:var(--up)}.rgc .no i{background:var(--field)}
+.rgc u{position:absolute;left:0;right:0;height:2px;margin-bottom:-1px;background:var(--ink);box-shadow:0 0 0 1px var(--bg)}
+.rgc em{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--sub);white-space:nowrap}
+@media(max-width:480px){.rgp{height:180px;margin-left:36px}.rgc i{border-radius:3px 3px 0 0}.rgr{grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px}.rgr span:last-child{grid-row:1;grid-column:2}.rgr .ra{grid-column:1}.rgr .rp{grid-column:2;text-align:right}}
+@media(forced-colors:active){.rgc i,.rgl i{forced-color-adjust:none}}
 </style>
 </head>
 <body>
@@ -490,7 +506,7 @@ button.vng{border:0;min-height:0!important;cursor:pointer;font-family:inherit;te
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 13:59</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 14:44</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2877,7 +2893,7 @@ const Rec = (() => {
   // 同じ日を何度か出力したときは、売上とレーバーのそれぞれで、いちばん新しいもの
   const merge = l => { const m = new Map(); for (const x of [...l].sort((a, b) => a.t - b.t)) { const o = m.get(x.d) || { d: x.d, t: x.t }; if (x.s) Object.assign(o, { s: x.s, c: x.c, b: x.b, net: x.net, cus: x.cus }); if (x.l) o.l = x.l; o.t = x.t; m.set(x.d, o); } return [...m.values()].sort((a, b) => a.d - b.d); };
   const hm = v => { const [h, m] = Number(v).toFixed(2).split('.'); return `${v.toFixed(2)}（${+h}時間${+m ? +m + '分' : ''}）`; };
-  const one = (x, open) => `<details class="rday" data-d="${x.d}"${open ? ' open' : ''}><summary><b>${day(x.d)}</b><span>${x.s ? yen(x.net) : 'レーバーだけ'}</span><span>${x.s ? x.cus.toLocaleString('ja-JP') + '人' : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rdb">${x.s ? `<table><thead><tr><th scope="col">内訳</th><th scope="col">売上（税抜）</th><th scope="col">客数</th></tr></thead><tbody>${NAMES.map((n, i) => `<tr><th scope="row">${esc(n)}</th><td>${yen(x.s[i])}</td><td>${x.c[i].toLocaleString('ja-JP')}人</td></tr>`).join('')}<tr class="sum"><th scope="row">合計</th><td>${yen(x.net)}</td><td>${x.cus.toLocaleString('ja-JP')}人</td></tr></tbody></table>${x.b == null ? '' : `<p>予算　${yen(x.b)}</p>`}` : ''}${x.l ? `<p>社員　${x.l[0]}人・${x.l[1]}時間<br>クルー　${x.l[2]}人・${hm(x.l[3])}</p>` : ''}<small>${esc(Log.when(x.t))} に出力</small></div></details>`;
+  const one = (x, open) => `<details class="rday" data-d="${x.d}"${open ? ' open' : ''}><summary><b>${day(x.d)}</b><span>${x.s ? yen(x.net) : 'レーバーだけ'}</span><span>${x.s ? x.cus.toLocaleString('ja-JP') + '人' : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><div class="rdb">${x.s ? `<table><thead><tr><th scope="col">内訳</th><th scope="col">売上（税抜）</th><th scope="col">客数</th></tr></thead><tbody>${NAMES.map((n, i) => `<tr><th scope="row">${esc(n)}</th><td>${yen(x.s[i])}</td><td>${x.c[i].toLocaleString('ja-JP')}人</td></tr>`).join('')}<tr class="sum"><th scope="row">合計</th><td>${yen(x.net)}</td><td>${x.cus.toLocaleString('ja-JP')}人</td></tr></tbody></table>${x.b == null ? '' : `<p>計画　${yen(x.b)}${x.b > 0 ? `<br>達成率　${pct(x.net, x.b)}` : ''}</p>`}` : ''}${x.l ? `<p>社員　${x.l[0]}人・${x.l[1]}時間<br>クルー　${x.l[2]}人・${hm(x.l[3])}</p>` : ''}<small>${esc(Log.when(x.t))} に出力</small></div></details>`;
   async function show(sel) {
     const my = ++seq, rec = !!sel.rec, box = $(rec ? 'rcB' : 'rpB'), old = get.peek?.(sel); let r = null; if (old) fill(box, old, rec); else box.innerHTML = '<p class="rce">読み込み中…</p>';
     try { r = await get(sel); } catch (e) { console.warn(e); }
@@ -2888,14 +2904,42 @@ const Rec = (() => {
     }
     const key = v => JSON.stringify([v.days, v.months, v.ym]); if (!old || key(old) !== key(r)) fill(box, r, rec, old && old.ym === r.ym ? [...box.querySelectorAll('.rday[open]')].map(e => e.dataset.d) : null);
   }
+  // ---- 計画と実績のグラフ（純売上だけ。計画は営業日報の「計画」） ----
+  const pct = (n, b) => (Math.round(n * 1000 / b) / 10).toFixed(1) + '%', sum = (l, k) => l.reduce((a, x) => a + x[k], 0), cls = x => !(x.b > 0) ? 'no' : x.net >= x.b ? 'up' : ''; // 達成率は営業日報と同じ四捨五入
+  function graph(L, ym) {
+    const A = L.filter(x => x.s), P = A.filter(x => x.b > 0); if (!ym || !A.length) return '';
+    const y = Math.floor(ym / 100), m = ym % 100, n = new Date(y, m, 0).getDate(), max = Math.max(1, ...A.map(x => Math.max(x.net, x.b || 0))), p = 10 ** Math.floor(Math.log10(max / 5)), st = Math.max(1, [1, 2, 5, 10].map(k => k * p).find(k => k * 5 >= max)), top = Math.ceil(max / st) * st, h = v => (Math.max(0, v) / top * 100).toFixed(2) + '%';
+    const tick = v => top >= 2e4 ? (v ? v / 1e4 + '万' : '0') : v.toLocaleString('ja-JP'), N = sum(P, 'net'), B = sum(P, 'b'), df = N - B, by = new Map(A.map(x => [x.d % 100, x])), none = A.filter(x => !(x.b > 0));
+    const cols = Array.from({ length: n }, (_, i) => { const x = by.get(i + 1), t = i === 0 || (i + 1) % 5 === 0; return `<div${x ? ` data-g="${x.d}" class="${cls(x)}"` : ''}>${x ? `<i style="height:${h(x.net)}"></i>${x.b > 0 ? `<u style="bottom:${h(x.b)}"></u>` : ''}` : ''}${t ? `<em>${i + 1}</em>` : ''}</div>`; }).join('');
+    return (P.length ? `<div class="rgh"><div>計画の達成率<b>${pct(N, B).slice(0, -1)}<small>%</small></b></div><p class="rgd${df >= 0 ? ' up' : ''}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${df >= 0 ? 'M8 2l7 12H1z' : 'M8 14L1 2h14z'}"/></svg>${df ? `計画より ${yen(Math.abs(df))} ${df > 0 ? '多い' : '少ない'}` : '計画と同じ'}</p></div>` : '')
+      + (P.length && none.length ? `<p class="rgn">計画がない日（${none.map(x => `${m}/${x.d % 100}`).join('、')}）は、達成率に入れていません</p>` : '')
+      + `<div class="rgr" id="rgR" aria-hidden="true"></div>`
+      + `<div class="rgp" id="rgP" tabindex="0" role="slider" aria-label="${ymT(ym)}の日ごとの純売上。左右のキーで日を選べます" aria-valuemin="0" aria-valuemax="${A.length - 1}">${Array.from({ length: Math.round(top / st) + 1 }, (_, i) => `<div class="rgy" style="bottom:${h(i * st)}"><span>${tick(i * st)}</span></div>`).join('')}<div class="rgc">${cols}</div></div>`
+      + `<ul class="rgl">${P.some(x => x.net >= x.b) ? '<li class="up"><i></i>実績（計画以上）</li>' : ''}${P.some(x => x.net < x.b) ? '<li><i></i>実績（計画未満）</li>' : ''}${none.length ? '<li class="no"><i></i>実績（計画なし）</li>' : ''}${P.length ? '<li class="pl"><i></i>計画</li>' : ''}</ul>`;
+  }
+  // 触った日・キーで選んだ日の数字を、グラフの上に出す。はじめは、いちばん新しい日
+  let picked = 0;
+  function wire(L, ym) {
+    const g = $('rgP'); if (!g) return; const A = L.filter(x => x.s), el = A.map(x => g.querySelector(`[data-g="${x.d}"]`)); let at = -1;
+    const sel = i => {
+      if (i === at || !A[i]) return; el[at]?.classList.remove('on'); at = i; const x = A[i], ok = x.b > 0; picked = x.d; el[i].classList.add('on');
+      $('rgR').innerHTML = `<b>${day(x.d)}</b><span class="ra"><small>実績</small>${yen(x.net)}</span><span class="rp"><small>計画</small>${ok ? yen(x.b) : 'なし'}</span><span>${ok ? `<small>達成率</small>${pct(x.net, x.b)}` : ''}</span>`;
+      g.setAttribute('aria-valuenow', i); g.setAttribute('aria-valuetext', `${day(x.d)}　実績 ${yen(x.net)}、${ok ? `計画 ${yen(x.b)}、達成率 ${pct(x.net, x.b)}` : '計画なし'}`);
+    };
+    const near = e => { const x = e.clientX; let b = 0, d = Infinity; el.forEach((c, i) => { const r = c.getBoundingClientRect(), k = Math.abs(r.left + r.width / 2 - x); if (k < d) { d = k; b = i; } }); sel(b); };
+    g.onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) near(e); }; g.onpointerdown = near;
+    g.onkeydown = e => { const k = { ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, Home: 0, End: A.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); sel(Math.max(0, Math.min(A.length - 1, k))); };
+    const old = A.findIndex(x => x.d === picked); sel(old < 0 ? A.length - 1 : old);
+  }
   // open：読み直したときに、開いていた日をそのまま開いておく
   function fill(box, r, rec, open) {
     const L = merge(r.days), S = L.filter(x => x.s), M = r.months || [], i = M.indexOf(r.ym), mv = (k, t) => `<button type="button" data-ym="${k ?? ''}"${k ? '' : ' disabled'}>${k ? t(k) : '−'}</button>`;
     box.innerHTML = (rec ? '' : r.ym ? `<div class="rcn">${mv(M[i - 1], k => `‹ ${k % 100}月`)}<b>${ymT(r.ym)}</b>${mv(M[i + 1], k => `${k % 100}月 ›`)}</div>` : '')
-      + (S.length > 1 ? `<div class="rcs"><span>純売上の合計<b>${yen(S.reduce((a, x) => a + x.net, 0))}</b></span><span>客数の合計<b>${S.reduce((a, x) => a + x.cus, 0).toLocaleString('ja-JP')}人</b></span><span>売上の日数<b>${S.length}日分</b></span></div>` : '')
+      + (rec ? '' : graph(L, r.ym))
+      + (S.length > 1 ? `<div class="rcs"><span>純売上の合計<b>${yen(S.reduce((a, x) => a + x.net, 0))}</b></span>${S.some(x => x.b > 0) ? `<span>計画の合計<b>${yen(S.reduce((a, x) => a + (x.b || 0), 0))}</b></span>` : ''}<span>客数の合計<b>${S.reduce((a, x) => a + x.cus, 0).toLocaleString('ja-JP')}人</b></span><span>売上の日数<b>${S.length}日分</b></span></div>` : '')
       + (L.map(x => one(x, open && L.length > 1 ? open.includes(String(x.d)) : L.length < 2)).join('') || '<p class="rce">まだ記録がありません</p>');
     for (const b of box.querySelectorAll('[data-ym]')) b.onclick = () => { show({ ym: +b.dataset.ym }); box.focus({ preventScroll: true }); };
-    if (!open) box.scrollTop = 0; if (!rec && M[i - 1]) get.warm?.({ ym: M[i - 1] }); // 1つ前の月も先に読んでおく
+    if (!rec) wire(L, r.ym); if (!open) box.scrollTop = 0; if (!rec && M[i - 1]) get.warm?.({ ym: M[i - 1] }); // 1つ前の月も先に読んでおく
   }
   // fn は、店舗なら自分の店の分、管理者なら選んだ店舗の分を読む
   function open(store, fn, sel, at) { get = fn; if (sel.rec) { $('rcT').textContent = `${at} に出力した内容`; openPop('recSec'); } else { Acc.show('rec'); if ($('vRec').hidden) return; $('rpS').textContent = store; } show(sel); }
