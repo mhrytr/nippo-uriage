@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>店舗メニュー</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#00463c">
 
+<script>/* ログインしている端末では、ページを読み終わる前に、お知らせと履歴を聞きに行く */try{(u=>{if(!u||window.claude)return;let v=null;for(const s of [sessionStorage,localStorage]){v=JSON.parse(s.getItem('tenpoLogin'));if(v&&v.id&&v.token&&v.store)break;v=null}if(!v)return;const p=fetch(u,{method:'POST',body:JSON.stringify({app:'nippo',token:v.token,add:[],del:[]}),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'}).then(r=>r.json());p.catch(()=>{});window.__ask={tok:v.token,p}})('https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{const r=document.documentElement,m=localStorage.getItem('tenpoMode'),s=localStorage.getItem('tenpoSize');if(m==='light'||m==='dark')r.dataset.mode=m;if(s==='l')r.dataset.size='l'}catch(e){}</script>
@@ -488,7 +490,7 @@ button.vng{border:0;min-height:0!important;cursor:pointer;font-family:inherit;te
   <div class="acbar"><button type="button" class="gbtn2" id="acM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>メニュー</button><span id="acS"></span></div>
   <div class="hd">
     <div><h1>売上・勤怠計算</h1>
-    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 12:35</p></div></div>
+    <div class="stat"><p class="pyb" id="pyb">Python検算：準備中…</p><p class="pyb ver" id="ver">版 2026-12-26 13:59</p></div></div>
     <div class="hbtn"><button type="button" data-how="hs-prep"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>使い方（写真つき）</button><button type="button" data-guide><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>ダウンロード方法</button></div>
   </div>
   <ol class="steps" id="steps" aria-label="進み具合">
@@ -2697,7 +2699,7 @@ const Log = (() => {
   // 共通の履歴。使った日時・店名・日付の範囲・出力ファイル名を送る。店舗でログインしているときは、出力した売上とレーバーの数字も送る（ファイルや名前は送らない）
   const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  let shared = SHARE ? load(SKEY, null) : null, dels = SHARE ? [].concat(load(DKEY, [])) : [], net = '', busy = false, timer = 0;
+  let shared = SHARE ? load(SKEY, null) : null, dels = SHARE ? [].concat(load(DKEY, [])) : [], net = '', busy = false, timer = 0, asked = 0;
   if (shared && !Array.isArray(shared.list)) shared = null;
   const waiting = () => read().filter(r => r.n === 1);
   // 画面に出す一覧：共通の履歴に、まだ送れていないこの端末の分を重ねる
@@ -2705,10 +2707,10 @@ const Log = (() => {
   function later(ms) { if (!SHARE) return; clearTimeout(timer); timer = setTimeout(sync, ms); }
   async function sync() {
     if (!SHARE || hold) return; if (busy) { later(1500); return; }
-    const g = gen; busy = true; clearTimeout(timer); net = net || 'load'; const add = waiting().slice(0, 40), del = dels.slice(0, 40), sent = tok ? box.slice(0, 40) : [], stop = new AbortController(), to = setTimeout(() => stop.abort(), 25000);
+    const g = gen; busy = true; clearTimeout(timer); net = net || 'load'; const pre = tok && window.__ask?.tok === tok ? window.__ask.p : null; window.__ask = null; asked = Date.now(); const add = pre ? [] : waiting().slice(0, 40), del = pre ? [] : dels.slice(0, 40), sent = tok && !pre ? box.slice(0, 40) : [], stop = new AbortController(), to = setTimeout(() => stop.abort(), 25000);
     try {
       const body = JSON.stringify({ app: 'nippo', ...(tok ? { token: tok } : {}), add: add.map(({ n, ...r }) => r), del, ...(sent.length ? { days: sent } : {}) });
-      const res = await (await fetch(SHARE, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, keepalive: add.length + sent.length > 0 && body.length < 20000, redirect: 'follow' })).json();
+      const res = (pre && await Promise.race([pre.catch(() => null), new Promise(f => setTimeout(f, 8000))])) || await (await fetch(SHARE, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, keepalive: add.length + sent.length > 0 && body.length < 20000, redirect: 'follow' })).json();
       if (g !== gen) { clearTimeout(to); return; } // 店が切り替わったあとに届いた返事は使わない
       if (tok && res?.code === 'token') { hold = true; busy = false; net = 'ng'; clearTimeout(to); LogHook.token(res.off === true); return; }
       if (!tok && res?.code === 'need') { hold = true; busy = false; net = 'ng'; clearTimeout(to); LogHook.need(true); draw(); return; }
@@ -2828,7 +2830,7 @@ const Log = (() => {
   addEventListener('storage', e => { if (SHARE && e.key === SKEY) shared = load(SKEY, shared); if ([KEY, SKEY, null].includes(e.key)) draw(); });
   if (SHARE) {
     const look = () => { if (document.visibilityState === 'visible') sync(); };
-    document.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 180000); setTimeout(sync, 0);
+    document.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 180000); setTimeout(() => { if (!asked) sync(); }, 0);
   }
   // 「2026/12/14〜12/20、12/22」を1日ずつに戻す
   const expand = t => {
@@ -2864,7 +2866,7 @@ const Log = (() => {
   // ログインなしに戻る
   const anon = () => { if (KEY !== 'nippoLog') turn(''); tok = mine = ''; hold = false; draw(); later(0); };
   const near = (a, b) => { const x = labStoreKey(a), y = labStoreKey(b); return x === y || (x.length > 1 && y.length > 1 && (x.includes(y) || y.includes(x))); };
-  return { near, url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, when, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store, E) => { finish(ds, dl, t => ({ file, ost: nice(store), oat: t })); note(ds, dl, store, E); }, days, recOn: () => recOn && !!tok, recDraw: () => recSay(recS) };
+  return { fresh: ms => { if (SHARE && !busy && document.visibilityState === 'visible' && Date.now() - asked > ms) later(0); }, near, url: SHARE, use, off, anon, unsent: () => (SHARE ? waiting().length : 0), latest, same, nice, when, draw, save, range, missing, pending: () => { try { return fresh().some(x => x.length); } catch { return false; } }, end: () => { save(); cur = null; last = ''; seen = new Set(); }, copied: () => finish([], [], () => ({ copy: true })), out: (ds, dl, file, store, E) => { finish(ds, dl, t => ({ file, ost: nice(store), oat: t })); note(ds, dl, store, E); }, days, recOn: () => recOn && !!tok, recDraw: () => recSay(recS) };
 })();
 
 // ===== 売上の記録を見る（月ごとは画面、1回の作業ごとは窓） =====
@@ -2921,15 +2923,19 @@ const Acc = (() => {
   function show(v, first) {
     if (v === 'rec') { recAdm = scr === 'adm'; $('rpXt').textContent = recAdm ? '店舗' : 'メニュー'; } else $('rpB').innerHTML = $('rpS').textContent = ''; $('rcB').innerHTML = '';
     if (inAdm(v) ? !adm : needLogin()) v = 'login';
-    scr = v; $('vRec').hidden = v !== 'rec'; $('vLogin').hidden = v !== 'login'; $('vMenu').hidden = v !== 'menu'; $('vSet').hidden = v !== 'set'; $('vAdm').hidden = v !== 'adm'; if (v === 'set') openSet(); if (v === 'login' && url) hint(); if (!inAdm(v)) lock(); top.hidden = app.hidden = v !== 'app'; if (v === 'menu' || v === 'app') set('sessionStorage', VK, v); if (v === 'menu') draw(); scrollTo(0, 0);
+    scr = v; $('vRec').hidden = v !== 'rec'; $('vLogin').hidden = v !== 'login'; $('vMenu').hidden = v !== 'menu'; $('vSet').hidden = v !== 'set'; $('vAdm').hidden = v !== 'adm'; if (v === 'set') openSet(); if (v === 'login' && url) hint(); if (!inAdm(v)) lock(); top.hidden = app.hidden = v !== 'app'; if (v === 'menu' || v === 'app') set('sessionStorage', VK, v); if (v === 'menu') { draw(); if (!first) Log.fresh(5000); } scrollTo(0, 0);
     if (!first) { $({ login: 'lgI', menu: 'mnT', app: 'acM', set: 'stT', rec: 'rpT', adm: 'amT' }[v]).focus({ preventScroll: true }); guard(); }
   }
   const md = t => String(t).replace(new RegExp('^' + new Date().getFullYear() + '/'), '');
   // 管理者からのお知らせ。前に届いたものを覚えておき、開いてすぐ出す。閉じたら、次のお知らせまで出さない
-  let told = [], toldO = ''; const NA = 'tenpoNews', NX = 'tenpoNewsX', nkey = n => (n.to === '*' ? '' : n.to + ':') + n.at, shut = () => String(get('localStorage', NX) || '').split(',');
+  let told = []; const NA = 'tenpoNews', NX = 'tenpoNewsX', nkey = n => (n.to === '*' ? '' : n.to + ':') + n.at, shut = () => String(get('localStorage', NX) || '').split(',');
   const okNews = l => (Array.isArray(l) ? l : []).filter(n => n && n.t).map(n => ({ to: String(n.to || '*'), t: String(n.t), at: Number(n.at) || 0 }));
   // すべての店舗あてと、この店舗あて。前の店舗あてを別の店舗に見せないように、どの店舗で受け取ったかも覚える
-  function news(l) { told = okNews(l); toldO = me ? me.id : ''; set('localStorage', NA, told.length ? JSON.stringify({ o: toldO, l: told }) : null); drawNews(); }
+  const nk = () => me ? NA + ':' + me.id : NA, told0 = () => { for (const k of [nk(), NA]) try { const v = JSON.parse(get('localStorage', k)); if (v && (k !== NA || String(v.o || '') === (me ? me.id : ''))) return okNews(v.l || [v]).filter(n => n.to === '*' || n.to === me?.id); } catch {} return []; };
+  function news(l) { told = okNews(l); set('localStorage', nk(), told.length ? JSON.stringify({ o: me ? me.id : '', l: told }) : null); if (me) set('localStorage', NA, null); drawNews(); }
+  function recall() { told = told0(); drawNews(); }
+  // 店舗あてのお知らせは、ログアウトや別の店舗のログインで、端末から消す（すべての店舗あてだけ残す）
+  function prune(id) { try { for (const k of Object.keys(localStorage)) if (k.startsWith(NA + ':') && k !== NA + ':' + id) { const v = JSON.parse(localStorage.getItem(k)), l = okNews(v?.l).filter(n => n.to === '*'); set('localStorage', k, l.length ? JSON.stringify({ o: v.o, l }) : null); } } catch {} }
   function drawNews() {
     const x = shut(), l = told.filter(n => !x.includes(nkey(n))), sig = JSON.stringify(l);
     for (const i of ['mnA', 'acA']) {
@@ -2937,7 +2943,7 @@ const Acc = (() => {
       b.replaceChildren(...l.map(n => { const s = document.createElement('section'), t = n.to === '*' ? 'お知らせ' : 'この店舗へのお知らせ'; s.className = 'news'; s.setAttribute('aria-label', t); s.innerHTML = `<div><b>${t}</b><p>${esc(n.t)}</p></div><button type="button">閉じる</button>`; s.querySelector('button').onclick = () => { set('localStorage', NX, [...shut().filter(Boolean), nkey(n)].slice(-20).join(',')); drawNews(); ($(i).querySelector('button') || $(i === 'mnA' ? 'mnN' : 'acM')).focus({ preventScroll: true }); }; return s; }));
     }
   }
-  if (url) try { const v = JSON.parse(get('localStorage', NA)); told = okNews(v?.l || [v]); toldO = String(v?.o || ''); } catch {}
+  if (url) setInterval(() => { if (scr === 'menu') Log.fresh(55000); }, 5000);
   $('mnR').onclick = () => Rec.open(me?.store || '', Log.days, {});
   function draw() {
     const r = Log.latest(); $('mnRl').hidden = !(me && Log.recOn()); if (me && scr === 'menu') Log.days.warm({});
@@ -2947,11 +2953,11 @@ const Acc = (() => {
   }
   function enter(a, first) {
     if (prev && prev !== a.id && state.files.length) $('clear').onclick(); // 前の人のファイルを、別の店に見せない
-    me = a; prev = a.id; stale = false; if (toldO !== a.id) news([]); Log.use(a.id, a.token, a.store); foreign(); if (!first) show(home());
+    me = a; prev = a.id; stale = false; if (url) { prune(a.id); recall(); } Log.use(a.id, a.token, a.store); foreign(); if (!first) show(home());
   }
-  function leave() { while (pops.length) closePop(pops[pops.length - 1]); $('clear').onclick(); Log.off(); me = null; prev = ''; news([]); forget(); foreign(); who(false); err(''); if (!need) Log.anon(); show(need ? 'login' : 'menu'); }
+  function leave() { while (pops.length) closePop(pops[pops.length - 1]); $('clear').onclick(); Log.off(); me = null; prev = ''; prune(''); set('localStorage', NA, null); recall(); forget(); foreign(); who(false); err(''); if (!need) Log.anon(); show(need ? 'login' : 'menu'); }
   // 期限が切れた・パスワードが変わった：作業の途中なら、メニューに戻るときまで待つ
-  function expired(off) { if (!me || stale) return; const why = off ? 'この店舗のログインは、いま止められています' : 'ログインの期限が切れました'; forget(); if (!need) { me = null; prev = ''; news(told.filter(n => n.to === '*')); Log.anon(); foreign(); if (scr === 'menu') draw(); return; } stale = true; if (scr === 'app' && Log.pending()) toast(why + '。出力はこのまま続けられます', 5000); else { show('login'); err(off ? MSG.off : why + '。もう一度ログインしてください'); } }
+  function expired(off) { if (!me || stale) return; const why = off ? 'この店舗のログインは、いま止められています' : 'ログインの期限が切れました'; forget(); if (!need) { me = null; prev = ''; prune(''); news(told.filter(n => n.to === '*')); Log.anon(); foreign(); if (scr === 'menu') draw(); return; } stale = true; if (scr === 'app' && Log.pending()) toast(why + '。出力はこのまま続けられます', 5000); else { show('login'); err(off ? MSG.off : why + '。もう一度ログインしてください'); } }
   async function api(o) {
     const stop = new AbortController(), to = setTimeout(() => stop.abort(), 30000);
     try { return await (await fetch(url, { method: 'POST', body: JSON.stringify({ app: 'nippo', ...o }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, redirect: 'follow' })).json(); } finally { clearTimeout(to); }
@@ -3155,7 +3161,7 @@ const Acc = (() => {
   $('mnS').onclick = () => show('set'); $('stB').onclick = () => show('menu'); $('rpX').onclick = () => Acc.back();
 
   Object.assign(LogHook, { draw: () => { if (scr === 'menu') draw(); }, token: expired, need: onNeed, news }); drawNews();
-  const home = () => get('localStorage', 'tenpoStart') === 'app' ? 'app' : 'menu', a0 = url && saved(); if (need) Log.off(); if (a0) enter(a0, true); else if (toldO) news([]);
+  const home = () => get('localStorage', 'tenpoStart') === 'app' ? 'app' : 'menu', a0 = url && saved(); if (need) Log.off(); if (a0) enter(a0, true); else if (url) recall();
   show(get('sessionStorage', VK) || home(), true);
   return { show, back: () => { if (scr === 'adm') (!$('shF').hidden ? $('shX').click() : !$('shD').hidden ? $('sdX').click() : !$('pkF').hidden ? $('pkX').click() : adminOut()); else if (scr === 'rec' && recAdm) { show('adm'); $('sdR').focus(); } else show('menu'); } };
 })();
