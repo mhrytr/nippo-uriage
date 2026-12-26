@@ -414,6 +414,15 @@ button.vng{border:0;min-height:0!important;cursor:pointer;font-family:inherit;te
 
 /* 開いてから、出す画面が決まるまでの覆い */
 #boot{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#00463c;color:#cfe3d8;font-size:15px}#boot span{opacity:0;animation:bootT .2s 1.2s forwards}@keyframes bootT{to{opacity:1}}
+
+/* 入力漏れ */
+#mnG{max-width:920px;width:calc(100% - 32px);margin:-68px auto 16px}#mnA:not([hidden])+#mnG{margin-top:0}#mnG:not([hidden])+.tiles{margin-top:0}
+.gap{padding:16px 20px 18px;border-radius:16px;background:var(--bg);border:2px solid var(--coral);box-shadow:0 10px 30px rgba(0,40,30,.13);color:var(--ink)}.gap[hidden]{display:none}.gap h2{outline:0;margin:0;font-size:16px;line-height:1.5}.gap p{margin:10px 0 6px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.gap ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.gap li{display:flex;align-items:center;border-radius:12px;background:var(--card);font-size:15px;font-weight:700;padding-left:14px;font-variant-numeric:tabular-nums}.gap li button{min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--sub);font-size:19px;line-height:1}
+@media(max-width:640px){.gap{padding:14px 14px 16px}}
+.news{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:8px 10px 18px 20px}.news>div{display:contents}.news b{grid-area:1/1;font-size:14px}.news button{grid-area:1/2;padding:8px 12px;font-size:14px}.news p{grid-area:2/1/auto/-1;margin-top:-4px;padding-right:10px;font-size:16px;line-height:1.65;text-wrap:pretty}
+@media(max-width:640px){.news{padding:6px 6px 16px 18px}.news p{padding-right:12px}}
+.nwu{display:inline-block;margin-top:2px;font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -435,13 +444,14 @@ button.vng{border:0;min-height:0!important;cursor:pointer;font-family:inherit;te
 <button class="lgo" id="lgB" type="submit">ログイン</button>
 </form>
 <section class="lset" id="lgTl" aria-labelledby="lgSt" hidden><h2 id="lgSt">店舗のログイン</h2><ul id="lgSl"></ul></section>
-<p class="mver">Ver. 1.00.05</p>
+<p class="mver">Ver. 1.01.00</p>
 </main>
 <main class="scr" id="vMenu" aria-labelledby="mnT" hidden>
 <div class="sband"><div class="swrap"><div class="hm"><svg id="mnI" viewBox="10 12 78 76" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><div><p class="who" id="mnH" hidden>ログイン中</p><h1 id="mnT" tabindex="-1">店舗メニュー</h1></div></div><button type="button" class="gbtn2" id="mnO" hidden>ログアウト</button></div></div>
 <div class="newsb" id="mnA" hidden></div>
+<div id="mnG" hidden></div>
 <ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li id="mnRl" hidden><button type="button" class="tile" id="mnR"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#e6f5c8"/><path d="M24 74h50" stroke="#00463c" stroke-width="5" stroke-linecap="round"/><rect x="28" y="48" width="10" height="20" rx="3" fill="#5fb58a"/><rect x="44" y="36" width="10" height="32" rx="3" fill="#0b7a5a"/><rect x="60" y="24" width="10" height="44" rx="3" fill="#ff6f59"/></svg><strong>売上の記録<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>保存した売上とレーバーを、月ごとに確認できます</small></button></li><li><button type="button" class="tile" id="mnS"><span class="ti tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.16 5.35L10.30 2.65L13.70 2.65L13.84 5.35L15.40 6.00L17.41 4.19L19.81 6.59L18.00 8.60L18.65 10.16L21.35 10.30L21.35 13.70L18.65 13.84L18.00 15.40L19.81 17.41L17.41 19.81L15.40 18.00L13.84 18.65L13.70 21.35L10.30 21.35L10.16 18.65L8.60 18.00L6.59 19.81L4.19 17.41L6.00 15.40L5.35 13.84L2.65 13.70L2.65 10.30L5.35 10.16L6.00 8.60L4.19 6.59L6.59 4.19L8.60 6.00z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>設定<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>明るさ・文字の大きさ・最初に開く画面</small></button></li></ul>
-<p class="mver" id="ver">Ver. 1.00.05</p>
+<p class="mver" id="ver">Ver. 1.01.00</p>
 </main>
 <main class="scr" id="vSet" aria-labelledby="stT" hidden>
 <div class="sband"><div class="swrap"><div class="acbar"><button type="button" class="gbtn2" id="stB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="stBt">メニュー</span></button></div><h1 id="stT" tabindex="-1">設定</h1></div></div>
@@ -488,6 +498,7 @@ button.vng{border:0;min-height:0!important;cursor:pointer;font-family:inherit;te
 <section class="set" id="anS" aria-labelledby="amH3"><h2 id="amH3">お知らせ</h2>
 <form class="sform" id="anF" novalidate><div><label for="anT">店舗のメニューに表示する文</label><textarea id="anT" rows="3" maxlength="200" aria-describedby="anW"></textarea><small id="anW">200文字まで</small></div>
 <fieldset class="nto" id="anO"><legend>宛先</legend><div id="anOb"></div></fieldset>
+<div id="anUb" hidden><label for="anU">掲載期限（任意）</label><input id="anU" type="date" aria-describedby="anUw"><small id="anUw">この日まで表示します。空欄の場合は、削除するまで表示します</small></div>
 <div class="act"><button class="sbtn pri" id="anB">お知らせを送信</button></div></form>
 <div id="anN" hidden><h3 id="anNt" tabindex="-1">表示中のお知らせ</h3><ul class="slog" id="anL" aria-labelledby="anNt"></ul></div>
 </section>
@@ -2818,7 +2829,8 @@ const Log = (() => {
   // 出力の結果の下に、記録に残ったかどうかを出す
   function recSay(t) { recS = t; const h = $('scLog').querySelector('.log'); if (!h || !t) return; let p = $('recS'); if (!p) { p = document.createElement('p'); p.id = 'recS'; p.setAttribute('role', 'status'); h.append(p); } p.textContent = t; }
   // 自店舗の記録を読む
-  async function days(sel) { const m = kept, r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })).json(), v = r?.ok ? r : { ng: r?.code || 'net' }; if (v.days && !sel.rec) { m.set(JSON.stringify(sel), v); if (v.ym) m.set(JSON.stringify({ ym: v.ym }), v); } return v; }
+  async function days(sel) { const m = kept, r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })).json(), v = r?.ok ? r : { ng: r?.code || 'net' }; if (v.days && !sel.rec) { m.set(JSON.stringify(sel), v); if (v.ym) m.set(JSON.stringify({ ym: v.ym }), v); if (m === kept) LogHook.draw?.(); } return v; }
+  days.renew = () => { kept = new Map(); };
   days.peek = sel => kept.get(JSON.stringify(sel)) || null;
   days.warm = sel => { const m = kept, k = JSON.stringify(sel); if (!recOn || !tok || hold || m.has(k) || m.wait?.has(k)) return; (m.wait ||= new Set()).add(k); days(sel).catch(() => {}).finally(() => m.wait.delete(k)); };
   const WDJ = '日月火水木金土', two = n => String(n).padStart(2, '0');
@@ -2981,7 +2993,7 @@ const Acc = (() => {
   const md = t => String(t).replace(new RegExp('^' + new Date().getFullYear() + '/'), '');
   // 管理者からのお知らせ。前に届いたものを覚えておき、開いてすぐ出す。閉じたら、次のお知らせまで出さない
   let told = []; const NA = 'tenpoNews', NX = 'tenpoNewsX', nkey = n => (n.to === '*' ? '' : n.to + ':') + n.at, shut = () => String(get('localStorage', NX) || '').split(',');
-  const okNews = l => (Array.isArray(l) ? l : []).filter(n => n && n.t).map(n => ({ to: String(n.to || '*'), t: String(n.t), at: Number(n.at) || 0 }));
+  const okNews = l => (Array.isArray(l) ? l : []).filter(n => n && n.t).map(n => ({ to: String(n.to || '*'), t: String(n.t), at: Number(n.at) || 0, ...(Number(n.u) ? { u: Number(n.u) } : {}) })).filter(n => !n.u || n.u >= dn(jst(0)));
   // すべての店舗あてと、この店舗あて。前の店舗あてを別の店舗に見せないように、どの店舗で受け取ったかも覚える
   const nk = () => me ? NA + ':' + me.id : NA, told0 = () => { for (const k of [nk(), NA]) try { const v = JSON.parse(get('localStorage', k)); if (v && (k !== NA || String(v.o || '') === (me ? me.id : ''))) return okNews(v.l || [v]).filter(n => n.to === '*' || n.to === me?.id); } catch {} return []; };
   function news(l) { told = okNews(l); set('localStorage', nk(), told.length ? JSON.stringify({ o: me ? me.id : '', l: told }) : null); if (me) set('localStorage', NA, null); drawNews(); }
@@ -2996,9 +3008,28 @@ const Acc = (() => {
     }
   }
   if (url) setInterval(() => { if (scr === 'menu') Log.fresh(55000); }, 5000);
+  // ---- 入力漏れ：昨日までの14日間で、記録がない日。最初に記録した日より前は数えない ----
+  const jst = n => new Date(Date.now() + 9 * 36e5 + n * 864e5).toISOString().slice(0, 10), dn = d => +d.replace(/-/g, ''), GK = () => 'tenpoGap:' + me.id, GX = () => 'tenpoGapX:' + me.id;
+  let gapR = null;
+  function gaps() {
+    const P = Log.days.peek, b = P({}); if (!b?.days) return null;
+    const W = Array.from({ length: 14 }, (_, i) => jst(i - 14)), ms = b.months || [], need = [...new Set(W.map(d => Math.floor(dn(d) / 100)))].filter(m => ms.includes(m)), got = need.map(m => m === b.ym ? b : P({ ym: m })); if (got.some(x => !x?.days)) { need.forEach(m => m !== b.ym && Log.days.warm({ ym: m })); return null; }
+    const S = new Set(), L = new Set(); for (const x of got.flatMap(x => x.days)) { if (x.s) S.add(x.d); if (x.l) L.add(x.d); }
+    const past = ms.some(m => m < Math.floor(dn(W[0]) / 100)), s0 = past ? 0 : Math.min(...S), l0 = Math.min(...L); // それより前の月に記録があれば、14日間すべてを見る
+    return { s: W.filter(d => dn(d) >= s0 && !S.has(dn(d))), l: W.filter(d => S.has(dn(d)) && dn(d) >= l0 && !L.has(dn(d))) };
+  }
+  function drawGap() {
+    const box = $('mnG'), on = !!me && Log.recOn(); let g = null;
+    if (on) { g = gaps(); try { if (g) set('localStorage', GK(), JSON.stringify(g)); else g = JSON.parse(get('localStorage', GK())); } catch {} } // 読み終わるまでは、前に開いたときの内容（日付だけ）を出す
+    const x = on ? String(get('localStorage', GX()) || '').split(',') : [], lo = jst(-14), hi = jst(-1), f = (k, p) => (Array.isArray(g?.[k]) ? g[k] : []).filter(d => d >= lo && d <= hi && !x.includes(p + d)), s = f('s', ''), l = f('l', 'l'), sig = JSON.stringify([s, l]);
+    box.hidden = !(s.length + l.length); if (box._sig === sig) return; box._sig = sig;
+    const row = (t, a, p) => a.length ? `<p>${t}</p><ul>${a.map(d => `<li>${dlabel(d)}<button type="button" data-gx="${p + d}" aria-label="${dlabel(d)}の${t}を入力漏れから外す">×</button></li>`).join('')}</ul>` : '';
+    box.innerHTML = box.hidden ? '' : `<section class="gap" aria-labelledby="gapT"><h2 id="gapT" tabindex="-1">入力漏れの可能性があります</h2>${row('売上', s, '')}${row('レーバー', l, 'l')}</section>`;
+  }
+  $('mnG').onclick = e => { const b = e.target.closest('[data-gx]'); if (!b) return; const k = b.dataset.gx, l = k[0] === 'l', d = l ? k.slice(1) : k; ask({ title: `${dlabel(d)}を外しますか？`, body: `休業日など、${l ? 'レーバー' : '売上'}を入力しない日のときに使います。この端末では、${dlabel(d)}が入力漏れに表示されなくなります。`, no: 'キャンセル', yes: '外す', go: () => { set('localStorage', GX(), [...String(get('localStorage', GX()) || '').split(',').filter(Boolean), k].slice(-60).join(',')); drawGap(); setTimeout(() => ($('mnG').hidden ? $('mnN') : $('gapT')).focus({ preventScroll: true })); } }); };
   $('mnR').onclick = () => Rec.open(me?.store || '', Log.days, {});
   function draw() {
-    const r = Log.latest(); $('mnRl').hidden = !(me && Log.recOn()); if (me && scr === 'menu') Log.days.warm({});
+    const r = Log.latest(); $('mnRl').hidden = !(me && Log.recOn()); { const k = me && r ? me.id + r.id + (r.oat || r.at) : ''; if (k && gapR && gapR !== k && gapR.startsWith(me.id)) Log.days.renew(); if (k) gapR = k; } if (me && scr === 'menu') Log.days.warm({}); drawGap();
     $('mnT').textContent = me ? me.store : SITE; $('mnH').hidden = $('mnO').hidden = !me; $('mnI').style.display = me ? 'none' : ''; $('acS').textContent = me ? me.store : '';
     const h = r ? `前回の出力 <b>${esc(r.when)}</b><br>${[!me && esc(Log.nice(r.ost || r.store)), r.os && r.os === r.ol ? '売上・レーバー ' + esc(md(r.os)) : r.os && '売上 ' + esc(md(r.os)), r.os !== r.ol && r.ol && 'レーバー ' + esc(md(r.ol))].filter(Boolean).map(t => `<span class="ib">${t}</span>`).join('')}` : 'まだ出力した記録はありません';
     if ($('mnL').innerHTML !== h) $('mnL').innerHTML = h; $('mnW').hidden = !Log.pending();
@@ -3056,10 +3087,10 @@ const Acc = (() => {
   const PREF = { stMode: ['tenpoMode', 'mode', ['light', 'dark']], stSize: ['tenpoSize', 'size', ['l']], stStart: ['tenpoStart', '', ['app']] }, radios = n => [...document.querySelectorAll(`input[name=${n}]`)];
   for (const n in PREF) for (const e of radios(n)) e.onchange = () => { const [k, d, ok] = PREF[n], v = ok.includes(e.value) ? e.value : ''; set('localStorage', k, v || null); if (d) v ? document.documentElement.dataset[d] = v : delete document.documentElement.dataset[d]; };
   const DIR = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''); let adm = '', shops = [], edit = '', one = '', srvV = 0, to = ['*'], nl = [];
-  const NG = { nostore: '先に店舗を追加してください', dup: 'このログインIDは、すでに使用されています', same: 'このパスワードは、すでに使用されています。別のパスワードを設定してください', id: 'ログインIDは、半角の英数字で2〜30文字にしてください', pw: 'パスワードは8文字以上にしてください', store: '店舗名を入力してください', full: '店舗は30までです', long: 'お知らせは200文字までです', to: '宛先を選んでください', old: '現在のパスワードが違います', kept: '現在のパスワードや試用のものとは、別のパスワードを設定してください', wait: MSG.wait, gone: 'この店舗は、すでに削除されています', net: '接続できませんでした。通信状況を確認して、もう一度お試しください' };
+  const NG = { nostore: '先に店舗を追加してください', dup: 'このログインIDは、すでに使用されています', same: 'このパスワードは、すでに使用されています。別のパスワードを設定してください', id: 'ログインIDは、半角の英数字で2〜30文字にしてください', pw: 'パスワードは8文字以上にしてください', store: '店舗名を入力してください', full: '店舗は30までです', long: 'お知らせは200文字までです', to: '宛先を選んでください', until: '掲載期限は、今日以降の日付を選んでください', old: '現在のパスワードが違います', kept: '現在のパスワードや試用のものとは、別のパスワードを設定してください', wait: MSG.wait, gone: 'この店舗は、すでに削除されています', net: '接続できませんでした。通信状況を確認して、もう一度お試しください' };
   const bad = (c, el) => { const t = c && (NG[c] || '処理できませんでした。しばらくしてから、もう一度お試しください'); $('adE').textContent = t; $('adE').hidden = !t; for (const i of ['shS', 'shI', 'shP']) { $(i).classList.toggle('bad', i === el); i === el ? $(i).setAttribute('aria-invalid', 'true') : $(i).removeAttribute('aria-invalid'); } if (el) $(el).focus(); };
   const done = h => { $('adD').innerHTML = h; $('adD').hidden = !h; };
-  function lock() { adm = ''; shops = []; edit = one = ''; $('vAdm').classList.remove('one'); $('adL').innerHTML = $('sdI').innerHTML = $('sdL').innerHTML = $('sdT').textContent = ''; $('anT').value = ''; to = ['*']; nl = []; $('anOb').innerHTML = $('anL').innerHTML = ''; $('anOb')._sig = ''; form(null); pkOpen(false); bad(''); done(''); }
+  function lock() { adm = ''; shops = []; edit = one = ''; $('vAdm').classList.remove('one'); $('adL').innerHTML = $('sdI').innerHTML = $('sdL').innerHTML = $('sdT').textContent = ''; $('anT').value = $('anU').value = ''; to = ['*']; nl = []; $('anOb').innerHTML = $('anL').innerHTML = ''; $('anOb')._sig = ''; form(null); pkOpen(false); bad(''); done(''); }
   // 店舗の欄に出すもの：list 一覧・one 店舗の画面・form 入力
   const pane = p => { $('adL').hidden = $('adR').hidden = p !== 'list'; $('shD').hidden = p !== 'one'; $('shF').hidden = p !== 'form'; $('vAdm').classList.toggle('one', !!one && p !== 'list'); };
   const days = r => [r.os && '売上 ' + md(r.os), r.ol && 'レーバー ' + md(r.ol)].filter(Boolean).map(t => `<span class="ib">${esc(t)}</span>`).join(' '), lastOf = s => (s.last ? Log.when(s.last.oat || s.last.at) : '');
@@ -3109,10 +3140,11 @@ const Acc = (() => {
   // お知らせ。書きかけの文は、ほかの操作をしても消さない
   // 表示中のお知らせと、宛先。to は選んでいる宛先（'*' はすべての店舗）
   const toName = v => v === '*' ? 'すべての店舗' : shops.find(s => s.id === v)?.store || v;
+  const ud = u => String(u).replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3');
   function tell(r) {
     nl = okNews(r.newsl || [r.news]); news(nl.filter(n => n.to === '*' || n.to === me?.id));
-    $('anO').hidden = srvV < 9; to = to.filter(v => v === '*' || shops.some(s => s.id === v)); drawTo();
-    $('anN').hidden = !nl.length; $('anL').innerHTML = nl.map(n => `<li><div><b>${esc(toName(n.to))}</b><small>${esc(Log.when(n.at))}</small><p>${esc(n.t)}</p></div><div class="lb"><button type="button" class="recb" data-nw="${esc(n.to)}" aria-label="${esc(toName(n.to))}へのお知らせを編集する">編集</button><button type="button" class="recb red" data-nx="${esc(n.to)}" aria-label="${esc(toName(n.to))}へのお知らせを削除する">削除</button></div></li>`).join('');
+    $('anO').hidden = srvV < 9; $('anUb').hidden = srvV < 10; $('anU').min = jst(0); to = to.filter(v => v === '*' || shops.some(s => s.id === v)); drawTo();
+    $('anN').hidden = !nl.length; $('anL').innerHTML = nl.map(n => `<li><div><b>${esc(toName(n.to))}</b><small>${esc(Log.when(n.at))}</small><p>${esc(n.t)}</p>${n.u ? `<span class="nwu">${dlabel(ud(n.u))}まで掲載</span>` : ''}</div><div class="lb"><button type="button" class="recb" data-nw="${esc(n.to)}" aria-label="${esc(toName(n.to))}へのお知らせを編集する">編集</button><button type="button" class="recb red" data-nx="${esc(n.to)}" aria-label="${esc(toName(n.to))}へのお知らせを削除する">削除</button></div></li>`).join('');
   }
   function drawTo() {
     const l = ['*', ...shops.map(s => s.id)], sig = JSON.stringify(l.map(v => [v, toName(v)])), b = $('anOb');
@@ -3149,17 +3181,18 @@ const Acc = (() => {
   $('aiS').onclick = async () => { const on = $('aiS').getAttribute('aria-checked') !== 'true', r = await manage({ op: 'show', on }, $('aiS')); if (r?.ng) oops(r); else if (r) toast(on ? 'ログイン画面に表示します' : 'ログイン画面で非表示にしました'); };
   $('akS').onclick = async () => { const on = $('akS').getAttribute('aria-checked') !== 'true', r = await manage({ op: 'show', who: 'admin', on }, $('akS')); if (r?.ng) oops(r); else if (r) toast(on ? 'ログイン画面に表示します' : 'ログイン画面で非表示にしました'); };
   // お知らせ
-  const post1 = (text, at, btn) => { $('anT').classList.remove('bad'); return manage({ op: 'news', text, ...(srvV >= 9 ? { to: at } : {}) }, btn); };
+  const post1 = (text, at, btn) => { $('anT').classList.remove('bad'); $('anU').classList.remove('bad'); return manage({ op: 'news', text, ...(srvV >= 9 ? { to: at } : {}), ...(srvV >= 10 && text && $('anU').value ? { until: dn($('anU').value) } : {}) }, btn); };
   $('anF').onsubmit = async e => {
     e.preventDefault(); const t = $('anT').value.trim(), at = srvV >= 9 ? [...to] : ['*'];
     if (!t) { $('anT').classList.add('bad'); $('anT').focus(); return toast('お知らせの文を入力してください', 3000); }
     if (!at.length) { $('anO').classList.add('bad'); $('anOb').querySelector('input').focus(); return toast(NG.to, 3000); }
+    if (srvV >= 10 && ($('anU').validity.badInput || $('anU').value && $('anU').value < jst(0))) { $('anU').classList.add('bad'); $('anU').focus(); return toast(NG.until, 3000); }
     const r = await post1(t, at, $('anB')); if (r?.ng) return oops(r); if (!r) return;
-    if ($('anT').value.trim() === t) $('anT').value = ''; to = ['*']; drawTo(); toast(`${at.map(toName).join('、')}にお知らせを送信しました`, 3500);
+    if ($('anT').value.trim() === t) $('anT').value = $('anU').value = ''; to = ['*']; drawTo(); toast(`${at.map(toName).join('、')}にお知らせを送信しました`, 3500);
   };
   $('anL').onclick = async e => {
     const a = e.target.closest('[data-nw]'), x = e.target.closest('[data-nx]'), n = nl.find(n => n.to === (a?.dataset.nw ?? x?.dataset.nx)); if (!n) return;
-    if (a) { $('anT').value = n.t; to = [n.to]; drawTo(); $('anT').focus(); return; }
+    if (a) { $('anT').value = n.t; $('anU').value = n.u ? ud(n.u) : ''; to = [n.to]; drawTo(); $('anT').focus(); return; }
     const r = await post1('', [n.to], x); if (r?.ng) return oops(r); if (r) { toast('お知らせを削除しました'); if (scr === 'adm') (nl.length ? $('anNt') : $('anT')).focus({ preventScroll: true }); }
   };
   // 管理者のパスワード
