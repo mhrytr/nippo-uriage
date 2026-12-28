@@ -99,7 +99,7 @@ label{font-size:12.5px;color:var(--sub);display:block}
 .mxl .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .mxl .ic .ty{width:19px;height:19px;stroke-width:1.8}.mxl .in .ic{background:var(--t);color:var(--bg)}.mxl .ms .ic{background:var(--coral);color:var(--bg);font:800 17px/1 Inter,sans-serif}
 .mxl .nm{font-size:16px;font-weight:700;line-height:1.45;display:block}.mxl .sb{font-size:13px;color:var(--sub);line-height:1.6;display:block;overflow-wrap:anywhere}.mxl .in .sb{color:var(--ink)}.mxl .in .sb.lo{color:var(--sub);font-size:12.5px}
-.mxl .no{display:block;font-size:13px;font-weight:600;color:var(--coral);line-height:1.6}.mxl em{font-style:normal;display:inline-block;white-space:nowrap}
+.mxl .no{display:block;font-size:13px;font-weight:600;color:var(--coral);line-height:1.6}.mxl em{font-style:normal;display:inline-block}
 .mxl button{min-height:36px;padding:5px 13px;font-size:13px}.mxl .ct{font-size:14px;font-weight:700;color:light-dark(color-mix(in srgb,var(--t) 78%,#000),var(--t));background:var(--tb);border-radius:99px;padding:3px 12px;white-space:nowrap}
 .k1{--t:var(--a);--tb:var(--abg)}.k2{--t:light-dark(#3c7d8f,#86c9da);--tb:light-dark(#e6f2f5,#15303a)}.k3{--t:var(--b);--tb:var(--bbg)}.k4{--t:var(--c);--tb:var(--cbg)}
 .cards{display:grid;gap:8px;margin-top:10px;grid-column:2/-1}.mxl .cards button{display:block;width:100%;text-align:left;padding:10px 14px;line-height:1.55;border-color:color-mix(in srgb,var(--c) 45%,transparent);background:var(--cbg)}.mxl .cards button:hover{border-color:var(--c)}
@@ -176,7 +176,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .ins fieldset{border:0;margin:0;padding:0}.ins legend{padding:0;font-size:13.5px;font-weight:700;margin-bottom:8px}
 .g3{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .chs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.chr{display:grid;gap:6px}.chr>span{font-size:13px;font-weight:600}
+.ins .ng{margin-top:4px;font-size:12.5px;line-height:1.5}.chr>.ng{grid-column:1/-1;margin:0}.chr{display:grid;gap:6px}.chr>span{font-size:13px;font-weight:600}
 .labh{margin:30px 0 4px;font-size:17px}#scOut .labh:first-child{margin-top:6px}
 .labt td.num{font-size:17px;font-weight:700}.labt td.num small{font-size:12px;font-weight:600;margin-left:2px}
 .hmj{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
@@ -202,6 +202,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 #logSec{margin-bottom:36px}
 .loglast{display:grid;gap:8px;margin:0 0 14px}.loglast>div{padding:13px 16px;border-radius:13px;background:var(--okbg);font-size:15px;line-height:1.7}.loglast>.no{background:var(--card)}.loglast strong{display:block;font-size:17px;font-weight:700;color:var(--ok);line-height:1.45}.loglast .no strong{color:var(--ink)}.loglast b{font-weight:700}.loglast small{display:block;font-size:12.5px;color:var(--sub);word-break:break-all}.loglast .ow{color:var(--coral);font-weight:600;display:block;font-size:14px}
 .logt th,.logt td{text-align:left}.logt td{font-size:14px;white-space:normal;vertical-align:top}.logt td:first-child{white-space:nowrap;font-weight:600}.logt .nil{color:var(--sub)}
+@media(min-width:641px) and (max-width:900px){.logt th{white-space:normal;word-break:keep-all}.logt th,.logt td{padding-left:7px;padding-right:7px}.logt td:nth-child(2){min-width:7em}.logt td:first-child{white-space:normal;word-break:keep-all}}
 .lognet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--sub)}.lognet.ng{color:var(--coral);font-weight:600}.lognet button{min-height:34px;padding:4px 14px;font-size:13px}
 .logb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.logb button{min-height:36px;padding:6px 13px;font-size:13px}#logDel{border-color:transparent;background:transparent;color:var(--sub);margin-left:auto}#logDel:hover,#logDel.sure{color:var(--coral);background:var(--coralbg)}
 /* ダウンロード方法・くわしい使い方 */
@@ -252,12 +253,12 @@ html.lock{overflow:hidden}
 .alhow{text-align:left;background:var(--card);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.75}.alhow ol{margin:6px 0 0;padding-left:20px}
 .alwhy{font-size:12.5px;color:var(--sub);margin:12px 0 16px;line-height:1.7}
 .alok{min-width:190px;min-height:48px;font-size:16px;font-weight:700;border-radius:12px}
-.vwbox{background:var(--bg);border-radius:16px;max-width:min(1400px,96vw);max-height:calc(92vh/var(--z,1));display:flex;flex-direction:column;overflow:hidden}
-.vwbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.vwbox{background:var(--bg);border-radius:16px;max-width:min(1400px,calc(96vw/var(--z,1)));max-height:calc(92vh/var(--z,1));display:flex;flex-direction:column;overflow:hidden}
+.vwbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}#vwCap{min-width:0;overflow-wrap:anywhere}.vwbar button{flex:none}
 .vwsc{overflow:auto;min-height:120px}.vwsc img,.vwsc .pdfpg{display:block;max-width:100%;height:auto}.vwsc .pdfpg{width:100%;border-bottom:1px solid var(--line)}
-.vwtab{padding:10px;min-width:min(900px,90vw)}
+.vwtab{padding:10px;min-width:min(900px,calc(90vw/var(--z,1)))}
 .csvt{width:auto}.csvt td{border:1px solid var(--line);padding:5px 9px;text-align:left;font-size:13px}.csvt td.n{text-align:right}.csvt tr:nth-child(odd) td{background:var(--card)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2d27;color:#fff;padding:13px 20px;border-radius:12px;opacity:0;pointer-events:none;z-index:70;font-size:14px;line-height:1.6;max-width:min(560px,92vw);width:max-content;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2d27;color:#fff;padding:13px 20px;border-radius:12px;opacity:0;pointer-events:none;z-index:70;font-size:14px;line-height:1.6;max-width:min(560px,calc(92vw/var(--z,1)));width:max-content;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.on{opacity:1}
 @media(max-width:980px){.g3,.chs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){
@@ -281,7 +282,7 @@ html.lock{overflow:hidden}
  #out tbody tr,.stack2 tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 2px;border-bottom:1px solid var(--line)}
  #out tbody tr{padding:14px 12px;margin:0 -12px}#out tbody tr.sel{border-radius:12px;border-bottom-color:transparent}#out tbody tr.sel td:first-child{box-shadow:none}
  #out tbody tr:last-child,.stack2 tbody tr:last-child{border-bottom:0}
- #out td,.stack2 td{border:0;padding:0!important;text-align:left;white-space:normal;width:auto!important;min-width:0!important;font-size:15px}
+ #out td,.stack2 td{overflow-wrap:anywhere;border:0;padding:0!important;text-align:left;white-space:normal;width:auto!important;min-width:0!important;font-size:15px}
  #out td:first-child{grid-column:1/-1;font-size:16px}#out td:first-child br{display:none}#out td:first-child .hint{margin-left:8px!important}
  #out td.vd{grid-column:1/-1;order:-1}#out td:first-child{order:-2}#out td.vd br{display:none}
  #out td[data-l]:not(:first-child):not(.vd)::before,.stack2 td:nth-child(n+4)::before,.labt td:nth-child(n+2)::before{content:attr(data-l);display:block;font-size:11.5px;line-height:1.6;color:var(--sub);font-weight:500}
@@ -482,7 +483,27 @@ summary::after,.rday summary svg{transition:transform .32s var(--sp)}
 @keyframes fade{from{opacity:0}}@keyframes sheet{from{translate:0 34px;scale:.985}}@keyframes pop{from{scale:.9;opacity:0}}@keyframes drop{from{opacity:0;translate:0 -8px}}
 @keyframes turn{to{rotate:1turn}}@keyframes wait{to{opacity:.45}}@keyframes sheen{from{translate:-100% 0}to{translate:100% 0}}@keyframes hop{to{translate:0 -7px}}
 @keyframes now{from{box-shadow:0 0 0 0 rgba(230,245,200,.55)}to{box-shadow:0 0 0 13px rgba(230,245,200,0)}}@keyframes nudge{25%{rotate:-11deg}55%{rotate:8deg}80%{rotate:-4deg}}
+/* 幅の狭いスマホでも、6けたの金額が欠けないようにする */
+@media(max-width:430px){.chr{grid-template-columns:3.4em minmax(0,1fr) 4em}.chr input{padding:0 8px}}
+/* 小さい画面で文字を「大きめ」にしたとき */
+@media(max-width:374px){:root[data-size=l] :is(.seg span,.rday summary){font-size:12.5px}:root[data-size=l] .seg span{padding:0 3px}:root[data-size=l] .rday summary{column-gap:4px}:root[data-size=l] #out td.big{font-size:14px}:root[data-size=l] .mxl li{column-gap:9px}:root[data-size=l] .chr{grid-template-columns:3.1em minmax(0,1fr) 3.6em;gap:6px}:root[data-size=l] .ins input{padding:0 5px}:root[data-size=l] .sqr{flex-direction:column;align-items:flex-start}}
 </style>
+<script>/* 明るい色と暗い色を1つに書く light-dark() を知らない古いブラウザでは、いまの明るさの色に書き直す */
+if (!(window.CSS && CSS.supports && CSS.supports('color', 'light-dark(#000,#fff)'))) (function (st) {
+  if (!st) return; var src = st.textContent, root = document.documentElement, mq = matchMedia('(prefers-color-scheme:dark)');
+  function put(css, dark) {
+    var out = '', at = 0, i, j, k, n;
+    while ((i = css.indexOf('light-dark(', at)) >= 0) {
+      for (j = i + 11, k = 0, n = 0; n || css[j] !== ')'; j++) { if (css[j] === '(') n++; else if (css[j] === ')') n--; else if (css[j] === ',' && !n) k = j; }
+      out += css.slice(at, i) + (dark ? css.slice(k + 1, j) : css.slice(i + 11, k)); at = j + 1;
+    }
+    return out + css.slice(at);
+  }
+  function draw() { var m = root.getAttribute('data-mode') || root.getAttribute('data-theme'); st.textContent = put(src, m ? m === 'dark' : mq.matches); }
+  draw(); new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] });
+  if (mq.addEventListener) mq.addEventListener('change', draw); else mq.addListener(draw);
+})(document.currentScript.previousElementSibling);
+</script>
 </head>
 <body>
 <div id="boot"><span>読み込み中…</span></div>
@@ -503,14 +524,14 @@ summary::after,.rday summary svg{transition:transform .32s var(--sp)}
 <button class="lgo" id="lgB" type="submit">ログイン</button>
 </form>
 <section class="lset" id="lgTl" aria-labelledby="lgSt" hidden><h2 id="lgSt">店舗のログイン</h2><ul id="lgSl"></ul></section>
-<p class="mver">Ver. 1.03.00</p>
+<p class="mver">Ver. 1.03.01</p>
 </main>
 <main class="scr" id="vMenu" aria-labelledby="mnT" hidden>
 <div class="sband"><div class="swrap"><div class="hm"><svg id="mnI" viewBox="10 12 78 76" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><div><p class="who" id="mnH" hidden>ログイン中</p><h1 id="mnT" tabindex="-1">店舗メニュー</h1></div></div><button type="button" class="gbtn2" id="mnO" hidden>ログアウト</button></div></div>
 <div class="newsb" id="mnA" hidden></div>
 <div id="mnG" hidden></div>
 <ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li id="mnRl" hidden><button type="button" class="tile" id="mnR"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#e6f5c8"/><path d="M24 74h50" stroke="#00463c" stroke-width="5" stroke-linecap="round"/><rect x="28" y="48" width="10" height="20" rx="3" fill="#5fb58a"/><rect x="44" y="36" width="10" height="32" rx="3" fill="#0b7a5a"/><rect x="60" y="24" width="10" height="44" rx="3" fill="#ff6f59"/></svg><strong>売上の記録<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>保存した売上とレーバーを、月ごとに確認できます</small></button></li><li><button type="button" class="tile" id="mnS"><span class="ti tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.16 5.35L10.30 2.65L13.70 2.65L13.84 5.35L15.40 6.00L17.41 4.19L19.81 6.59L18.00 8.60L18.65 10.16L21.35 10.30L21.35 13.70L18.65 13.84L18.00 15.40L19.81 17.41L17.41 19.81L15.40 18.00L13.84 18.65L13.70 21.35L10.30 21.35L10.16 18.65L8.60 18.00L6.59 19.81L4.19 17.41L6.00 15.40L5.35 13.84L2.65 13.70L2.65 10.30L5.35 10.16L6.00 8.60L4.19 6.59L6.59 4.19L8.60 6.00z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>設定<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>明るさ・文字の大きさ・最初に開く画面</small></button></li></ul>
-<p class="mver" id="ver">Ver. 1.03.00</p>
+<p class="mver" id="ver">Ver. 1.03.01</p>
 </main>
 <main class="scr" id="vSet" aria-labelledby="stT" hidden>
 <div class="sband"><div class="swrap"><div class="acbar"><button type="button" class="gbtn2" id="stB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="stBt">メニュー</span></button></div><h1 id="stT" tabindex="-1">設定</h1></div></div>
@@ -523,7 +544,7 @@ summary::after,.rday summary svg{transition:transform .32s var(--sp)}
 <section class="set" id="stShare" aria-labelledby="stH3"><h2 id="stH3">このアプリを共有する</h2><div class="sqr"><svg class="qr" viewBox="-3 -3 35 35" role="img" aria-label="共有サイトのQRコード" shape-rendering="crispEdges"><rect x="-3" y="-3" width="35" height="35" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM11 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z" fill="#0b1f1a"/></svg><div><p id="stU"></p><button type="button" class="sbtn" id="stL">リンクをコピー</button></div></div></section>
 <section class="set" aria-labelledby="stH4"><h2 id="stH4">この端末</h2>
 <div class="srow" id="stVr"><span class="sl">バージョン<small id="stV"></small></span><button type="button" class="sbtn" id="stN">更新を確認する</button></div>
-<details class="kosh" id="stK"><summary>更新履歴</summary><details class="kos1" open><summary>Ver. 1.03.00<small>2026/12/28</small></summary><ul><li>設定に更新履歴を追加</li></ul></details><details class="kos1"><summary>Ver. 1.02.00<small>2026/12/28</small></summary><ul><li>画面の動きを追加（ログインの切り替え、オンオフ、画面の移り変わり、グラフなど）</li></ul></details><details class="kos1"><summary>Ver. 1.01.03<small>2026/12/27</small></summary><ul><li>お知らせをメニューだけに表示（売上・勤怠計算の画面には表示しない）</li></ul></details><details class="kos1"><summary>Ver. 1.01.02<small>2026/12/27</small></summary><ul><li>入力漏れの表示を修正（出力した直後、通信できないとき、日付や月が変わったとき）</li><li>掲載期限を過ぎたお知らせが表示されたままになる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.01<small>2026/12/27</small></summary><ul><li>お知らせがメニューに重なる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.00<small>2026/12/27</small></summary><ul><li>入力漏れの表示を追加（過去14日間）</li><li>お知らせに掲載期限を追加</li><li>お知らせの大きさを変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.05<small>2026/12/27</small></summary><ul><li>ログイン画面にもバージョンを表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.04<small>2026/12/27</small></summary><ul><li>「使い方」の区切りをなくし、1つの流れに変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.03<small>2026/12/26</small></summary><ul><li>画面の言葉を、仕事で使う言葉に統一</li></ul></details><details class="kos1"><summary>Ver. 1.00.02<small>2026/12/26</small></summary><ul><li>開いたとき、ログイン前にメニューが見える不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.00.01<small>2026/12/26</small></summary><ul><li>バージョンをメニューに表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.00<small>2026/12/26</small></summary><ul><li>売上・勤怠の計算と、スコアカードの出力</li><li>ログイン、お知らせ、利用履歴</li><li>売上の記録とグラフ</li><li>バージョンの番号を表示</li></ul></details></details>
+<details class="kosh" id="stK"><summary>更新履歴</summary><details class="kos1" open><summary>Ver. 1.03.01<small>2026/12/28</small></summary><ul><li>入力値の数字を1文字ずつ直すと、順番が入れ替わることがある不具合を修正</li><li>入力値の欄で、全角の数字も使えるように変更。数字以外が入っているときは、理由を表示</li><li>通信が途切れて読み込めなかったファイルを、つながったときに自動で読み直すように変更</li><li>拡張子のないファイルも読み込めるように変更</li><li>幅の狭いスマホや文字「大きめ」のときの、はみ出しと文字の重なりを修正</li><li>古いスマホで色が表示されないことがある不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.03.00<small>2026/12/28</small></summary><ul><li>設定に更新履歴を追加</li></ul></details><details class="kos1"><summary>Ver. 1.02.00<small>2026/12/28</small></summary><ul><li>画面の動きを追加（ログインの切り替え、オンオフ、画面の移り変わり、グラフなど）</li></ul></details><details class="kos1"><summary>Ver. 1.01.03<small>2026/12/27</small></summary><ul><li>お知らせをメニューだけに表示（売上・勤怠計算の画面には表示しない）</li></ul></details><details class="kos1"><summary>Ver. 1.01.02<small>2026/12/27</small></summary><ul><li>入力漏れの表示を修正（出力した直後、通信できないとき、日付や月が変わったとき）</li><li>掲載期限を過ぎたお知らせが表示されたままになる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.01<small>2026/12/27</small></summary><ul><li>お知らせがメニューに重なる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.00<small>2026/12/27</small></summary><ul><li>入力漏れの表示を追加（過去14日間）</li><li>お知らせに掲載期限を追加</li><li>お知らせの大きさを変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.05<small>2026/12/27</small></summary><ul><li>ログイン画面にもバージョンを表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.04<small>2026/12/27</small></summary><ul><li>「使い方」の区切りをなくし、1つの流れに変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.03<small>2026/12/26</small></summary><ul><li>画面の言葉を、仕事で使う言葉に統一</li></ul></details><details class="kos1"><summary>Ver. 1.00.02<small>2026/12/26</small></summary><ul><li>開いたとき、ログイン前にメニューが見える不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.00.01<small>2026/12/26</small></summary><ul><li>バージョンをメニューに表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.00<small>2026/12/26</small></summary><ul><li>売上・勤怠の計算と、スコアカードの出力</li><li>ログイン、お知らせ、利用履歴</li><li>売上の記録とグラフ</li><li>バージョンの番号を表示</li></ul></details></details>
 <div class="srow"><span class="sl" id="stDt"></span><button type="button" class="sbtn red" id="stD">削除</button></div>
 </section>
 </div>
@@ -1791,7 +1812,7 @@ function renderFiles() {
   const kc = f => f.err ? 'k-err' : /^売上明細/.test(f.type) ? 'k-sales' : /^営業日報/.test(f.type) ? 'k-report' : /^勤怠/.test(f.type) ? 'k-lab' : /^スコアカード/.test(f.type) ? 'k-sc' : '';
   renderMx();
   const chip = f => { const i = state.files.indexOf(f);
-    const ext = (f.name || '').toLowerCase().split('.').pop();
+    const ext = f.ext || (f.name || '').toLowerCase().split('.').pop();
     const canView = f.img || ['pdf', 'csv', 'xlsx', 'xls', 'xlsm'].includes(ext);
     const nm = canView && f.file ? `<button type="button" class="vw" data-view="${i}" title="${esc(f.name)}（押すと中身を見られます）">${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`;
     const pend = f.pending ? `<span class="pd">日付がわかりませんでした。何日の画面ですか？</span><input type="date" class="pdate" data-pend="${i}" aria-label="${esc(f.name)}の日付"><button type="button" class="pok" data-pok="${i}">この日付にする</button>` : '';
@@ -1830,7 +1851,27 @@ function parseCSV(txt) {
   return rows;
 }
 
-function needLib(name) { if (!window[name]) throw new Error('読み込み用のライブラリがまだ準備中です。数秒後にもう一度入れてください。'); }
+// ファイルを読むための部品。ページを開いたときに読めていなければ、使うときに読み直す
+const LIB = {
+  XLSX: ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'],
+  JSZip: ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],
+  pdfjsLib: ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'],
+}, libWait = {}, hasLib = name => !!window[name] && (name !== 'pdfjsLib' || !!window.pdfjsWorker);
+async function needLib(name) {
+  if (hasLib(name)) return;
+  const until = p => Promise.race([p, new Promise((_, no) => setTimeout(no, 25000))]);
+  try {
+    if (document.readyState === 'loading') await until(new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true }))).catch(() => {});
+    if (!hasLib(name)) await (libWait[name] ||= (async () => { for (const u of LIB[name]) await until(loadScript(u)); })().finally(() => { delete libWait[name]; }));
+  } catch {}
+  if (!hasLib(name)) throw Object.assign(new Error('ネットにつながらないため、読み込めませんでした。つながったら、もう一度入れてください'), { net: true });
+}
+// ネットにつながらずに読めなかったものは、つながったときに自動で読み直す
+window.addEventListener('online', () => { if (pyState !== 'ready') loadPy(); netAgain(); });
+function netAgain() {
+  const l = state.files.filter(f => f.net && f.file); if (l.length) { state.files = state.files.filter(f => !l.includes(f)); handleAll(l.map(f => f.file)); }
+  else if (state.scorecard && scNet) scAgain();
+}
 
 const storeKey = t => String(t || '').normalize('NFKC').replace(/[【】\[\]（）()「」『』\s_・]/g, '');
 const storeFromName = n => (storeKey(String(n || '').replace(/score\s*card.*$/i, '').replace(/_+/g, ' ')).match(/([^/\\]+?店)/) || [])[1] || '';
@@ -1839,7 +1880,7 @@ const labStoreKey = t => storeKey(t).replace(/ゴンチャ/g, '').replace(/店$/
 const sameLabStore = (a, b) => { const x = labStoreKey(a), y = labStoreKey(b); return !x || !y || x.includes(y) || y.includes(x); };
 const sameStore = (a, b) => { const x = storeKey(a), y = storeKey(b); return !x || !y || x === y || x.endsWith(y) || y.endsWith(x); };
 async function readXLSX(file) {
-  needLib('XLSX');
+  await needLib('XLSX');
   const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true });
   const res = { sales: [], answers: [], layout: null };
   for (const n of wb.SheetNames) {
@@ -1867,7 +1908,7 @@ class EmbeddedCMaps {
   }
 }
 async function readPDF(file) {
-  needLib('pdfjsLib');
+  await needLib('pdfjsLib');
   const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), CMapReaderFactory: EmbeddedCMaps, cMapUrl: 'embedded/', cMapPacked: true, useWorkerFetch: false, isEvalSupported: false }).promise;
   const pages = [];
   for (let n = 1; n <= doc.numPages; n++) {
@@ -1918,11 +1959,23 @@ async function readImageClaude(file, date) {
   throw new Error('売上明細か営業日報か判別できませんでした');
 }
 
+// 拡張子がない・いつもと違う名前のときは、中身で種類を見分ける
+async function extOf(file) {
+  const ext = (file.name || '').toLowerCase().split('.').pop();
+  if (file.type.startsWith('image/') || ['csv', 'pdf', 'xlsx', 'xls', 'xlsm', 'html', 'htm'].includes(ext)) return ext;
+  const h = await file.slice(0, 4096).text();
+  if (/^\s*%PDF/.test(h)) return 'pdf';
+  if (h.startsWith('PK')) { const z = new TextDecoder('latin1').decode(await file.arrayBuffer()); return !z.includes('xl/workbook.xml') ? ext : z.includes('xl/vbaProject.bin') ? 'xlsm' : 'xlsx'; }
+  if (/<(!doctype|html|head|table)/i.test(h)) return 'xls';
+  if (file.size < 2e6) { try { if (Core.parseSales(await readCSV(file))) return 'csv'; } catch { return 'csv'; } }
+  return ext;
+}
 // 種類（売上明細・営業日報・勤怠・スコアカード）は、ファイルの中身で見分ける。スコアカードは cards に入れて、あとで takeCards が決める
 async function handle(file, cards) {
+  state.files = state.files.filter(o => !(o.net && o.name === file.name)); // ネットにつながらず読めなかったファイルの入れ直し
   const f = addFileRow(file.name || 'スクリーンショット'); f.zone = 'data'; f.file = file;
   try {
-    const ext = (file.name || '').toLowerCase().split('.').pop();
+    const ext = f.ext = await extOf(file);
     let got = [];
     // Touch On Time の勤怠（拡張子は .xls だが中身はHTML）
     const isHtml = ['xls', 'html', 'htm'].includes(ext) && /<(!doctype|html|head|table)/i.test(await file.slice(0, 4096).text());
@@ -1934,9 +1987,9 @@ async function handle(file, cards) {
       if (!r.date) { f.pending = r; f.done = true; f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像）'; renderFiles(); render(); return; }
       got = [r];
     }
-    else if (isHtml) { const L = Core.parseWorkList(await file.text()); if (!L) throw new Error('Touch On Time の日別データではありません'); got = [L]; }
-    else if (ext === 'csv') { const s = Core.parseSales(await readCSV(file)); if (!s) throw new Error('売上明細の形式ではありません'); got = [s]; }
-    else if (ext === 'pdf') { const r = Core.parseReport(...(([a, ...b]) => [a, b])(await readPDF(file))); if (!r || !r.date) throw new Error('営業日報の形式ではありません'); got = [r]; }
+    else if (isHtml) { const L = Core.parseWorkList(await file.text()); if (!L) throw new Error('Touch On Time の勤怠ではありません。「日別データ」からダウンロードしたファイルを入れてください'); got = [L]; }
+    else if (ext === 'csv') { const s = Core.parseSales(await readCSV(file)); if (!s) throw new Error('売上明細ではありません。Tasty Qube の「売上内訳明細」から出力したCSVを入れてください'); got = [s]; }
+    else if (ext === 'pdf') { const r = Core.parseReport(...(([a, ...b]) => [a, b])(await readPDF(file))); if (!r || !r.date) throw new Error('営業日報ではありません。Tasty Qube の「売上日報」から出力したPDFを入れてください'); got = [r]; }
     else if (['xlsx', 'xls', 'xlsm'].includes(ext)) {
       const buf = await file.arrayBuffer(), x = await readXLSX(file);
       if (!state.files.includes(f)) return;
@@ -1963,7 +2016,10 @@ async function handle(file, cards) {
   } catch (e) {
     if (!state.files.includes(f)) return;
     let m = e.message || String(e);
-    if (/Invalid PDF|PDF header|password|Missing PDF|InvalidPDF/i.test(m)) m = 'PDFを開けませんでした。ファイルが壊れているか、パスワード付きのPDFです。Tasty Qubeからもう一度ダウンロードしてください';
+    if (e?.net) f.net = true;
+    else if (/password/i.test(m) && f.ext !== 'pdf') m = 'パスワード付きのファイルです。Excelで開き、パスワードを外して保存してから入れてください';
+    else if (/Invalid PDF|PDF header|password|Missing PDF|InvalidPDF/i.test(m)) m = 'PDFを開けませんでした。ファイルが壊れているか、パスワード付きのPDFです。Tasty Qubeからもう一度ダウンロードしてください';
+    else if (file.type.startsWith('image/') && !/[ぁ-んァ-ヶ一-龥]/.test(m)) m = '画像を読み込めませんでした。スクリーンショットの画像（png・jpg）を入れてください';
     else if (/zip|end of central directory|Corrupted|Unsupported/i.test(m)) m = 'ファイルを開けませんでした。壊れているか、対応していない形式です（xlsxで保存し直してください）';
     else if (!/[ぁ-んァ-ヶ一-龥]/.test(m)) { console.error(e); m = 'ファイルを読み込めませんでした。壊れているか、対応していない形式です。もう一度ダウンロードし直して入れてください'; }
     f.type = 'エラー'; f.note = m; f.err = true;
@@ -2062,7 +2118,8 @@ const inIs = d => { const n = inNeed(d), u = inOpen[d]; return u && (u.v || u.n 
 function focusMark() {
   const a = document.activeElement, box = a && a !== document.body && a.closest('#out,#scOut,#detail,#labOut'); if (!box) return () => {};
   const q = a.id ? '#' + CSS.escape(a.id) : a.classList.contains('fb') ? `tr[data-f="${a.closest('tr').dataset.f}"] .fb` : a.closest('.detail>summary') ? '#detail .detail>summary' : a.classList.contains('rowb') ? `#out tr[data-d="${a.closest('tr').dataset.d}"] .rowb` : a.dataset.pick ? `[data-pick="${a.dataset.pick}"]` : a.dataset.pickl ? `[data-pickl="${a.dataset.pickl}"]` : '';
-  return () => { if (q && !a.isConnected) document.querySelector(q)?.focus({ preventScroll: true }); };
+  const at = a.matches('input:not([type])') ? a.selectionStart : null; // 欄を作り直しても、カーソルの場所を保つ
+  return () => { if (!q || a.isConnected) return; const e = document.querySelector(q); e?.focus({ preventScroll: true }); if (at != null) e?.setSelectionRange?.(at, at); };
 }
 // 表に新しく出た日だけを、下から順に出す（計算し直しただけでは動かさない）
 const trk = tr => (tr.querySelector('[data-pickl]') ? 'l' : '') + (tr.querySelector('.fb,b')?.textContent || ''), trs = q => new Set([...document.querySelectorAll(q + ' tbody tr')].map(trk)), newTrs = (q, had) => Mo.rise([...document.querySelectorAll(q + ' tbody tr')].filter(tr => !had.has(trk(tr))), 14, 40);
@@ -2100,10 +2157,14 @@ function renderAll() {
 }
 
 let ckOpen = false; // 照合チェックの一覧を開いているか（計算し直しても保つ）
-function inp(id, lab, v, ch) { return `<div><label for="${id}">${esc(lab)}</label><input id="${id}" ${ch ? `aria-label="${esc(ch)} ${esc(lab)}" ` : ''}inputmode="numeric" value="${esc(v ?? '')}"></div>`; }
+// 数字として読めない入力（bad）は、入れた文字のまま残して理由を出し、直すまで書き込ませない
+const badIn = d => [state.reports[d], state.sales[d]].flatMap(g => Object.values(g?.bad || {}));
+const inpNg = (id, b) => b ? `<small class="ng" id="${id}-e">${esc(b.why)}</small>` : '';
+function inp(id, lab, v, ch, b) { return `<div><label for="${id}">${esc(lab)}</label><input id="${id}" ${ch ? `aria-label="${esc(ch)} ${esc(lab)}" ` : ''}${b ? `class="bad" aria-invalid="true" aria-describedby="${id}-e" ` : ''}inputmode="numeric" value="${esc(b ? b.raw : v ?? '')}">${ch ? '' : inpNg(id, b)}</div>`; }
 function renderDetail() {
   const d = state.sel;
-  const dOld = $('detail')._d; $('detail')._d = d; if (!d || (!state.sales[d] && !state.reports[d])) { $('detail').innerHTML = ''; return; }
+  const dOld = $('detail')._d; if (inIme && dOld === d && document.activeElement?.closest('#detail')) return; // 日本語入力で変換しているあいだは、欄を作り直さない
+  inIme = false; $('detail')._d = d; if (!d || (!state.sales[d] && !state.reports[d])) { $('detail').innerHTML = ''; return; }
   if (dOld !== d) queueMicrotask(() => Mo.rise($('detail').children, 14));
   const s = state.sales[d], r = state.reports[d];
   const warns = [];
@@ -2113,34 +2174,40 @@ function renderDetail() {
   if (s?.taxIncl && r?.taxIncl && s.taxIncl !== r.taxIncl) warns.push(`税込売上が合いません：明細 ${yen(s.taxIncl)}円／日報 ${yen(r.taxIncl)}円。別の日や別の店舗のファイルかもしれません。`);
   if (s?.fromImage || r?.fromImage) warns.push('画像から読み取った数字があります。下の値が帳票と合っているか確認してください。');
   warns.push(...['sales', 'report'].map(k => dupBad(k, d)).filter(Boolean), ...specialNotes(d));
-  const chs = Core.CH.map(c => `<div class="chr" role="group" aria-label="${esc(c.label)}"><span>${esc(c.label)}</span>${inp(`s-${c.k}-amt`, '税込金額', s?.ch?.[c.k]?.amt ?? 0, c.label)}${inp(`s-${c.k}-n`, '件数', s?.ch?.[c.k]?.n ?? 0, c.label)}</div>`).join('');
+  const chs = Core.CH.map(c => `<div class="chr" role="group" aria-label="${esc(c.label)}"><span>${esc(c.label)}</span>${[['amt', '税込金額'], ['n', '件数']].map(([f, lab]) => inp(`s-${c.k}-${f}`, lab, s?.ch?.[c.k]?.[f] ?? 0, c.label, s?.bad?.[`s-${c.k}-${f}`])).join('')}${['amt', 'n'].map(f => inpNg(`s-${c.k}-${f}`, s?.bad?.[`s-${c.k}-${f}`])).join('')}</div>`).join('');
   $('detail').innerHTML = `<details class="detail"${inIs(d) ? ' open' : ''}><summary><h3>${esc(dlabel(d))} の入力値</h3></summary>
     ${warns.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
     ${ckList(d)}
     ${needConfirm(d) ? `<label class="conf"><input type="checkbox" id="conf" ${state.confirm[d] ? 'checked' : ''}> ${(state.sales[d]?.dateFrom === 'manual' || state.reports[d]?.dateFrom === 'manual') ? `スクリーンショットの営業日が ${esc(dlabel(d))} で正しいこと、` : ''}${specialNotes(d).length ? '上の注意の内容と、' : ''}下の数字が帳票と合っていることを確認した</label>` : ''}
-    <div class="ins"><fieldset><legend>営業日報</legend><div class="g3">${inp('r-net', '純売上', r?.net)}${inp('r-budget', '予算（計画）', r?.budget)}${inp('r-cust', '客数（実績）', r?.customers)}</div></fieldset>
+    <div class="ins"><fieldset><legend>営業日報</legend><div class="g3">${inp('r-net', '純売上', r?.net, '', r?.bad?.['r-net'])}${inp('r-budget', '予算（計画）', r?.budget, '', r?.bad?.['r-budget'])}${inp('r-cust', '客数（実績）', r?.customers, '', r?.bad?.['r-cust'])}</div></fieldset>
     <fieldset><legend>売上明細の「売掛」</legend><div class="chs">${chs}</div></fieldset></div></details>`;
   const dt = $('detail').firstElementChild; dt.firstElementChild.onclick = () => { const v = !dt.open, tr = $('out').querySelector(`tr[data-d="${d}"]`); inSet(d, v); tr?.classList.toggle('sel', v); tr?.querySelector('.rowb')?.setAttribute('aria-pressed', v); };
   const cd = $('detail').querySelector('.ckd'); if (cd) cd.querySelector('summary').onclick = () => { ckOpen = !cd.open; };
-  $('detail').querySelectorAll('.ins input').forEach(el => el.addEventListener('input', onEdit));
+  $('detail').querySelectorAll('.ins input').forEach(el => { el.addEventListener('input', onEdit); el.addEventListener('compositionend', onEdit); });
   const cf = $('conf'); if (cf) cf.onchange = () => { inSet(d, true); state.confirm[d] = cf.checked; render(); };
 }
+let inIme = false; // 日本語入力で変換しているあいだ
 function onEdit(e) {
-  const d = state.sel, id = e.target.id, raw = e.target.value.trim();
-  let v;
-  try { v = raw === '' ? null : Core.yenInt(raw); if (v != null && v < 0) throw 0; e.target.classList.remove('bad'); } catch { e.target.classList.add('bad'); return; }
+  const el0 = e.target, d = state.sel, id = el0.id, half = t => t.normalize('NFKC').trim(), raw = half(el0.value); // 全角の数字は半角にして読む
+  inIme = e.type === 'input' && !!e.isComposing;
+  let v = null, why = '';
+  if (/^[-−‐ー]/.test(raw)) why = 'マイナスは入力できません';
+  else if (/^\d[\d,]*\.\d*$/.test(raw) && !/\.0+$/.test(raw)) why = '小数は入力できません';
+  else if (raw && !/^¥?\d[\d,]*(\.0+)?円?$/.test(raw)) why = '数字で入力してください';
+  else if (raw) try { v = Core.yenInt(raw); } catch { why = '数字が大きすぎます'; }
   state.confirm[d] = false; inSet(d, true);
-  if (id.startsWith('r-')) {
-    const r = state.reports[d] ||= { kind: 'report', date: d, net: null, customers: null, budget: null };
-    r[{ 'r-net': 'net', 'r-cust': 'customers', 'r-budget': 'budget' }[id]] = v; r.edited = true;
-    if (r.mkChecks) r.checks = r.mkChecks(); // 直した値で照合し直す
-  } else {
-    const [, k, f] = id.split('-');
-    const s = state.sales[d] ||= { kind: 'sales', date: d, store: state.reports[d]?.store || '', ch: Object.fromEntries(Core.CH.map(c => [c.k, { n: 0, amt: 0 }])) };
-    s.ch[k][f] = v ?? 0; s.edited = true;
-    if (s.mkChecks) s.checks = s.mkChecks(); // 直した値で照合し直す
+  const isR = id.startsWith('r-'), g = isR ? state.reports[d] ||= { kind: 'report', date: d, net: null, customers: null, budget: null }
+    : state.sales[d] ||= { kind: 'sales', date: d, store: state.reports[d]?.store || '', ch: Object.fromEntries(Core.CH.map(c => [c.k, { n: 0, amt: 0 }])) };
+  g.edited = true;
+  if (why) (g.bad ||= {})[id] = { raw: el0.value, why, name: el0.getAttribute('aria-label') || el0.previousElementSibling.textContent };
+  else {
+    if (g.bad) delete g.bad[id];
+    if (isR) g[{ 'r-net': 'net', 'r-cust': 'customers', 'r-budget': 'budget' }[id]] = v;
+    else { const [, k, f] = id.split('-'); g.ch[k][f] = v ?? 0; }
+    if (g.mkChecks) g.checks = g.mkChecks(); // 直した値で照合し直す
   }
-  const keep = id; render(); const el = $(keep); if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); }
+  const right = half(el0.value.slice(el0.selectionStart ?? el0.value.length)).replace(why ? '' : /[^\d]/g, '').length; // 途中の数字を直しているときに、カーソルを動かさない
+  render(); const el = $(id); if (el && el !== el0) { const p = Math.max(0, el.value.length - right); el.focus(); el.setSelectionRange?.(p, p); }
 }
 
 async function copy(kind) {
@@ -2244,15 +2311,18 @@ function pyBadge() {
   else { b.innerHTML = 'Python検算を読み込めませんでした。ネット接続を確認してください <button id="pyRetry">再試行</button>'; $('pyRetry').onclick = loadPy; }
 }
 function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error('読み込み失敗')); document.head.appendChild(el); }); }
+let pyRun = 0;
 async function loadPy() {
+  const run = ++pyRun, fail = () => { if (run === pyRun && pyState === 'loading') { pyState = 'failed'; pyBadge(); render(); } };
   pyState = 'loading'; pyBadge(); render();
+  const slow = setTimeout(fail, 90000); // 途中で通信が切れると、終わりの知らせが来ないことがある。遅れて届いたときは、そのまま使う
   try {
     if (!window.loadPyodide) await loadScript(PY_URL + 'pyodide.js');
-    py = await loadPyodide({ indexURL: PY_URL });
-    py.runPython(PY_CODE);
-    pyState = 'ready'; pySig = ''; pyLSig = '';
-  } catch (e) { console.error(e); pyState = 'failed'; }
-  pyBadge(); render();
+    const m = await loadPyodide({ indexURL: PY_URL }); if (pyState === 'ready') return;
+    m.runPython(PY_CODE); py = m;
+    pyState = 'ready'; pySig = ''; pyLSig = ''; pyBadge(); render(); netAgain();
+  } catch (e) { console.error(e); fail(); }
+  finally { clearTimeout(slow); }
 }
 function pyPayload() {
   const p = {};
@@ -2292,6 +2362,8 @@ const CROSS = [['gift', '商品券'], ['credit', 'クレジット'], ['emoney', 
 function specialNotes(d) {
   const s = state.sales[d], out = [...(s?.notes || []), ...(state.reports[d]?.notes || [])];
   const neg = Core.CH.filter(c => (s?.ch?.[c.k]?.amt || 0) < 0 || (s?.ch?.[c.k]?.n || 0) < 0).map(c => c.label);
+  const r = state.reports[d], t = s && r ? Core.compute(s, r) : null, low = t ? [['売上', t.s.tento], ['客数', t.c.tento]].filter(x => x[1] < 0).map(x => x[0]) : [];
+  if (low.length) out.push(`店頭の${low.join('と')}がマイナスになります。デリバリーと mobile の合計が、営業日報の${low.map(x => x === '売上' ? '純売上' : '客数').join('・')}より多くなっています`);
   if (neg.length) out.push(`${neg.join('・')} にマイナス（返品・取消など）があります。税抜は「税込 − 税込×8/108 の切り捨て」で計算しています。会社のルールと合っているか確認してください`);
   return out;
 }
@@ -2304,11 +2376,13 @@ function confirmReasons(d) {
   if ((s?.notes || []).some(n => /DiDi/.test(n))) out.push('DiDiの売上');
   if (r?.notes?.length) out.push('営業の途中で出力した可能性');
   if (Core.CH.some(c => (s?.ch?.[c.k]?.amt || 0) < 0 || (s?.ch?.[c.k]?.n || 0) < 0)) out.push('マイナス（返品など）');
+  const t = s && r ? Core.compute(s, r) : null; if (t && (t.s.tento < 0 || t.c.tento < 0)) out.push('マイナスになる店頭の数字');
   return out;
 }
 function needConfirm(d) { const s = state.sales[d], r = state.reports[d]; return !!(s?.fromImage || r?.fromImage || s?.manual || r?.manual || s?.edited || r?.edited || specialNotes(d).length); }
 function verdict(d) {
-  const s = state.sales[d], r = state.reports[d];
+  const s = state.sales[d], r = state.reports[d], bad = badIn(d);
+  if (bad.length) return { ok: false, why: bad.map(b => `入力値の「${b.name}」：${b.why}`) };
   if (!s) return { ok: false, why: ['売上明細がありません'] };
   if (!r || r.net == null || r.customers == null) return { ok: false, why: ['営業日報（純売上・客数）がありません'] };
   const why = [dupBad('sales', d), dupBad('report', d)].filter(Boolean);
@@ -2532,7 +2606,7 @@ async function openViewer(i) {
   const body = $('vwBody'); body.className = 'vwsc'; body.textContent = '読み込み中…';
   $('vwCap').textContent = `${f.name}　${f.type}${f.date ? '　' + dlabel(f.date) : ''}`;
   openWin('viewer', 'vwClose');
-  const ext = (f.name || '').toLowerCase().split('.').pop();
+  const ext = f.ext || (f.name || '').toLowerCase().split('.').pop();
   try {
     if (f.img) { const im = new Image(); im.src = f.img; im.alt = f.name; body.replaceChildren(im); return; }
     const L = f.got?.[0]?.kind === 'labor' ? f.got[0] : null;
@@ -2543,7 +2617,7 @@ async function openViewer(i) {
       body.className = 'vwsc vwtab'; body.replaceChildren(t); return;
     }
     if (ext === 'pdf') {
-      needLib('pdfjsLib');
+      await needLib('pdfjsLib');
       const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.file.arrayBuffer()), CMapReaderFactory: EmbeddedCMaps, cMapUrl: 'embedded/', cMapPacked: true, useWorkerFetch: false, isEvalSupported: false }).promise;
       const out = [];
       for (let n = 1; n <= Math.min(doc.numPages, 5); n++) {
@@ -2558,7 +2632,7 @@ async function openViewer(i) {
     }
     let rows;
     if (ext === 'csv') rows = await readCSV(f.file);
-    else { needLib('XLSX'); const wb = XLSX.read(await f.file.arrayBuffer(), { cellDates: true }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }); }
+    else { await needLib('XLSX'); const wb = XLSX.read(await f.file.arrayBuffer(), { cellDates: true }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }); }
     rows = rows.filter(r => r.some(v => String(v).trim() !== '')).slice(0, 400);
     const w = Math.max(...rows.map(r => r.length));
     const t = document.createElement('table'); t.className = 'csvt';
@@ -2583,6 +2657,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('askm')
 const ckAUTO = true; var ckT = 0, ckSeen = new Set(), ckSig = '', ckFrom = 0, ckN = 0, ckSc = { seq: -1, l: [] };
 const ckId = f => (f._ck ||= ++ckN), ckDays = ds => ds.length === 1 ? esc(dlabel(ds[0])) : esc(Log.range(ds, mdS));
 function chkLater(ms = 500) { clearTimeout(ckT); ckT = setTimeout(chkRun, ms); }
+const pyDo = () => pyState === 'failed' ? { todo: 'ネット接続を確認して、「再試行」を押してください。', go: ['再試行', loadPy] } : { todo: 'ネット接続を確認して、ページを開き直してください。', go: null };
 // 今ある「確認すること」。auto：自分から窓を出すもの。ids：一度出したものを覚えておくための印
 function chkList() {
   const m = new Map(), out = [], add = (g, d, o) => { const x = m.get(g); if (x) { x.ds.push(d); return; } const n = { ds: d ? [d] : [], g, auto: true, why: [], ids: null, ...o }; m.set(g, n); out.push(n); };
@@ -2593,16 +2668,17 @@ function chkList() {
   for (const d of dates()) {
     const v = verdict(d), s = state.sales[d], r = state.reports[d]; if (v.ok || v.pending) continue;
     const hand = !!(s?.edited || s?.manual || r?.edited || r?.manual), day = ['この日を開く', () => chkDay(d)], at = '計算結果', kind = 'sales';
+    if (badIn(d).length) { add('bad' + d, d, { kind, at, auto: false, why: v.why, todo: '', go: day }); continue; }
     if (!s || !r || r.net == null || r.customers == null) { const w = !s ? '売上明細（CSV）' : '営業日報（PDF）'; add('miss' + w, d, { kind, at, auto: false, why: [`${w}がありません`], todo: `この日の${w}を入れてください。`, go: ['ファイルを選ぶ', () => $('pick').click()] }); continue; }
     const dup = v.why.filter(w => /使わない方を × で外して/.test(w)), py = v.why.filter(w => /^Python/.test(w)), cf = v.why.filter(w => /下の確認チェックが必要です$/.test(w)), ng = v.why.filter(w => ![dup, py, cf].some(l => l.includes(w)));
     if (dup.length) { add('dup' + dup.join(), d, { kind, at, why: dup, todo: '', go: files }); continue; } // どちらかを外すまでは、ほかの違いは確かめようがない
     if (ng.length) add('ng' + ng.join() + (s.fromImage || r.fromImage), d, { kind, at, auto: !hand, why: ng, todo: s.fromImage || r.fromImage ? '帳票と見比べて、違う数字を直してください。' : '売上明細と営業日報が、同じ日・同じ店舗のものか確認して、違っていたら正しいファイルを入れ直してください。', go: day });
     else if (cf.length) add('conf' + d, d, { kind, at, auto: !hand, why: [`${confirmReasons(d).join('・') || '確認が必要な数字'}があります`], todo: '帳票と数字が合っているか見て、合っていればチェックを入れてください。', go: day });
-    if (py.length) add('py' + py.join(), d, { kind, at, why: py, todo: 'ネット接続を確認して、ページを開き直してください。', ids: ['py'] });
+    if (py.length) add('py' + py.join(), d, { kind, at, why: py, ...pyDo(), ids: ['py'] });
   }
   for (const d of Object.keys(state.labor).sort()) {
     const v = labVerdict(d); if (v.ok || v.pending) continue; const dup = /使わない方を × で外して/.test(v.why), py = /^Python/.test(v.why);
-    add('lab' + (py ? 'py' : d), d, { kind: 'lab', at: 'レーバー', why: [v.why], todo: dup ? '' : py ? 'ネット接続を確認して、ページを開き直してください。' : 'Touch On Time で打刻を確認して、直してから、その日の勤怠をもう一度ダウンロードして入れてください。', go: dup ? files : py ? null : ['レーバーの表を見る', () => chkLab(d)], ids: py ? ['py'] : null });
+    add('lab' + (py ? 'py' : d), d, { kind: 'lab', at: 'レーバー', why: [v.why], todo: dup ? '' : py ? pyDo().todo : 'Touch On Time で打刻を確認して、直してから、その日の勤怠をもう一度ダウンロードして入れてください。', go: dup ? files : py ? pyDo().go : ['レーバーの表を見る', () => chkLab(d)], ids: py ? ['py'] : null });
   }
   if (state.scorecard && ckSc.seq === scSeq) for (const x of ckSc.l) add('sc' + x.k + x.w, x.d, { kind: 'sc', at: 'スコアカードに書き込む', why: [x.w], todo: x.todo, go: ['書き込む表を見る', () => chkGo($('scOut').querySelector(`[data-pick${x.lab ? 'l' : ''}="${x.d}"]`)?.closest('tr') || $('scOut'))] });
   for (const x of out) { x.ds = [...new Set(x.ds)].sort(); x.ids ||= x.ds.length ? x.ds.map(d => x.g + '|' + d) : [x.g]; if (x.kind === 'sc') x.ids = x.ids.map(k => k + '|' + state.scorecard.name); }
@@ -2662,11 +2738,13 @@ $('alertm').onclick = e => { if (e.target === $('alertm')) $('alertm').hidden = 
 let scSeq = 0;
 // スコアカードに今どこまで入っているかを読んで、チェック表に出す（読めなくても、ほかの動きには影響させない）
 async function readFilled(sc) {
-  try { needLib('JSZip'); const t = new Date(), p = n => String(n).padStart(2, '0'), buf = sc.buf, o = await Core.openScorecard(JSZip, buf.slice(0)), F = await Core.filledTo(o, `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`); F.ms = o.sheets.map(x => x.ym).filter(Boolean); if (sc.buf === buf) sc.filled = F; }
+  try { await needLib('JSZip'); const t = new Date(), p = n => String(n).padStart(2, '0'), buf = sc.buf, o = await Core.openScorecard(JSZip, buf.slice(0)), F = await Core.filledTo(o, `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`); F.ms = o.sheets.map(x => x.ym).filter(Boolean); if (sc.buf === buf) sc.filled = F; }
   catch (e) { console.error(e); sc.filled = null; }
   if (state.scorecard === sc) renderScInfo();
 }
-async function openSC() { needLib('JSZip'); return Core.openScorecard(JSZip, state.scorecard.buf.slice(0)); }
+let scNet = false; // ネットにつながらず、スコアカードを開けていない
+async function openSC() { const { buf } = state.scorecard; await needLib('JSZip'); return Core.openScorecard(JSZip, buf.slice(0)); }
+const scAgain = () => { readFilled(state.scorecard); render(); };
 // 人が入り切りしたチェックは、中身（数字・店・書き込み先の状態）が同じ間だけ覚えておく。変わったら最初の判断（def）に戻す
 function setPick(map, d, can, def, v) { const k = map + d, sig = JSON.stringify(v), u = state.pickUser[k]; state.pickSig[k] = sig; state[map][d] = !can ? null : u && u.sig === sig ? u.val : def; }
 function userPick(map, d, val) { state[map][d] = val; state.pickUser[map + d] = { sig: state.pickSig[map + d], val }; }
@@ -2678,7 +2756,7 @@ async function renderSC() {
   if (!sc0) { $('scOut').innerHTML = ''; $('scHint').textContent = state.cards ? `スコアカードが${state.cards.length}つ入っています。上の表で、使う方を選んでください。` : 'まだスコアカードがありません'; return; }
   const ds = Object.keys(state.sales).sort(), dl = Object.keys(state.labor).sort();
   if (!ds.length && !dl.length) { $('scOut').innerHTML = '<div class="empty">まだ書き込む日がありません</div>'; ckSc = { seq, l: [] }; return; }
-  let sc; try { sc = await openSC(); } catch (e) { if (seq === scSeq) { ckSc = { seq, l: [{ d: '', k: 'open', w: 'スコアカードを開けませんでした', todo: 'Excelで開いて「Excel ブック（*.xlsx）」で保存し直してから入れてください。' }] }; chkLater(); } if (seq === scSeq) $('scOut').innerHTML = `<p class="warn">スコアカードを開けませんでした。Excelで開いて「Excel ブック（*.xlsx）」で保存し直してから入れてください（${esc(e.message)}）</p>`; return; }
+  let sc; try { sc = await openSC(); scNet = false; } catch (e) { if (seq === scSeq && (scNet = !!e?.net)) { ckSc = { seq, l: [] }; $('scOut').innerHTML = '<p class="warn">ネットにつながらないため、スコアカードを開けませんでした。<button type="button" id="scRe">再試行</button></p>'; $('scRe').onclick = scAgain; return; } if (seq === scSeq) { ckSc = { seq, l: [{ d: '', k: 'open', w: 'スコアカードを開けませんでした', todo: 'Excelで開いて「Excel ブック（*.xlsx）」で保存し直してから入れてください。' }] }; chkLater(); } if (seq === scSeq) $('scOut').innerHTML = `<p class="warn">スコアカードを開けませんでした。Excelで開いて「Excel ブック（*.xlsx）」で保存し直してから入れてください（${esc(e.message)}）</p>`; return; }
   const rows = [], lrows = [];
   for (const d of ds) {
     const s = state.sales[d], r = state.reports[d], res = Core.compute(s, r);
@@ -2767,16 +2845,18 @@ async function renderSC() {
 function updGo() {
   const ps = Object.keys(state.pick).filter(d => state.pick[d]), pl = Object.keys(state.pickL).filter(d => state.pickL[d]);
   const n = new Set([...ps, ...pl]).size, can = [...Object.values(state.pick), ...Object.values(state.pickL)].some(v => v != null);
-  const b = $('scGo'); b.hidden = false; b.disabled = !n;
+  const b = $('scGo'); b.hidden = false; if (scBusy) return; b.disabled = !n;
   const what = ps.length && pl.length ? '（売上とレーバー）' : pl.length ? '（レーバー）' : '';
   $('goNote').textContent = '';
   b.textContent = n ? `選んだ${n}日分${what}を書き込んで出力` : can ? '書き込む日にチェックを入れてください' : '書き込める日がまだありません（下の理由を確認）';
 }
+let scBusy = false; // 書き込んでいるあいだは、もう一度押せないようにする
 async function writeSC() {
+  if (scBusy) return;
   const ds = Object.keys(state.pick).filter(d => state.pick[d] && state.sales[d]).sort();
   const dl = Object.keys(state.pickL).filter(d => state.pickL[d] && state.labor[d]).sort();
   if (!ds.length && !dl.length) return;
-  const btn = $('scGo'); btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = '書き込み中…';
+  const btn = $('scGo'); scBusy = btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = '書き込み中…';
   try {
     const bad = ds.filter(d => !verdict(d).ok);
     if (bad.length) throw new Error('確認できていない日があります：' + bad.map(dlabel).join('、'));
@@ -2791,7 +2871,7 @@ async function writeSC() {
     if (!done.some(r => r.ok)) throw new Error(done.map(r => `${dlabel(r.date)}：${r.why}`).join('／') || '書き込める日がありません');
     const out = await sc.zip.generateAsync({ type: 'arraybuffer', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     // 書き込んだファイルを読み直して、すべてのセルが狙った値になっているか確認
-    needLib('XLSX');
+    await needLib('XLSX');
     const chkWb = XLSX.read(out.slice(0), { type: 'array' });
     let nCell = 0;
     for (const r of done.filter(r => r.ok)) {
@@ -2812,7 +2892,7 @@ async function writeSC() {
     const outName = `【${store.replace(/[\\/:*?"<>|]/g, '')}】score card${ymd(wd[0])}-${ymd(wd[wd.length - 1])}.xlsx`;
     const blob = new Blob([out]);
     const x = await readXLSX(blob);
-    let msg, saved = false;
+    let msg, saved = false; scBusy = false;
     if (!dlFn && !window.claude) {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = outName; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -2831,7 +2911,7 @@ async function writeSC() {
     }
     $('scLog').innerHTML = `<div class="log">${msg}${saved ? `<ul>${log}</ul>` : ''}</div>`; if (saved) Log.recDraw(); say($('scLog').querySelector('p')?.innerText || '');
   } catch (e) { $('scLog').innerHTML = `<p class="warn">書き込めませんでした：${esc(e.message || e)}</p>`; say($('scLog').innerText); }
-  btn.disabled = false; btn.removeAttribute('aria-busy'); render();
+  scBusy = btn.disabled = false; btn.removeAttribute('aria-busy'); render();
 }
 
 if (!window.claude) { document.querySelectorAll('[data-cl]').forEach(e => e.hidden = true); document.querySelectorAll('[data-site]').forEach(e => e.hidden = false); }
@@ -3010,7 +3090,7 @@ const Log = (() => {
     }).join('') || '<div class="no">まだ出力した記録はありません。</div>';
     const show = more ? list : list.slice(0, 10);
     el.innerHTML = `${bar}<div class="loglast">${box}</div>${ok ? '' : '<p class="warn">このブラウザの設定で、履歴を保存できません。ページを閉じると消えます。</p>'}
-    <table class="logt"><thead><tr><th scope="col">利用日時</th><th scope="col">店</th><th scope="col">入れた売上</th><th scope="col">入れた勤怠</th><th scope="col">書き込んだ売上</th><th scope="col">書き込んだレーバー</th></tr></thead><tbody>${show.map(r => `<tr><td>${esc(when(r.at))}${r.d && recOn ? `<button type="button" class="recb" data-rec="${esc(r.id)}" data-at="${esc(when(oat(r)))}">内容を見る</button>` : ''}</td><td>${esc(nameOf(r)) || nil('店名不明')}</td><td data-l="入れた売上">${short(r.s) || nil('なし')}</td><td data-l="入れた勤怠">${short(r.l) || nil('なし')}</td><td data-l="書き込んだ売上">${short(r.os) || nil(r.copy ? 'コピーのみ' : 'なし')}</td><td data-l="書き込んだレーバー">${short(r.ol) || nil('なし')}</td></tr>`).join('')}</tbody></table>
+    <table class="logt"><thead><tr><th scope="col">利用日時</th><th scope="col">店</th><th scope="col">入れた売上</th><th scope="col">入れた勤怠</th><th scope="col">書き込んだ<wbr>売上</th><th scope="col">書き込んだ<wbr>レーバー</th></tr></thead><tbody>${show.map(r => `<tr><td>${esc(when(r.at))}${r.d && recOn ? `<button type="button" class="recb" data-rec="${esc(r.id)}" data-at="${esc(when(oat(r)))}">内容を見る</button>` : ''}</td><td>${esc(nameOf(r)) || nil('店名不明')}</td><td data-l="入れた売上">${short(r.s) || nil('なし')}</td><td data-l="入れた勤怠">${short(r.l) || nil('なし')}</td><td data-l="書き込んだ売上">${short(r.os) || nil(r.copy ? 'コピーのみ' : 'なし')}</td><td data-l="書き込んだレーバー">${short(r.ol) || nil('なし')}</td></tr>`).join('')}</tbody></table>
     <div class="logb">${list.length > show.length ? `<button type="button" id="logMore">残り${list.length - show.length}件も見る</button>` : ''}${SHARE ? '' : '<button type="button" id="logDel">履歴を削除</button>'}</div>`; re();
     for (const b of el.querySelectorAll('[data-rec]')) b.onclick = () => Rec.open('', days, { rec: b.dataset.rec }, b.dataset.at);
     if ($('logMore')) $('logMore').onclick = () => { more = true; draw(); };
