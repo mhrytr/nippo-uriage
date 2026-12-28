@@ -238,6 +238,7 @@ html.lock{overflow:hidden}
 .gsteps li{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .gh{display:flex;gap:12px;align-items:flex-start}.gh b{font-size:16px;display:block;line-height:1.45;padding-top:3px}.gh p{margin:3px 0 0;font-size:14px;color:var(--sub);line-height:1.75}
 .gh .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:light-dark(#ff6f59,#ff8a76);color:#14231f;font:700 14px "Inter Tight",sans-serif}
+.gh p{overflow-wrap:anywhere}
 .gsteps p strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 58%,light-dark(#ffe9a8,#5a4a16) 58%)}
 .gsteps .tip{margin:9px 0 0;font-size:13px;padding:9px 12px;border-radius:9px;background:var(--bbg);color:var(--ink)}
 .gsteps .gbtn{margin-top:10px}
@@ -524,14 +525,14 @@ if (!(window.CSS && CSS.supports && CSS.supports('color', 'light-dark(#000,#fff)
 <button class="lgo" id="lgB" type="submit">ログイン</button>
 </form>
 <section class="lset" id="lgTl" aria-labelledby="lgSt" hidden><h2 id="lgSt">店舗のログイン</h2><ul id="lgSl"></ul></section>
-<p class="mver">Ver. 1.03.01</p>
+<p class="mver">Ver. 1.03.02</p>
 </main>
 <main class="scr" id="vMenu" aria-labelledby="mnT" hidden>
 <div class="sband"><div class="swrap"><div class="hm"><svg id="mnI" viewBox="10 12 78 76" aria-hidden="true"><rect x="19" y="38" width="60" height="45" rx="5" fill="#fff"/><rect x="27" y="56" width="21" height="16" rx="3" fill="#8fd6ae"/><path d="M37.5 56v16" stroke="#fff" stroke-width="2.4"/><path d="M55 83V59a3 3 0 013-3h10a3 3 0 013 3v24z" fill="#0b5a4d"/><circle cx="59.500" cy="70.500" r="1.900" fill="#ff6f59"/><path d="M22.0 17H32.8L27.4 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M32.8 17H43.6L41.8 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M43.6 17H54.4L56.2 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/><path d="M54.4 17H65.2L70.6 40a7.2 7.2 0 01-14.4 0z" fill="#5fb58a"/><path d="M65.2 17H76.0L85.0 40a7.2 7.2 0 01-14.4 0z" fill="#e6f5c8"/></svg><div><p class="who" id="mnH" hidden>ログイン中</p><h1 id="mnT" tabindex="-1">店舗メニュー</h1></div></div><button type="button" class="gbtn2" id="mnO" hidden>ログアウト</button></div></div>
 <div class="newsb" id="mnA" hidden></div>
 <div id="mnG" hidden></div>
 <ul class="tiles"><li><button type="button" class="tile" id="mnN"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#00463c"/><rect x="14" y="16" width="34" height="48" rx="5" fill="#e6f5c8"/><path d="M21 28h20M21 37h20M21 46h13" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="30" width="34" height="52" rx="5" fill="#fff"/><path d="M67 30v52M50 43h34M50 56h34M50 69h34" stroke="#8fd6ae" stroke-width="2.4"/><path d="M43 53h9M48.5 48.5 53 53l-4.500 4.500" stroke="#ff6f59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><strong>売上・勤怠計算<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small id="mnL"></small><em id="mnW" hidden>途中のファイルがあります</em></button></li><li id="mnRl" hidden><button type="button" class="tile" id="mnR"><svg class="ti" viewBox="0 0 98 98" aria-hidden="true"><rect width="98" height="98" fill="#e6f5c8"/><path d="M24 74h50" stroke="#00463c" stroke-width="5" stroke-linecap="round"/><rect x="28" y="48" width="10" height="20" rx="3" fill="#5fb58a"/><rect x="44" y="36" width="10" height="32" rx="3" fill="#0b7a5a"/><rect x="60" y="24" width="10" height="44" rx="3" fill="#ff6f59"/></svg><strong>売上の記録<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>保存した売上とレーバーを、月ごとに確認できます</small></button></li><li><button type="button" class="tile" id="mnS"><span class="ti tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.16 5.35L10.30 2.65L13.70 2.65L13.84 5.35L15.40 6.00L17.41 4.19L19.81 6.59L18.00 8.60L18.65 10.16L21.35 10.30L21.35 13.70L18.65 13.84L18.00 15.40L19.81 17.41L17.41 19.81L15.40 18.00L13.84 18.65L13.70 21.35L10.30 21.35L10.16 18.65L8.60 18.00L6.59 19.81L4.19 17.41L6.00 15.40L5.35 13.84L2.65 13.70L2.65 10.30L5.35 10.16L6.00 8.60L4.19 6.59L6.59 4.19L8.60 6.00z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>設定<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></strong><small>明るさ・文字の大きさ・最初に開く画面</small></button></li></ul>
-<p class="mver" id="ver">Ver. 1.03.01</p>
+<p class="mver" id="ver">Ver. 1.03.02</p>
 </main>
 <main class="scr" id="vSet" aria-labelledby="stT" hidden>
 <div class="sband"><div class="swrap"><div class="acbar"><button type="button" class="gbtn2" id="stB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="stBt">メニュー</span></button></div><h1 id="stT" tabindex="-1">設定</h1></div></div>
@@ -544,7 +545,7 @@ if (!(window.CSS && CSS.supports && CSS.supports('color', 'light-dark(#000,#fff)
 <section class="set" id="stShare" aria-labelledby="stH3"><h2 id="stH3">このアプリを共有する</h2><div class="sqr"><svg class="qr" viewBox="-3 -3 35 35" role="img" aria-label="共有サイトのQRコード" shape-rendering="crispEdges"><rect x="-3" y="-3" width="35" height="35" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM11 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z" fill="#0b1f1a"/></svg><div><p id="stU"></p><button type="button" class="sbtn" id="stL">リンクをコピー</button></div></div></section>
 <section class="set" aria-labelledby="stH4"><h2 id="stH4">この端末</h2>
 <div class="srow" id="stVr"><span class="sl">バージョン<small id="stV"></small></span><button type="button" class="sbtn" id="stN">更新を確認する</button></div>
-<details class="kosh" id="stK"><summary>更新履歴</summary><details class="kos1" open><summary>Ver. 1.03.01<small>2026/12/28</small></summary><ul><li>入力値の数字を1文字ずつ直すと、順番が入れ替わることがある不具合を修正</li><li>入力値の欄で、全角の数字も使えるように変更。数字以外が入っているときは、理由を表示</li><li>通信が途切れて読み込めなかったファイルを、つながったときに自動で読み直すように変更</li><li>拡張子のないファイルも読み込めるように変更</li><li>幅の狭いスマホや文字「大きめ」のときの、はみ出しと文字の重なりを修正</li><li>古いスマホで色が表示されないことがある不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.03.00<small>2026/12/28</small></summary><ul><li>設定に更新履歴を追加</li></ul></details><details class="kos1"><summary>Ver. 1.02.00<small>2026/12/28</small></summary><ul><li>画面の動きを追加（ログインの切り替え、オンオフ、画面の移り変わり、グラフなど）</li></ul></details><details class="kos1"><summary>Ver. 1.01.03<small>2026/12/27</small></summary><ul><li>お知らせをメニューだけに表示（売上・勤怠計算の画面には表示しない）</li></ul></details><details class="kos1"><summary>Ver. 1.01.02<small>2026/12/27</small></summary><ul><li>入力漏れの表示を修正（出力した直後、通信できないとき、日付や月が変わったとき）</li><li>掲載期限を過ぎたお知らせが表示されたままになる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.01<small>2026/12/27</small></summary><ul><li>お知らせがメニューに重なる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.00<small>2026/12/27</small></summary><ul><li>入力漏れの表示を追加（過去14日間）</li><li>お知らせに掲載期限を追加</li><li>お知らせの大きさを変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.05<small>2026/12/27</small></summary><ul><li>ログイン画面にもバージョンを表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.04<small>2026/12/27</small></summary><ul><li>「使い方」の区切りをなくし、1つの流れに変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.03<small>2026/12/26</small></summary><ul><li>画面の言葉を、仕事で使う言葉に統一</li></ul></details><details class="kos1"><summary>Ver. 1.00.02<small>2026/12/26</small></summary><ul><li>開いたとき、ログイン前にメニューが見える不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.00.01<small>2026/12/26</small></summary><ul><li>バージョンをメニューに表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.00<small>2026/12/26</small></summary><ul><li>売上・勤怠の計算と、スコアカードの出力</li><li>ログイン、お知らせ、利用履歴</li><li>売上の記録とグラフ</li><li>バージョンの番号を表示</li></ul></details></details>
+<details class="kosh" id="stK"><summary>更新履歴</summary><details class="kos1" open><summary>Ver. 1.03.02<small>2026/12/29</small></summary><ul><li>ファイルを読み込んでいる途中に選んだ日付が、消えることがある不具合を修正</li><li>送信や読み込みを待っているあいだに別の操作をすると、入力中の内容や表示が変わることがある不具合を修正</li><li>通信できないときに2つの画面で出力すると、売上の記録の一部が送信されないことがある不具合を修正</li><li>売上の記録を読み込めないまま時間がたったとき、「再試行」を表示するように変更</li></ul></details><details class="kos1"><summary>Ver. 1.03.01<small>2026/12/28</small></summary><ul><li>入力値の数字を1文字ずつ直すと、順番が入れ替わることがある不具合を修正</li><li>入力値の欄で、全角の数字も使えるように変更。数字以外が入っているときは、理由を表示</li><li>通信が途切れて読み込めなかったファイルを、つながったときに自動で読み直すように変更</li><li>拡張子のないファイルも読み込めるように変更</li><li>幅の狭いスマホや文字「大きめ」のときの、はみ出しと文字の重なりを修正</li><li>古いスマホで色が表示されないことがある不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.03.00<small>2026/12/28</small></summary><ul><li>設定に更新履歴を追加</li></ul></details><details class="kos1"><summary>Ver. 1.02.00<small>2026/12/28</small></summary><ul><li>画面の動きを追加（ログインの切り替え、オンオフ、画面の移り変わり、グラフなど）</li></ul></details><details class="kos1"><summary>Ver. 1.01.03<small>2026/12/27</small></summary><ul><li>お知らせをメニューだけに表示（売上・勤怠計算の画面には表示しない）</li></ul></details><details class="kos1"><summary>Ver. 1.01.02<small>2026/12/27</small></summary><ul><li>入力漏れの表示を修正（出力した直後、通信できないとき、日付や月が変わったとき）</li><li>掲載期限を過ぎたお知らせが表示されたままになる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.01<small>2026/12/27</small></summary><ul><li>お知らせがメニューに重なる不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.01.00<small>2026/12/27</small></summary><ul><li>入力漏れの表示を追加（過去14日間）</li><li>お知らせに掲載期限を追加</li><li>お知らせの大きさを変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.05<small>2026/12/27</small></summary><ul><li>ログイン画面にもバージョンを表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.04<small>2026/12/27</small></summary><ul><li>「使い方」の区切りをなくし、1つの流れに変更</li></ul></details><details class="kos1"><summary>Ver. 1.00.03<small>2026/12/26</small></summary><ul><li>画面の言葉を、仕事で使う言葉に統一</li></ul></details><details class="kos1"><summary>Ver. 1.00.02<small>2026/12/26</small></summary><ul><li>開いたとき、ログイン前にメニューが見える不具合を修正</li></ul></details><details class="kos1"><summary>Ver. 1.00.01<small>2026/12/26</small></summary><ul><li>バージョンをメニューに表示</li></ul></details><details class="kos1"><summary>Ver. 1.00.00<small>2026/12/26</small></summary><ul><li>売上・勤怠の計算と、スコアカードの出力</li><li>ログイン、お知らせ、利用履歴</li><li>売上の記録とグラフ</li><li>バージョンの番号を表示</li></ul></details></details>
 <div class="srow"><span class="sl" id="stDt"></span><button type="button" class="sbtn red" id="stD">削除</button></div>
 </section>
 </div>
@@ -1798,7 +1799,7 @@ const Mo = (() => {
 })();
 function toast(m, ms = 2200) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms); }
 
-function addFileRow(name) { const f = { name, type: '読み込み中…', note: '', err: false }; state.files.push(f); renderFiles(); return f; }
+function addFileRow(name) { const f = { name, type: '読み込み中…', note: '', err: false }; state.files.push(f); renderFiles(true); return f; }
 const wideMQ = matchMedia('(min-width:761px)');
 function filesBox(shown) {
   const b = $('filesBox'), bad = shown.filter(f => f.err || f.pending || (f.got || []).some(g => dupBad(g.kind, g.date))).length;
@@ -1808,14 +1809,18 @@ function filesBox(shown) {
   b._bad = bad; b._wide = wideMQ.matches;
 }
 wideMQ.addEventListener('change', () => renderFiles());
-function renderFiles() {
+// 日付を選んでいる途中（soft）は、ほかのファイルを読み終わっても一覧を作り直さない。選び終わったら作り直す
+let filesLate = false, drawn = []; // drawn：画面に出ている一覧の並び
+function renderFiles(soft) {
+  if (soft && document.activeElement?.matches('.pdate,.pok')) { filesLate = true; renderMx(); return; }
+  filesLate = false; drawn = [...state.files];
   const kc = f => f.err ? 'k-err' : /^売上明細/.test(f.type) ? 'k-sales' : /^営業日報/.test(f.type) ? 'k-report' : /^勤怠/.test(f.type) ? 'k-lab' : /^スコアカード/.test(f.type) ? 'k-sc' : '';
   renderMx();
-  const chip = f => { const i = state.files.indexOf(f);
+  const chip = f => { const i = drawn.indexOf(f);
     const ext = f.ext || (f.name || '').toLowerCase().split('.').pop();
     const canView = f.img || ['pdf', 'csv', 'xlsx', 'xls', 'xlsm'].includes(ext);
     const nm = canView && f.file ? `<button type="button" class="vw" data-view="${i}" title="${esc(f.name)}（押すと中身を見られます）">${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`;
-    const pend = f.pending ? `<span class="pd">日付がわかりませんでした。何日の画面ですか？</span><input type="date" class="pdate" data-pend="${i}" aria-label="${esc(f.name)}の日付"><button type="button" class="pok" data-pok="${i}">この日付にする</button>` : '';
+    const pend = f.pending ? `<span class="pd">日付がわかりませんでした。何日の画面ですか？</span><input type="date" class="pdate" data-pend="${i}" value="${esc(f.pday || '')}" aria-label="${esc(f.name)}の日付"><button type="button" class="pok" data-pok="${i}">この日付にする</button>` : '';
     return `<li class="${kc(f)}${f.pending ? ' k-pend' : ''}" title="${esc(f.name)}"><span class="${f.err ? 'e' : 't'}">${esc(f.type)}</span>${nm}${f.err && f.note ? `<span class="e">${esc(f.note)}</span>` : ''}${!f.err && (f.got || []).some(g => dupBad(g.kind, g.date)) ? '<span class="e">同じ日に2つ以上（中身が違う）</span>' : ''}${pend}${f.done ? `<button type="button" class="rm" data-rm="${i}" title="このファイルを外す" aria-label="${esc(f.name)}を外す">×</button>` : ''}</li>`; };
   const shown = state.files.filter(f => f.zone !== 'sc' || f.err);
   const dated = shown.filter(f => f.date && !f.err), other = shown.filter(f => (!f.date || f.err) && !f.pending), pend = shown.filter(f => f.pending);
@@ -1930,7 +1935,7 @@ JSONだけを返してください。形式：
 
 // スクリーンショット：POS画面の文字の形（見本）とドット単位で照合して読む
 async function readImage(file, f) {
-  f.type = '画像を読み取り中…'; renderFiles();
+  f.type = '画像を読み取り中…'; renderFiles(true);
   const bmp = await createImageBitmap(file);
   const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
   const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(bmp, 0, 0);
@@ -1984,7 +1989,7 @@ async function handle(file, cards) {
       f.img = URL.createObjectURL(file);
       const r = await readImage(file, f);
       if (!state.files.includes(f)) return;
-      if (!r.date) { f.pending = r; f.done = true; f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像）'; renderFiles(); render(); return; }
+      if (!r.date) { f.pending = r; f.done = true; f.type = (r.kind === 'sales' ? '売上明細' : '営業日報') + '（画像）'; renderFiles(true); render(); return; }
       got = [r];
     }
     else if (isHtml) { const L = Core.parseWorkList(await file.text()); if (!L) throw new Error('Touch On Time の勤怠ではありません。「日別データ」からダウンロードしたファイルを入れてください'); got = [L]; }
@@ -1997,7 +2002,7 @@ async function handle(file, cards) {
         f.zone = 'sc';
         if (ext !== 'xlsx') throw new Error('スコアカードは .xlsx のファイルを入れてください。Excelで開き、「名前を付けて保存」でファイルの種類を「Excel ブック（*.xlsx）」にすると使えます');
         f.type = 'スコアカード'; f.note = `${x.answers.find(a => a.store)?.store || ''} ${x.answers.length}日分`.trim(); f.done = true;
-        cards.push({ f, name: file.name, buf, x }); renderFiles(); return;
+        cards.push({ f, name: file.name, buf, x }); renderFiles(true); return;
       }
       if (!x.sales.length) throw new Error('売上明細・スコアカードのどちらの表も見つかりませんでした。勤怠ファイルを入れたのにこの表示が出たときは、Excelで保存し直したファイルです。もう一度ダウンロードして、開かずにそのまま入れてください');
       got = x.sales;
@@ -2026,7 +2031,7 @@ async function handle(file, cards) {
     if (e?.code === 'translated') { f.tr = true; showTranslated(file.name || ''); }
   }
   f.done = true;
-  renderFiles(); render();
+  renderFiles(true); render();
 }
 // 間違えて入れたファイルを外す（同じ日の同じ種類の別ファイルが残っていれば、そちらに戻す）
 function removeFile(f) {
@@ -2054,14 +2059,14 @@ function takeCards(cards) {
   const u = []; for (const c of cards) if (state.files.includes(c.f) && !u.some(o => sameBuf(o.buf, c.buf))) u.push(c); // 中身がまったく同じものは1つに数える
   if (!u.length) return;
   if (u.length === 1) { useCard(u[0]); return; }
-  resetSC(); state.cards = u; dropCards(u.map(c => c.f)); updCopyLabels(); renderFiles(); render();
+  resetSC(); state.cards = u; dropCards(u.map(c => c.f)); updCopyLabels(); renderFiles(true); render();
   u.forEach(async c => { await readFilled(c); if (state.cards?.includes(c)) renderMx(); });
 }
 function useCard(c) {
   const had = state.scorecard && state.scorecard.name; resetSC(); state.cards = null; dropCards([c.f]);
   for (const a of c.x.answers) state.answers[a.date] = a;
   state.scorecard = { name: c.name, buf: c.buf, layout: c.x.layout, storeHint: storeFromName(c.name), f: c.f, filled: c.filled };
-  readFilled(state.scorecard); updCopyLabels(); renderFiles(); render();
+  readFilled(state.scorecard); updCopyLabels(); renderFiles(true); render();
   if (had) toast(`スコアカードを「${c.name}」に入れ替えました`, 4000);
 }
 let epoch = 0, chain = Promise.resolve(); const prog = { n: 0, of: 0 }; // 「すべて削除」を押したら、まだ読んでいないファイルの読み込みもやめる
@@ -2588,11 +2593,13 @@ $('mxl').addEventListener('click', e => {
 });
 
 // 日付がわからなかったスクリーンショット：日付を入れて計算に加える／画像を見る
+$('files').addEventListener('input', e => { const f = e.target.matches('.pdate') && drawn[+e.target.dataset.pend]; if (f) f.pday = e.target.value; });
+$('files').addEventListener('focusout', () => setTimeout(() => { if (filesLate) renderFiles(true); }, 300));
 $('files').addEventListener('click', e => {
-  const rm = e.target.closest('[data-rm]'); if (rm) { const i = [...$('files').querySelectorAll('.rm')].indexOf(rm); removeFile(state.files[+rm.dataset.rm]); if (e.detail === 0) { const r = $('files').querySelectorAll('.rm'); (r[Math.min(i, r.length - 1)] || $('file')).focus(); } return; }
+  const rm = e.target.closest('[data-rm]'); if (rm) { const i = [...$('files').querySelectorAll('.rm')].indexOf(rm); removeFile(drawn[+rm.dataset.rm]); if (e.detail === 0) { const r = $('files').querySelectorAll('.rm'); (r[Math.min(i, r.length - 1)] || $('file')).focus(); } return; }
   const v = e.target.closest('[data-view]'); if (v) { openViewer(+v.dataset.view); return; }
   const ok = e.target.closest('[data-pok]'); if (!ok) return;
-  const f = state.files[+ok.dataset.pok], inp = document.querySelector(`[data-pend="${ok.dataset.pok}"]`);
+  const f = drawn[+ok.dataset.pok], inp = document.querySelector(`[data-pend="${ok.dataset.pok}"]`);
   const d = inp?.value;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) { toast('日付を入力してください'); inp?.focus(); return; }
   const r = f.pending; r.date = d; r.dateFrom = 'manual';
@@ -2601,8 +2608,10 @@ $('files').addEventListener('click', e => {
   if (!state.sel) state.sel = d;
   renderFiles(); render();
 });
+let vwRun = 0;
 async function openViewer(i) {
-  const f = state.files[i]; if (!f?.file && !f?.img) return;
+  const f = drawn[i]; if (!f?.file && !f?.img) return;
+  const run = ++vwRun, late = () => run !== vwRun; // 読んでいるあいだに別のファイルを開いたら、前のファイルの中身は出さない
   const body = $('vwBody'); body.className = 'vwsc'; body.textContent = '読み込み中…';
   $('vwCap').textContent = `${f.name}　${f.type}${f.date ? '　' + dlabel(f.date) : ''}`;
   openWin('viewer', 'vwClose');
@@ -2626,19 +2635,19 @@ async function openViewer(i) {
         await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
         out.push(cv);
       }
-      body.replaceChildren(...out);
+      if (late()) return; body.replaceChildren(...out);
       if (doc.numPages > 5) body.append(Object.assign(document.createElement('p'), { textContent: `（全${doc.numPages}ページのうち5ページまで表示）`, className: 'hint' }));
       return;
     }
     let rows;
     if (ext === 'csv') rows = await readCSV(f.file);
     else { await needLib('XLSX'); const wb = XLSX.read(await f.file.arrayBuffer(), { cellDates: true }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }); }
-    rows = rows.filter(r => r.some(v => String(v).trim() !== '')).slice(0, 400);
+    if (late()) return; rows = rows.filter(r => r.some(v => String(v).trim() !== '')).slice(0, 400);
     const w = Math.max(...rows.map(r => r.length));
     const t = document.createElement('table'); t.className = 'csvt';
     t.innerHTML = rows.map(r => `<tr>${Array.from({ length: w }, (_, k) => { const v = String(r[k] ?? ''); return `<td class="${/^-?[\d,]+(\.\d+)?$/.test(v.trim()) ? 'n' : ''}">${esc(v)}</td>`; }).join('')}</tr>`).join('');
     body.className = 'vwsc vwtab'; body.replaceChildren(t);
-  } catch (e) { body.textContent = '中身を表示できませんでした：' + (e.message || e); }
+  } catch (e) { if (!late()) body.textContent = '中身を表示できませんでした：' + (e.message || e); }
 }
 $('vwClose').onclick = () => { $('viewer').hidden = true; };
 // 手順の写真を押すと大きく表示
@@ -2646,7 +2655,7 @@ document.querySelectorAll('.gsteps img').forEach(img => {
   img.style.cursor = 'zoom-in'; img.title = '押すと大きく表示'; img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', `${img.alt}（大きく表示）`);
   img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } };
   img.onclick = () => {
-    const body = $('vwBody'); body.className = 'vwsc';
+    vwRun++; const body = $('vwBody'); body.className = 'vwsc';
     const im = new Image(); im.src = img.src; im.alt = img.alt; body.replaceChildren(im);
     $('vwCap').textContent = img.alt; openWin('viewer', 'vwClose');
   };
@@ -2965,6 +2974,8 @@ const Log = (() => {
   // 共通の履歴。利用日時・店名・日付の範囲・出力ファイル名を送る。店舗でログインしているときは、出力した売上とレーバーの数字も送る（ファイルや名前は送らない）
   const SHARE = window.claude ? '' : 'https://script.google.com/macros/s/AKfycbzqIZ2HoZLTX8d0sPxeUm1UomLEvwSs5QPkyon34It81Ix9F9XuvJE8eIhh6wk2lorESQ/exec';
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v || d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  // まだ送信できていない売上の記録。同じ端末で2つ開いているときは、もう一方の画面が残した分も一緒に持つ（gone は送り終えた分）
+  const boxKeep = (gone = []) => { const J = x => JSON.stringify(x), G = new Set(gone.map(J)), m = new Map(); for (const x of [...[].concat(load(QKEY, [])), ...box]) if (x && !G.has(J(x))) m.set(x.r + x.d, x); box = [...m.values()]; keep(QKEY, box); };
   let shared = SHARE ? load(SKEY, null) : null, dels = SHARE ? [].concat(load(DKEY, [])) : [], net = '', busy = false, timer = 0, asked = 0;
   if (shared && !Array.isArray(shared.list)) shared = null;
   let hand = Date.now(); const idle = () => Date.now() - hand > 6e5; // 最後に触った時刻
@@ -2986,13 +2997,13 @@ const Log = (() => {
       write(read().map(r => add.some(a => a.id === r.id && a.at === r.at) ? { ...r, n: 0 } : r)); dels = dels.filter(id => !del.includes(id)); keep(DKEY, dels);
       // 残さない設定なら控えは捨てる。書けなかったとき（kept:false）は、次につながったときにもう一度送る
       if (sent.length) recSay(res.data !== true ? '売上の記録は、まだ使えません。管理者メニューの「売上の記録」で確認できます' : res.kept === false ? 'スプレッドシートに保存できませんでした。後ほど自動で再送します' : res.other ? 'ログインしている店舗と違うスコアカードなので、売上の記録には保存していません' : `売上の記録に保存しました（${savedDays(sent)}日分）`);
-      recOn = !!tok && res.data === true; if (tok) keep(KEY.replace('nippoLog', 'nippoRec'), recOn ? 1 : 2); if (sent.length) kept = new Map(); if (box.length && (!recOn || (res.kept !== false && sent.length))) { box = recOn ? box.filter(x => !sent.includes(x)) : []; keep(QKEY, box); }
+      recOn = !!tok && res.data === true; if (tok) keep(KEY.replace('nippoLog', 'nippoRec'), recOn ? 1 : 2); if (sent.length) kept = new Map(); if (box.length && (!recOn || (res.kept !== false && sent.length))) { if (recOn) boxKeep(sent); else keep(QKEY, box = []); }
       shared = { t: Date.now(), list: res.list }; keep(SKEY, shared); net = 'ok';
     } catch (e) { if (g !== gen) { clearTimeout(to); return; } console.warn(e); net = 'ng'; LogHook.fail?.(); if (sent.length) recSay('売上の記録は、まだ送信できていません。接続できたときに自動で送信します'); }
     clearTimeout(to); busy = false; draw(); if (state.scorecard) renderScInfo(); // ほかの人の出力が届いたら、古いかどうかも見直す
     if (net === 'ok' && (waiting().length || dels.length || (box.length && !sent.includes(box[0])))) later(500);
   }
-  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(r => r && typeof r.at === 'number') : []; } catch { return mem; } };
+  const read = () => { if (!ok) return mem; try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(r => r && typeof r.at === 'number') : []; } catch { return mem; } };
   const write = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); ok = true; } catch { ok = false; } };
   const day = t => new Date(t).toDateString();
   // 「2026/12/14〜12/20、12/22」の形。年は最初と、年が変わるところだけ
@@ -3057,13 +3068,13 @@ const Log = (() => {
         if (!x.s && !x.l) continue;
         const i = box.findIndex(y => y.r === x.r && y.d === d); if (i >= 0) box[i] = { ...box[i], ...x }; else box.push(x);
       }
-      noted = [...new Set([...ds, ...dl])].filter(d => box.some(y => y.r === cur.id && y.d === d)); keep(QKEY, box); recS = box.length ? '売上の記録を送信しています…' : ''; later(0);
+      noted = [...new Set([...ds, ...dl])].filter(d => box.some(y => y.r === cur.id && y.d === d)); boxKeep(); recS = box.length ? '売上の記録を送信しています…' : ''; later(0);
     } catch (e) { console.error(e); }
   }
   // 出力の結果の下に、記録に残ったかどうかを出す
   function recSay(t) { recS = t; const h = $('scLog').querySelector('.log'); if (!h || !t) return; let p = $('recS'); if (!p) { p = document.createElement('p'); p.id = 'recS'; p.setAttribute('role', 'status'); h.append(p); } p.textContent = t; }
   // 自店舗の記録を読む
-  async function days(sel) { const m = kept, r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })).json(), v = r?.ok ? r : { ng: r?.code || 'net' }; if (v.days && !sel.rec) { m.set(JSON.stringify(sel), v); if (v.ym) m.set(JSON.stringify({ ym: v.ym }), v); m.t ||= Date.now(); if (m === kept) LogHook.draw?.(); } return v; }
+  async function days(sel) { const m = kept, stop = new AbortController(), to = setTimeout(() => stop.abort(), 30000); let r; try { r = await (await fetch(SHARE, { method: 'POST', body: JSON.stringify({ app: 'nippo', token: tok, get: sel }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, redirect: 'follow' })).json(); } finally { clearTimeout(to); } const v = r?.ok ? r : { ng: r?.code || 'net' }; if (v.days && !sel.rec) { m.set(JSON.stringify(sel), v); if (v.ym) m.set(JSON.stringify({ ym: v.ym }), v); m.t ||= Date.now(); if (m === kept) LogHook.draw?.(); } return v; }
   days.renew = () => { const o = kept; kept = new Map(); kept.prev = o.size ? o : o.prev; o.prev = null; }; // 読み直す。前に読んだ数字は「売上の記録」をすぐ開くためにだけ残す
   days.old = () => !!kept.t && Date.now() - kept.t > 6e5;
   days.peek = (sel, now) => kept.get(JSON.stringify(sel)) || (!now && kept.prev?.get(JSON.stringify(sel))) || null;
@@ -3122,7 +3133,7 @@ const Log = (() => {
     return hit && { s: [...miss.s].sort(), l: [...miss.l].sort(), when: when(at(hit)), file: last.file };
   }
   const latest = () => { const r = view().filter(r => r.os || r.ol).sort((a, b) => (b.oat || b.at) - (a.oat || a.at))[0]; return r && { ...r, when: when(r.oat || r.at) }; };
-  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; noted = []; recS = ''; recOn = !!SHARE && !!id && id !== '-' && load('nippoRec' + x, 1) !== 2; kept = new Map(); gen++; clearTimeout(timer); busy = false; net = ''; mem = []; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
+  function turn(id) { const x = id ? ':' + id : ''; KEY = 'nippoLog' + x; SKEY = 'nippoShare' + x; DKEY = 'nippoShareDel' + x; QKEY = 'nippoData' + x; box = SHARE && id && id !== '-' ? [].concat(load(QKEY, [])) : []; noted = []; recS = ''; recOn = !!SHARE && !!id && id !== '-' && load('nippoRec' + x, 1) !== 2; kept = new Map(); gen++; clearTimeout(timer); busy = false; net = ''; mem = []; ok = true; cur = null; last = ''; seen = new Set(); more = false; shared = SHARE ? load(SKEY, null) : null; if (shared && !Array.isArray(shared.list)) shared = null; dels = SHARE ? [].concat(load(DKEY, [])) : []; }
   // 店に入る。同じ店に入り直したときは、途中の作業を残す
   const use = (id, t, store) => {
     if (KEY !== 'nippoLog:' + id) {
@@ -3407,8 +3418,9 @@ const Acc = (() => {
     if (r?.code === 'admintoken') { adminOut('一定時間が経過したため、ログアウトしました。もう一度ログインしてください'); return null; } return { ng: r ? r.code : 'net' };
   }
   $('adN').onclick = async () => { const on = $('adN').getAttribute('aria-checked') !== 'true'; done(''); const r = await manage({ op: 'need', on }, $('adN')); if (r?.ng) toast(NG[r.ng] || '処理できませんでした。もう一度お試しください', 3500); else if (r) toast(on ? 'ログインが必要になりました' : 'ログインなしで使えるようにしました'); };
+  let formN = 0;
   function form(id) {
-    const s = shops.find(s => s.id === id), open = id !== null; edit = s ? s.id : ''; pane(open ? 'form' : one ? 'one' : 'list'); if (!open) { $('shF').reset(); return; }
+    formN++; const s = shops.find(s => s.id === id), open = id !== null; edit = s ? s.id : ''; pane(open ? 'form' : one ? 'one' : 'list'); if (!open) { $('shF').reset(); return; }
     $('shF').reset(); $('shT').textContent = s ? `${s.store}を変更` : '店舗を追加'; $('shS').value = s ? s.store : ''; $('shI').value = s ? s.id : ''; $('shI').disabled = !!s; $('shPl').textContent = s ? '新しいパスワード（変更しない場合は空欄）' : 'パスワード'; $('shB').textContent = s ? '変更する' : '追加する'; bad(''); done(''); $('shS').focus();
   }
   $('adA').onclick = () => form(''); $('shX').onclick = () => { form(null); bad(''); $(one ? 'sdE' : 'adA').focus(); };
@@ -3429,7 +3441,7 @@ const Acc = (() => {
     if (!at.length) { $('anO').classList.add('bad'); $('anOb').querySelector('input').focus(); return toast(NG.to, 3000); }
     if (srvV >= 10 && ($('anU').validity.badInput || $('anU').value && $('anU').value < jst(0))) { $('anU').classList.add('bad'); $('anU').focus(); return toast(NG.until, 3000); }
     const r = await post1(t, at, $('anB')); if (r?.ng) return oops(r); if (!r) return;
-    if ($('anT').value.trim() === t) { $('anT').value = ''; setU(''); } to = ['*']; drawTo(); toast(`${at.map(toName).join('、')}にお知らせを送信しました`, 3500);
+    if ($('anT').value.trim() === t && String(to) === String(at)) { $('anT').value = ''; setU(''); to = ['*']; drawTo(); } toast(`${at.map(toName).join('、')}にお知らせを送信しました`, 3500);
   };
   $('anL').onclick = async e => {
     const a = e.target.closest('[data-nw]'), x = e.target.closest('[data-nx]'), n = nl.find(n => n.to === (a?.dataset.nw ?? x?.dataset.nx)); if (!n) return;
@@ -3449,12 +3461,13 @@ const Acc = (() => {
   // 読みまちがえやすい字（0とo、1とl など）を使わない
   $('shG').onclick = () => { const A = 'abcdefghjkmnpqrstuvwxyz23456789', b = new Uint32Array(12); crypto.getRandomValues(b); $('shP').value = [...b].map((n, i) => (i && i % 4 === 0 ? '-' : '') + A[n % A.length]).join(''); };
   $('shF').onsubmit = async e => {
-    e.preventDefault(); const was = edit, store = $('shS').value.normalize('NFKC').trim(), id = was || $('shI').value.normalize('NFKC').trim().toLowerCase(), pass = $('shP').value;
+    e.preventDefault(); const was = edit, store = $('shS').value.normalize('NFKC').trim(), id = was || $('shI').value.normalize('NFKC').trim().toLowerCase(), pass = $('shP').value, n = formN;
     if (!store) return bad('store', 'shS'); if (!was && !/^[a-z0-9_-]{2,30}$/.test(id)) return bad('id', 'shI'); if ((!was || pass) && pass.length < 8) return bad('pw', 'shP');
-    const r = await manage({ op: was ? 'edit' : 'add', id, pass, store }, $('shB')); if (!r) return; if (r.ng) return bad(r.ng, { dup: 'shI', id: 'shI', pw: 'shP', same: 'shP', store: 'shS' }[r.ng]);
-    form(null); const name = shops.find(s => s.id === id)?.store || store;
+    const r = await manage({ op: was ? 'edit' : 'add', id, pass, store }, $('shB')), open = n === formN; if (!r) return; // open：待っているあいだに、閉じたり別の店舗を開いたりしていない
+    if (r.ng) return open ? bad(r.ng, { dup: 'shI', id: 'shI', pw: 'shP', same: 'shP', store: 'shS' }[r.ng]) : oops(r);
+    if (open) form(null); const name = shops.find(s => s.id === id)?.store || store;
     done(pass ? `${esc(name)}${was ? 'を変更しました' : 'を追加しました'}<dl><dt>ログインID</dt><dd>${esc(id)}</dd><dt>パスワード</dt><dd>${esc(pass)}</dd></dl><button type="button" class="sbtn" id="shC">店舗への共有内容をコピー</button>` : `${esc(name)}に変更しました`);
-    if (one) $('sdE').focus(); if (pass) { $('shC').onclick = () => copy(`店舗メニュー（${name}）\n${DIR}\nログインID：${id}\nパスワード：${pass}`, 'コピーしました'); $('shC').focus(); } else if (!one) $('adA').focus();
+    if (one && open) $('sdE').focus(); if (pass) { $('shC').onclick = () => copy(`店舗メニュー（${name}）\n${DIR}\nログインID：${id}\nパスワード：${pass}`, 'コピーしました'); if (open) $('shC').focus(); } else if (!one && open) $('adA').focus();
   };
   $('adL').onclick = e => {
     const b = e.target.closest('button'); if (b) openOne(b.dataset.op);
